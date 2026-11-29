@@ -1,0 +1,92 @@
+{
+	"name": "Список событий 20",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 881520000000102
+				}
+			],
+			"actions": [
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"const playerManager = globalThis.PlayerManager;",
+						"const glasses = globalThis.GlassesManager;",
+						"const fallManager = globalThis.FallManager;",
+						"const ball = globalThis.BallManager;",
+						"",
+						"if (!playerManager || !glasses || !fallManager || !ball) {",
+						"\tthrow new Error(\"Один из менеджеров не инициализирован\");",
+						"}",
+						"",
+						"const player = runtime.objects.Player.getFirstInstance();",
+						"const grounds = runtime.objects.Ground.getAllInstances();",
+						"",
+						"let levelChanging = false;",
+						"let isDead = false;",
+						"",
+						"const fallLimit = 1200;",
+						"",
+						"playerManager.initialize(runtime);",
+						"globalThis.MusicManager.start(runtime, \"bgm.webm\");",
+						"globalThis.SoundManager.initialize(runtime);",
+						"glasses.initialize(runtime);",
+						"ball.begin(runtime);",
+						"globalThis.TransitionManager.initialize(runtime, player);",
+						"",
+						"function checkLevelTransition() {",
+						"\tif (levelChanging || isDead || playerManager.crushed || !player) return;",
+						"",
+						"\tconst door = runtime.objects.Door.getFirstInstance();",
+						"\tif (!door || door.isVisible === false || door.opacity < 0.2) return;",
+						"",
+						"\tconst doorBox = door.getBoundingBox();",
+						"\tconst playerBox = player.getBoundingBox();",
+						"",
+						"\tconst overlaps =",
+						"\t\tplayerBox.right > doorBox.left &&",
+						"\t\tplayerBox.left < doorBox.right &&",
+						"\t\tplayerBox.bottom > doorBox.top &&",
+						"\t\tplayerBox.top < doorBox.bottom;",
+						"",
+						"\tif (!overlaps) return;",
+						"",
+						"\tlevelChanging = true;",
+						"\tplayerManager.velocityY = 0;",
+						"\tglobalThis.TransitionManager.start(runtime, player, \"Menu\");",
+						"}",
+						"",
+						"globalThis.RuntimeLoop.set(() => {",
+						"\tif (globalThis.TransitionManager.entryActive || isDead || levelChanging) return;",
+						"\tif (!player) return;",
+						"",
+						"\tconst deltaTime = runtime.dt;",
+						"",
+						"\tglasses.preUpdate(deltaTime);",
+						"\tplayerManager.update(",
+						"\t\tplayer,",
+						"\t\tglasses.solids(grounds),",
+						"\t\t[],",
+						"\t\tdeltaTime",
+						"\t);",
+						"\tball.step(runtime, player, deltaTime);",
+						"\tcheckLevelTransition();",
+						"",
+						"\tif (fallManager.checkPlayerFall(runtime, globalThis.GameOverManager, playerManager, isDead, player, fallLimit)) {",
+						"\t\tisDead = true;",
+						"\t}",
+						"});",
+						""
+					]
+				}
+			],
+			"sid": 881520000000101
+		}
+	],
+	"sid": 881520000000100
+}

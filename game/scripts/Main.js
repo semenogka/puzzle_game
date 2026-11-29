@@ -17,6 +17,7 @@ import "./MenuManager.js";
 import "./PauseManager.js";
 import "./RestartManager.js";
 import "./GlassesManager.js";
+import "./BallManager.js";
 import "./BackdropManager.js";
 import "./CrtManager.js";
 
@@ -68,6 +69,7 @@ runOnStartup(runtime => {
 			globalThis.BoxManager.reset();
 			globalThis.FakeBoxManager.reset();
 			globalThis.GlassesManager.release();
+			globalThis.BallManager.release();
 			globalThis.BackdropManager.clear();
 		});
 	});
