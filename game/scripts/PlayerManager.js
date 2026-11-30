@@ -148,12 +148,26 @@ globalThis.PlayerManager = {
                 continue;
             }
 
-            const box = this.normalized(obstacle.getBoundingBox());
+            const angle = obstacle.angle || 0;
 
-            rect.left = box.left;
-            rect.right = box.right;
-            rect.top = box.top;
-            rect.bottom = box.bottom;
+            if (this.aligned(angle)) {
+                const box = this.normalized(obstacle.getBoundingBox());
+
+                rect.left = box.left;
+                rect.right = box.right;
+                rect.top = box.top;
+                rect.bottom = box.bottom;
+                rect.tilted = false;
+            } else {
+                rect.x = obstacle.x;
+                rect.y = obstacle.y;
+                rect.hw = Math.abs(obstacle.width || 0) / 2;
+                rect.hh = Math.abs(obstacle.height || 0) / 2;
+                rect.cos = Math.cos(angle);
+                rect.sin = Math.sin(angle);
+                rect.tilted = rect.hw > 0 && rect.hh > 0;
+            }
+
             rect.inst = obstacle;
         }
 
@@ -208,6 +222,62 @@ globalThis.PlayerManager = {
         }
 
         return false;
+    },
+
+    aligned(angle) {
+        const turn = Math.abs(angle || 0) % (Math.PI / 2);
+        const delta = Math.min(turn, Math.PI / 2 - turn);
+
+        return delta < 0.02;
+    },
+
+    orientedHit(playerBox, pose) {
+        const pcx = (playerBox.left + playerBox.right) / 2;
+        const pcy = (playerBox.top + playerBox.bottom) / 2;
+        const pw = (playerBox.right - playerBox.left) / 2;
+        const ph = (playerBox.bottom - playerBox.top) / 2;
+        const ax = pose.cos;
+        const ay = pose.sin;
+        const bx = -pose.sin;
+        const by = pose.cos;
+        const axes = [
+            [1, 0],
+            [0, 1],
+            [ax, ay],
+            [bx, by]
+        ];
+
+        let best = Infinity;
+        let pushX = 0;
+        let pushY = 0;
+        const sign = this.gravitySign();
+
+        for (let i = 0; i < axes.length; i++) {
+            const nx = axes[i][0];
+            const ny = axes[i][1];
+            const playerRadius = pw * Math.abs(nx) + ph * Math.abs(ny);
+            const obstacleRadius = pose.hw * Math.abs(ax * nx + ay * ny) + pose.hh * Math.abs(bx * nx + by * ny);
+            const delta = (pcx - pose.x) * nx + (pcy - pose.y) * ny;
+            const overlap = playerRadius + obstacleRadius - Math.abs(delta);
+
+            if (overlap <= 0) return null;
+            if (overlap >= best) continue;
+
+            best = overlap;
+
+            let direction = delta > 0 ? 1 : delta < 0 ? -1 : 0;
+
+            if (direction === 0) direction = ny * sign > 0 ? -1 : 1;
+
+            pushX = nx * direction * overlap;
+            pushY = ny * direction * overlap;
+        }
+
+        return {
+            pen: best,
+            pushX,
+            pushY
+        };
     },
 
     normalized(box) {
@@ -296,6 +366,7 @@ globalThis.PlayerManager = {
             const playerBox = this.actorBox(player);
 
             let deepestObstacle = null;
+            let deepestTilted = false;
             let minOverlap = Infinity;
             let pushDirectionX = 0;
             let pushDirectionY = 0;
@@ -306,25 +377,81 @@ globalThis.PlayerManager = {
 
                 if (!obstacle) continue;
 
-                const hit = this.separation(playerBox, obstacleBox);
+                const hit = obstacleBox.tilted
+                    ? this.orientedHit(playerBox, obstacleBox)
+                    : this.separation(playerBox, obstacleBox);
 
                 if (!hit || hit.pen >= minOverlap) continue;
 
                 minOverlap = hit.pen;
                 deepestObstacle = obstacle;
+                deepestTilted = !!obstacleBox.tilted;
 
-                pushDirectionX = hit.axis === "x" ? hit.push : 0;
-                pushDirectionY = hit.axis === "y" ? hit.push : 0;
+                if (obstacleBox.tilted) {
+                    pushDirectionX = hit.pushX;
+                    pushDirectionY = hit.pushY;
+                } else {
+                    pushDirectionX = hit.axis === "x" ? hit.push : 0;
+                    pushDirectionY = hit.axis === "y" ? hit.push : 0;
+                }
             }
 
             if (!deepestObstacle) break;
 
-            if (pushDirectionX !== 0) {
+            if (deepestTilted) {
+                player.x += pushDirectionX;
+                player.y += pushDirectionY;
+
+                const length = Math.hypot(pushDirectionX, pushDirectionY) || 1;
+                const normalX = pushDirectionX / length;
+                const normalY = pushDirectionY / length;
+                const into = this.velocityX * normalX + this.velocityY * normalY;
+
+                if (into < 0) {
+                    this.velocityX -= into * normalX;
+                    this.velocityY -= into * normalY;
+                }
+
+                if (normalY * sign < -0.45) {
+                    landed = true;
+
+                    if (this.velocityY * sign > 0) this.velocityY = 0;
+
+                    const pushing = this.keys.has("keya") ||
+                        this.keys.has("arrowleft") ||
+                        this.keys.has("keyd") ||
+                        this.keys.has("arrowright");
+
+                    if (!pushing) {
+                        const tangentX = -normalY;
+                        const tangentY = normalX;
+                        const along = this.velocityX * tangentX + this.velocityY * tangentY;
+
+                        this.velocityX -= along * tangentX;
+                        this.velocityY -= along * tangentY;
+                    }
+
+                    if (trackStandingBox) {
+                        if (boxes.includes(deepestObstacle)) {
+                            standingBox = deepestObstacle;
+
+                            if (globalThis.BoxManager &&
+                                typeof globalThis.BoxManager.enableOrDisableDragging === "function") {
+                                globalThis.BoxManager.enableOrDisableDragging(deepestObstacle, false);
+                            }
+                        } else {
+                            standingBox = null;
+                        }
+                    }
+                } else if (normalY * sign > 0.45 && this.velocityY * sign < 0) {
+                    this.velocityY = 0;
+                }
+            } else if (pushDirectionX !== 0) {
                 player.x += pushDirectionX;
                 this.velocityX = 0;
             }
 
-            if (pushDirectionY !== 0) {
+            if (!deepestTilted && pushDirectionY !== 0) {
                 player.y += pushDirectionY;
 
                 if (pushDirectionY * sign < 0) {
