@@ -38,6 +38,8 @@ globalThis.TransitionManager = {
 	entryFadeObjects: [],
 	entryFadeElapsed: 0,
 	entryTotalFadeDuration: 0,
+	blackLayout: null,
+	blackSaved: null,
 
 	bind(runtime) {
 		if (this.bound || !runtime) return;
@@ -100,6 +102,35 @@ globalThis.TransitionManager = {
 		return t * t * (3 - 2 * t);
 	},
 
+	holdBlack() {
+		const layout = this.runtime?.layout;
+		const color = layout?.backgroundColor;
+		if (!color || color.length < 3) return;
+		if (this.blackLayout !== layout) {
+			this.blackSaved = [color[0], color[1], color[2], color.length > 3 ? color[3] : 1];
+			this.blackLayout = layout;
+		}
+		color[0] = 0;
+		color[1] = 0;
+		color[2] = 0;
+		if (color.length > 3) color[3] = 1;
+	},
+
+	releaseBlack() {
+		const layout = this.runtime?.layout;
+		const saved = this.blackSaved;
+		const same = !!(layout && layout === this.blackLayout && saved);
+		this.blackSaved = null;
+		this.blackLayout = null;
+		if (!same) return;
+		const color = layout.backgroundColor;
+		if (!color || color.length < 3) return;
+		color[0] = saved[0];
+		color[1] = saved[1];
+		color[2] = saved[2];
+		if (color.length > 3) color[3] = saved[3];
+	},
+
 	objectClasses() {
 		if (this.classes) return this.classes;
 		const classes = [];
@@ -137,6 +168,7 @@ globalThis.TransitionManager = {
 				const inst = instances[j];
 				if (!inst || inst === player || inst.opacity == null) continue;
 				if (inst.objectType?.name === "Player") continue;
+				if (inst.objectType?.name === "Backdrop") continue;
 				if (inst.destroyed || inst.isDestroyed) continue;
 				if (this.ownsInstance(inst)) continue;
 				if (globalThis.PauseManager?.owns?.(inst)) continue;
@@ -260,6 +292,7 @@ globalThis.TransitionManager = {
 		this.fadeObjects = fade.items;
 		this.totalFadeDuration = fade.total;
 		this.fadeElapsed = 0;
+		this.holdBlack();
 		this.buildOverlay();
 		this.setOverlayOpacity(0);
 		this.phase = "fading";
@@ -273,6 +306,7 @@ globalThis.TransitionManager = {
 		this.entryPlayer = player;
 		this.entryActive = true;
 		this.pendingEntry = false;
+		this.holdBlack();
 		try {
 			this.computeCenter(player);
 			this.entryTargetX = player ? player.x : this.centerX;
@@ -306,6 +340,7 @@ globalThis.TransitionManager = {
 			} catch (error) {}
 		}
 		this.clearOverlay();
+		this.releaseBlack();
 		this.entryActive = false;
 		this.entryPhase = "idle";
 		this.entryPlayer = null;
@@ -389,6 +424,7 @@ globalThis.TransitionManager = {
 			this.phase = "idle";
 			this.applyFade(this.fadeObjects, 0);
 			this.clearOverlay();
+			this.releaseBlack();
 			this.player = null;
 			this.nextLayout = null;
 			this.fadeObjects = [];
@@ -440,6 +476,7 @@ globalThis.TransitionManager = {
 			const coverDone = this.entryFadeElapsed >= 0.55;
 			if (!fadeDone || !coverDone) return;
 			this.clearOverlay();
+			this.releaseBlack();
 			this.entryPhase = "moveToTarget";
 			this.entryMoveElapsed = 0;
 			if (player) {

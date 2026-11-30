@@ -18,6 +18,9 @@ import "./PauseManager.js";
 import "./RestartManager.js";
 import "./GlassesManager.js";
 import "./BallManager.js";
+import "./EyeManager.js";
+import "./HandsManager.js";
+import "./MouthManager.js";
 import "./BackdropManager.js";
 import "./CrtManager.js";
 
@@ -58,6 +61,7 @@ runOnStartup(runtime => {
 		globalThis.CrtManager.bind(runtime);
 
 		runtime.addEventListener("beforelayoutstart", () => {
+			if (globalThis.TransitionManager?.pendingEntry) globalThis.TransitionManager.holdBlack();
 			globalThis.MenuManager.dismiss();
 			globalThis.PauseManager.close();
 			globalThis.RuntimeLoop.tick = null;
@@ -67,9 +71,13 @@ runOnStartup(runtime => {
 			globalThis.ButtonManager.release();
 			globalThis.PuzzleManager.release();
 			globalThis.BoxManager.reset();
+			if (globalThis.CrushManager) globalThis.CrushManager.active = true;
 			globalThis.FakeBoxManager.reset();
 			globalThis.GlassesManager.release();
 			globalThis.BallManager.release();
+			globalThis.EyeManager.release();
+			globalThis.HandsManager.release();
+			globalThis.MouthManager.release();
 			globalThis.BackdropManager.clear();
 		});
 	});

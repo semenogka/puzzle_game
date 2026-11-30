@@ -15,142 +15,6 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 772410020,
-					"sid": 772420020,
-					"tags": "bg-sky",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 960,
-						"y": 540,
-						"width": 266.6666666666667,
-						"height": 266.6666666666667,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Backdrop",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 772410021,
-					"sid": 772420021,
-					"tags": "bg-cloud",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 960,
-						"y": 540,
-						"width": 266.6666666666667,
-						"height": 266.6666666666667,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Backdrop",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 772410022,
-					"sid": 772420022,
-					"tags": "bg-far",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 960,
-						"y": 540,
-						"width": 266.6666666666667,
-						"height": 266.6666666666667,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Backdrop",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 772410023,
-					"sid": 772420023,
-					"tags": "bg-main",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 960,
-						"y": 540,
-						"width": 266.6666666666667,
-						"height": 266.6666666666667,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Backdrop",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
 					"uid": 772410024,
 					"sid": 772420024,
 					"tags": "bg-fog",
@@ -160,10 +24,78 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1076,
+						"x": 923.5,
 						"y": 533,
-						"width": 2357.666666666667,
+						"width": 2052.666666666667,
 						"height": 1129.6666666666667,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "eye_sclera_no_pupil",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 287,
+					"sid": 872635779435250,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 976,
+						"y": 485,
+						"width": 440,
+						"height": 398,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "eye_pupil",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 288,
+					"sid": 956800907600379,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 967,
+						"y": 475,
+						"width": 186,
+						"height": 186,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -294,8 +226,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 811,
-						"y": 239,
+						"x": 863,
+						"y": 228,
 						"width": 335,
 						"height": 103,
 						"originX": 0,
@@ -332,40 +264,6 @@
 						"y": 893,
 						"width": 125,
 						"height": 207.00000000000003,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Player",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 4,
-					"sid": 953022892319661,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 178,
-						"y": 957,
-						"width": 63,
-						"height": 73,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1332,6 +1230,40 @@
 						"y": 1042,
 						"width": 74.28900684284145,
 						"height": 81.2448978395044,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Player",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 4,
+					"sid": 953022892319661,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 178,
+						"y": 957,
+						"width": 63,
+						"height": 73,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [

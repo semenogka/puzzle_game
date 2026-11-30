@@ -15,6 +15,7 @@ globalThis.BoxManager = {
 		this.previousPositions.clear();
 		this.motions.clear();
 		this.lockedBoxes.clear();
+		this.dragHeld = null;
 	},
 
 	register(boxes) {

@@ -84,7 +84,14 @@
 			"пушка",
 			"замок",
 			"пуля",
-			"Ball"
+			"Ball",
+			"pulse_idle",
+			"eye_sclera_no_pupil",
+			"eye_pupil",
+			"hands_4_layer",
+			"rorschach_red_flash",
+			"mouth_stage3_wide_100pct",
+			"nerves_seamless_tile"
 		],
 		"subfolders": []
 	},
@@ -111,9 +118,9 @@
 			"Level11",
 			"Level12",
 			"Level13",
-			"Level16",
 			"Level14",
 			"Level15",
+			"Level16",
 			"Level17",
 			"Level20"
 		],
@@ -318,6 +325,38 @@
 					"name": "CrtManager.js",
 					"type": "application/javascript",
 					"sid": 990608,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "BallManager.js",
+					"type": "application/javascript",
+					"sid": 415597676949626,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "EyeManager.js",
+					"type": "application/javascript",
+					"sid": 881521000000200,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "HandsManager.js",
+					"type": "application/javascript",
+					"sid": 881522000000200,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "MouthManager.js",
+					"type": "application/javascript",
+					"sid": 881523000000200,
 					"script-info": {
 						"purpose": "none"
 					}

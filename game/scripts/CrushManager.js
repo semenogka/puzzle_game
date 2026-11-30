@@ -38,8 +38,23 @@ globalThis.CrushManager = {
 		return height > 500 && spans && solidWidth > playerWidth * 2;
 	},
 
-	draggable(inst) {
-		return !!globalThis.PlayerManager?.canBeDragged(inst);
+	dragging(inst) {
+		const behavior = inst?.behaviors?.["Перетаскивание"] || inst?.behaviors?.["DragDrop"];
+		if (!behavior) return false;
+		return !!(behavior.isDragging || behavior.dragging);
+	},
+
+	downSign() {
+		const sign = globalThis.PlayerManager?.gravitySign?.();
+		return sign < 0 ? -1 : 1;
+	},
+
+	faceDown(box) {
+		if (this.downSign() > 0) return box;
+		const top = box.top;
+		box.top = -box.bottom;
+		box.bottom = -top;
+		return box;
 	},
 
 	isCrushed(player, grounds, boxes) {
@@ -47,9 +62,9 @@ globalThis.CrushManager = {
 		if (!player) return false;
 
 		const manager = globalThis.PlayerManager;
-		const playerBox = manager?.actorBox
+		const playerBox = this.faceDown(manager?.actorBox
 			? manager.actorBox(player)
-			: this.read(player, this.playerRect || (this.playerRect = {}));
+			: this.read(player, this.playerRect || (this.playerRect = {})));
 
 		const width = playerBox.right - playerBox.left;
 		const height = playerBox.bottom - playerBox.top;
@@ -95,7 +110,7 @@ globalThis.CrushManager = {
 				};
 			}
 
-			this.read(list[i], rect);
+			this.faceDown(this.read(list[i], rect));
 		}
 
 		const minOverlapX = Math.max(16, width * 0.42);
@@ -104,7 +119,7 @@ globalThis.CrushManager = {
 
 		for (let i = 0; i < count; i++) {
 			if (!this.active) return false;
-			if (this.draggable(list[i])) continue;
+			if (this.dragging(list[i])) continue;
 
 			const crusher = rects[i];
 

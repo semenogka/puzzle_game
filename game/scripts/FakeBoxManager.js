@@ -77,6 +77,9 @@ globalThis.FakeBoxManager = {
 
 			if (!overlaps) continue;
 
+			const overlapH = Math.min(boxRect.bottom, obstacleRect.bottom) - Math.max(boxRect.top, obstacleRect.top);
+			if (obstacleRect.top >= boxRect.bottom - 8 && overlapH < 12) continue;
+
 			if (movementX > 0) {
 				box.x -= boxRect.right - obstacleRect.left;
 			} else {

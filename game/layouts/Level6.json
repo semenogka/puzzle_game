@@ -24,146 +24,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 960,
-						"y": 540,
-						"width": 266.6666666666667,
-						"height": 266.6666666666667,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Backdrop",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 772410061,
-					"sid": 772420061,
-					"tags": "bg-cloud",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 960,
-						"y": 540,
-						"width": 266.6666666666667,
-						"height": 266.6666666666667,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Backdrop",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 772410062,
-					"sid": 772420062,
-					"tags": "bg-far",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 960,
-						"y": 540,
-						"width": 266.6666666666667,
-						"height": 266.6666666666667,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Backdrop",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 772410063,
-					"sid": 772420063,
-					"tags": "bg-main",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 960,
-						"y": 540,
-						"width": 266.6666666666667,
-						"height": 266.6666666666667,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Backdrop",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
-						"initial-frame": 0,
-						"enable-collisions": false,
-						"live-preview": false
-					},
-					"uid": 772410064,
-					"sid": 772420064,
-					"tags": "bg-fog",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 960,
-						"y": 540,
-						"width": 266.6666666666667,
-						"height": 266.6666666666667,
+						"x": 2020.5,
+						"y": 1494.5,
+						"width": 4213.666666666667,
+						"height": 3055.666666666667,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -271,9 +135,9 @@
 						"bold": false,
 						"italic": false,
 						"color": [
-							0,
-							0,
-							0,
+							1,
+							1,
+							1,
 							1
 						],
 						"horizontal-alignment": "left",
@@ -556,8 +420,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 978,
-						"y": 532,
+						"x": 967,
+						"y": 492,
 						"width": 1452.2695548899778,
 						"height": 395,
 						"originX": 0.5,

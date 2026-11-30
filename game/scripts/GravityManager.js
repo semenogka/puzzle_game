@@ -148,6 +148,10 @@ globalThis.GravityManager = {
 
 	release() {
 		this.active = false;
+		this.flipPlayer = false;
+		this.playerSign = 1;
+		this.layoutName = "";
+		this.objectTag = null;
 		this.player = null;
 		this.playerAnim = null;
 		this.bodies.length = 0;
