@@ -4,6 +4,7 @@ globalThis.PlayerManager = {
     velocityY: 0,
     velocityX: 0,
     onGround: false,
+    support: null,
     speed: 600,
     acceleration: 4000,
     friction: 5000,
@@ -31,6 +32,7 @@ globalThis.PlayerManager = {
         this.velocityY = 0;
         this.velocityX = 0;
         this.onGround = false;
+        this.support = null;
         this.coyoteTimer = 0;
         this.jumpBufferTimer = 0;
         this.lastStandingBox = null;
@@ -358,6 +360,7 @@ globalThis.PlayerManager = {
     resolveOverlapPass(player, obstacles, boxes, trackStandingBox) {
         let landed = false;
         let standingBox = null;
+        let support = null;
 
         const sign = this.gravitySign();
         const cached = this.cacheBounds(obstacles);
@@ -414,6 +417,7 @@ globalThis.PlayerManager = {
 
                 if (normalY * sign < -0.45) {
                     landed = true;
+                    support = deepestObstacle;
 
                     if (this.velocityY * sign > 0) this.velocityY = 0;
 
@@ -456,6 +460,7 @@ globalThis.PlayerManager = {
 
                 if (pushDirectionY * sign < 0) {
                     landed = true;
+                    support = deepestObstacle;
                     this.velocityY = 0;
 
                     if (trackStandingBox) {
@@ -476,11 +481,12 @@ globalThis.PlayerManager = {
             }
         }
 
-        return { landed, standingBox };
+        return { landed, standingBox, support };
     },
 
     resolveCollisions(player, grounds, boxes, solids) {
         this.onGround = false;
+        this.support = null;
 
         if (!this.crushed && globalThis.CrushManager?.isCrushed(player, grounds, boxes)) {
             this.crushed = true;
@@ -495,6 +501,7 @@ globalThis.PlayerManager = {
 
         if (solidResult.landed) {
             this.onGround = true;
+            this.support = solidResult.support;
             currentStandingBox = solidResult.standingBox;
         }
 
@@ -502,6 +509,7 @@ globalThis.PlayerManager = {
 
         if (groundResult.landed) {
             this.onGround = true;
+            this.support = groundResult.support;
             currentStandingBox = null;
         }
 
@@ -617,6 +625,10 @@ globalThis.PlayerManager = {
                 this.trailTimer = 0.05;
                 globalThis.EffectManager?.trail(this.runtime, player);
             }
+        }
+
+        if (this.onGround && globalThis.SpikeManager?.isTimer && !globalThis.SpikeManager.isSpike(this.support)) {
+            globalThis.SpikeManager.timer = 1.0;
         }
 
         return {

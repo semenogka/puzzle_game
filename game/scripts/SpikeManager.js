@@ -2,7 +2,8 @@ globalThis.SpikeManager = {
 	active: false,
 	layoutName: "",
 	spikes: [],
-
+	timer: 0.0,
+	isTimer: false,
 	isSpike(inst) {
 		if (!inst) return false;
 		if (typeof inst.hasTag === "function" && inst.hasTag("spike")) return true;
@@ -19,6 +20,15 @@ globalThis.SpikeManager = {
 			}
 		}
 		return false;
+	},
+
+	checkTimer(dt) {
+		if (!this.isTimer) return;
+		const player = globalThis.PlayerManager;
+		if (player?.onGround && !this.isSpike(player.support)) return;
+		const step = dt > 0 ? dt : 0;
+		this.timer -= step;
+		if (this.timer < 0) this.timer = 0;
 	},
 
 	touches(a, b) {
@@ -48,6 +58,8 @@ globalThis.SpikeManager = {
 		this.active = false;
 		this.layoutName = "";
 		this.spikes = [];
+		this.timer = 0;
+		this.isTimer = false;
 	},
 
 	initialize(runtime) {
@@ -82,10 +94,13 @@ globalThis.SpikeManager = {
 		if (manager && !manager.active) manager.show(runtime, player, "Шипы");
 	},
 
-	update(runtime, player) {
+	update(runtime, player, dt) {
 		if (!this.active || !player || player.destroyed) return null;
 		if (this.layoutName && runtime.layout?.name && this.layoutName !== runtime.layout.name) return null;
-		if (!this.hit(player)) return null;
+		const hitting = this.hit(player);
+		if (!hitting) return null;
+		this.checkTimer(dt);
+		if (this.isTimer && this.timer > 0) return null;
 		this.kill(runtime, player);
 		return "spike";
 	}

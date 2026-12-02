@@ -58,7 +58,7 @@
 						"",
 						"\tlevelChanging = true;",
 						"\tplayerManager.velocityY = 0;",
-						"\tglobalThis.TransitionManager.start(runtime, player, \"Menu\");",
+						"\tglobalThis.TransitionManager.start(runtime, player, \"Level21\");",
 						"}",
 						"",
 						"globalThis.RuntimeLoop.set(() => {",

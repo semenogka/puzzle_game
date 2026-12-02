@@ -3,7 +3,7 @@ globalThis.GlassesManager = {
 	runtime: null,
 	shown: 0,
 	target: 0,
-	duration: 0.64,
+	duration: 0.24,
 	prevDown: false,
 	veil: null,
 	veilOpacity: 0,
