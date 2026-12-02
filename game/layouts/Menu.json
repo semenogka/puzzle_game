@@ -1357,6 +1357,106 @@
 				{
 					"type": "Текст",
 					"properties": {
+						"text": "14",
+						"enable-bbcode": false,
+						"font": "Correction Brush",
+						"size": 34,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.82,
+							0.84,
+							0.86,
+							1
+						],
+						"horizontal-alignment": "left",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": false,
+						"origin": "top-left",
+						"read-aloud": false
+					},
+					"uid": 991043,
+					"sid": 992043,
+					"tags": "menu levels hit level-14",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 406,
+						"y": 714,
+						"width": 180,
+						"height": 64,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Текст",
+					"properties": {
+						"text": "15",
+						"enable-bbcode": false,
+						"font": "Correction Brush",
+						"size": 34,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.82,
+							0.84,
+							0.86,
+							1
+						],
+						"horizontal-alignment": "left",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": false,
+						"origin": "top-left",
+						"read-aloud": false
+					},
+					"uid": 991044,
+					"sid": 992044,
+					"tags": "menu levels hit level-15",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 606,
+						"y": 270,
+						"width": 180,
+						"height": 64,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Текст",
+					"properties": {
 						"text": "16",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
@@ -1388,8 +1488,58 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 406,
-						"y": 714,
+						"x": 606,
+						"y": 344,
+						"width": 180,
+						"height": 64,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Текст",
+					"properties": {
+						"text": "17",
+						"enable-bbcode": false,
+						"font": "Correction Brush",
+						"size": 34,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.82,
+							0.84,
+							0.86,
+							1
+						],
+						"horizontal-alignment": "left",
+						"vertical-alignment": "center",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": false,
+						"origin": "top-left",
+						"read-aloud": false
+					},
+					"uid": 991042,
+					"sid": 992042,
+					"tags": "menu levels hit level-17",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 606,
+						"y": 418,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1439,7 +1589,7 @@
 					"locked": false,
 					"world": {
 						"x": 606,
-						"y": 714,
+						"y": 492,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1457,7 +1607,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "17",
+						"text": "21",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 34,
@@ -1479,17 +1629,17 @@
 						"origin": "top-left",
 						"read-aloud": false
 					},
-					"uid": 991042,
-					"sid": 992042,
-					"tags": "menu levels hit level-17",
+					"uid": 991045,
+					"sid": 992045,
+					"tags": "menu levels hit level-21",
 					"instanceVariables": {},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 406,
-						"y": 788,
+						"x": 606,
+						"y": 566,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
