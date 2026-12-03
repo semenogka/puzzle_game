@@ -22,6 +22,9 @@ import "./EyeManager.js";
 import "./HandsManager.js";
 import "./MouthManager.js";
 import "./BackdropManager.js";
+import "./RainManager.js";
+import "./VeilManager.js";
+import "./WindowManager.js";
 import "./CrtManager.js";
 
 globalThis.RuntimeLoop = {
@@ -58,6 +61,9 @@ runOnStartup(runtime => {
 		globalThis.PauseManager.bind(runtime);
 		globalThis.RestartManager.bind(runtime);
 		globalThis.BackdropManager.bind(runtime);
+		globalThis.RainManager.bind(runtime);
+		globalThis.VeilManager.bind(runtime);
+		globalThis.WindowManager.bind(runtime);
 		globalThis.CrtManager.bind(runtime);
 
 		runtime.addEventListener("beforelayoutstart", () => {
@@ -79,6 +85,9 @@ runOnStartup(runtime => {
 			globalThis.HandsManager.release();
 			globalThis.MouthManager.release();
 			globalThis.BackdropManager.clear();
+			globalThis.RainManager.release();
+			globalThis.VeilManager.release();
+			globalThis.WindowManager.release();
 		});
 	});
 });

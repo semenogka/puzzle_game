@@ -319,38 +319,6 @@
 					}
 				},
 				{
-					"type": "ы",
-					"properties": {
-						"svg-file": 991610170,
-						"initially-visible": false,
-						"origin": "top-left"
-					},
-					"uid": 881520011,
-					"sid": 881520000000021,
-					"tags": "veil",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": -1968,
-						"y": -31,
-						"width": 2000,
-						"height": 1160,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "Ground",
 					"properties": {
 						"initially-visible": true,

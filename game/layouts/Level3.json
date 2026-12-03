@@ -75,40 +75,6 @@
 					}
 				},
 				{
-					"type": "hands_4_layer",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 289,
-					"sid": 914174136921757,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 960,
-						"y": 522,
-						"width": 1408,
-						"height": 1050,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
@@ -134,9 +100,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1980,
+						"x": 1981.5,
 						"y": 391,
-						"width": 121,
+						"width": 118,
 						"height": 1559,
 						"originX": 0.5,
 						"originY": 0.5,
