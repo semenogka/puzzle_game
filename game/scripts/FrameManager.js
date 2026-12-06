@@ -84,35 +84,38 @@ globalThis.FrameManager = {
 
 	isBoxInsideFrame(box, frame) {
 		const frameBox = frame.getBoundingBox();
+		const halfWidth = Math.abs(box.width || 0) / 2;
+		const halfHeight = Math.abs(box.height || 0) / 2;
+		if (halfWidth < 1 || halfHeight < 1) return false;
 
-		const halfWidth = box.width / 2;
-		const halfHeight = box.height / 2;
+		const cos = Math.cos(box.angle || 0);
+		const sin = Math.sin(box.angle || 0);
+		const steps = 4;
+		let samples = 0;
 
-		const cos = Math.cos(box.angle);
-		const sin = Math.sin(box.angle);
+		for (let ix = 0; ix <= steps; ix++) {
+			for (let iy = 0; iy <= steps; iy++) {
+				const localX = -halfWidth + (2 * halfWidth * ix) / steps;
+				const localY = -halfHeight + (2 * halfHeight * iy) / steps;
+				const worldX = box.x + localX * cos - localY * sin;
+				const worldY = box.y + localX * sin + localY * cos;
 
-		const corners = [
-			[-halfWidth, -halfHeight],
-			[halfWidth, -halfHeight],
-			[-halfWidth, halfHeight],
-			[halfWidth, halfHeight]
-		];
+				if (typeof box.containsPoint === "function" && !box.containsPoint(worldX, worldY)) continue;
 
-		for (const [x, y] of corners) {
-			const worldX = box.x + x * cos - y * sin;
-			const worldY = box.y + x * sin + y * cos;
+				samples++;
 
-			if (
-				worldX < frameBox.left ||
-				worldX > frameBox.right ||
-				worldY < frameBox.top ||
-				worldY > frameBox.bottom
-			) {
-				return false;
+				if (
+					worldX < frameBox.left ||
+					worldX > frameBox.right ||
+					worldY < frameBox.top ||
+					worldY > frameBox.bottom
+				) {
+					return false;
+				}
 			}
 		}
 
-		return true;
+		return samples > 0;
 	},
 
 	updatePercentText(percentTextObject, percentage) {

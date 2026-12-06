@@ -4,7 +4,8 @@ globalThis.FallManager = {
 
         const isCrushed = playerManager.crushed;
         const fellDown = player.y >= fallLimit + 200;
-        const flewUp = player.getBoundingBox().bottom < 0;
+        const box = playerManager.rect?.(player);
+        const flewUp = box ? box.bottom < 0 : player.y < 0;
         
         if (!isCrushed && !fellDown && !flewUp) return;
 

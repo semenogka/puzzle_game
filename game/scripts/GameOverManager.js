@@ -188,7 +188,9 @@ globalThis.GameOverManager = {
 		const layoutName = this.layoutName || this.runtime.layout?.name;
 		this.dismiss();
 		if (globalThis.TransitionManager) globalThis.TransitionManager.pendingEntry = false;
-		if (layoutName) this.runtime.goToLayout(layoutName);
+		if (!layoutName) return;
+		globalThis.RuntimeLoop?.stop?.();
+		this.runtime.goToLayout(layoutName);
 	},
 
 	dismiss() {

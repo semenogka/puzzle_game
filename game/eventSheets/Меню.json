@@ -16,8 +16,10 @@
 					"language": "javascript",
 					"script": [
 						"const menu = globalThis.MenuManager;",
-						"if (!menu) throw new Error(\"MenuManager не инициализирован\");",
-						"menu.start(runtime);"
+						"const music = globalThis.MusicManager;",
+						"if (!menu || !music) throw new Error(\"не инициализированы\");",
+						"menu.start(runtime);",
+						"music.start(runtime, \"title.webm\")"
 					]
 				}
 			],

@@ -25,25 +25,54 @@ import "./BackdropManager.js";
 import "./RainManager.js";
 import "./VeilManager.js";
 import "./WindowManager.js";
+import "./IntroManager.js";
 import "./CrtManager.js";
 
 globalThis.RuntimeLoop = {
 	tick: null,
+	leaving: false,
 
 	set(tick) {
 		this.tick = tick;
+		this.leaving = false;
+	},
+
+	stop() {
+		this.tick = null;
+		this.leaving = true;
+	},
+
+	detached(error) {
+		const message = String(error && error.message || error || "");
+		return message.includes("GetZElevation") ||
+			message.includes("GetILayer") ||
+			message.includes("_SetAnyCollisionCellChanged") ||
+			message.includes("SetBboxChanged");
 	},
 
 	bind(runtime) {
 		if (this.bound) return;
 		this.bound = true;
 		runtime.addEventListener("tick", () => {
+			if (this.leaving) return;
+			const layout = runtime.layout;
+			if (!layout || layout.name === "Menu") {
+				this.tick = null;
+				if (globalThis.PauseManager?.paused) globalThis.PauseManager.tick();
+				return;
+			}
 			if (globalThis.PauseManager?.paused) {
 				globalThis.PauseManager.tick();
 				return;
 			}
 			const tick = this.tick;
-			if (tick) tick();
+			if (!tick) return;
+			try {
+				tick();
+			} catch (error) {
+				if (!this.detached(error)) throw error;
+				this.stop();
+			}
 		});
 	}
 };
@@ -64,13 +93,16 @@ runOnStartup(runtime => {
 		globalThis.RainManager.bind(runtime);
 		globalThis.VeilManager.bind(runtime);
 		globalThis.WindowManager.bind(runtime);
+		globalThis.IntroManager.bind(runtime);
 		globalThis.CrtManager.bind(runtime);
+		globalThis.GlassesManager.bind(runtime);
 
 		runtime.addEventListener("beforelayoutstart", () => {
 			if (globalThis.TransitionManager?.pendingEntry) globalThis.TransitionManager.holdBlack();
 			globalThis.MenuManager.dismiss();
 			globalThis.PauseManager.close();
 			globalThis.RuntimeLoop.tick = null;
+			globalThis.RuntimeLoop.leaving = false;
 			globalThis.GravityManager.release();
 			globalThis.EffectManager.release();
 			globalThis.SpikeManager.release();
@@ -88,6 +120,7 @@ runOnStartup(runtime => {
 			globalThis.RainManager.release();
 			globalThis.VeilManager.release();
 			globalThis.WindowManager.release();
+			globalThis.IntroManager.release();
 		});
 	});
 });

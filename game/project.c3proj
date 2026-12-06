@@ -87,8 +87,10 @@
 			"room1_lie_seamless_tile",
 			"room4_seeking_eyes_anim",
 			"ы",
+			"Pink",
 			"window_opening_strip",
-			"abyss_hands_bottom"
+			"abyss_hands_bottom",
+			"Спрайт2"
 		],
 		"subfolders": []
 	},
@@ -119,9 +121,13 @@
 			"Level15",
 			"Level16",
 			"Level17",
+			"Level18",
 			"Level20",
 			"Level21",
-			"Level18"
+			"FinalLevelF1",
+			"FinalLevelF2",
+			"FinalLevelF3",
+			"FinalLevelF4"
 		],
 		"subfolders": []
 	},
@@ -146,7 +152,11 @@
 			"Список событий 15",
 			"Список событий 17",
 			"Список событий 20",
-			"Список событий 21"
+			"Список событий 21",
+			"FinalLevelF1",
+			"FinalLevelF3",
+			"FinalLevelF4",
+			"FinalLevelF2"
 		],
 		"subfolders": []
 	},
@@ -384,6 +394,14 @@
 					"script-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "IntroManager.js",
+					"type": "application/javascript",
+					"sid": 881527000000200,
+					"script-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": []
@@ -438,7 +456,23 @@
 				{
 					"name": "bgm.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 340580549454484,
+					"sid": 845299641557498,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "title.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 239394139722716,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "peek.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 934351728648901,
 					"file-info": {
 						"purpose": "none"
 					}

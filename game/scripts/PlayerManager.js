@@ -402,8 +402,8 @@ globalThis.PlayerManager = {
             if (!deepestObstacle) break;
 
             if (deepestTilted) {
-                player.x += pushDirectionX;
-                player.y += pushDirectionY;
+                this.add(player, "x", pushDirectionX);
+                this.add(player, "y", pushDirectionY);
 
                 const length = Math.hypot(pushDirectionX, pushDirectionY) || 1;
                 const normalX = pushDirectionX / length;
@@ -451,12 +451,12 @@ globalThis.PlayerManager = {
                     this.velocityY = 0;
                 }
             } else if (pushDirectionX !== 0) {
-                player.x += pushDirectionX;
+                this.add(player, "x", pushDirectionX);
                 this.velocityX = 0;
             }
 
             if (!deepestTilted && pushDirectionY !== 0) {
-                player.y += pushDirectionY;
+                this.add(player, "y", pushDirectionY);
 
                 if (pushDirectionY * sign < 0) {
                     landed = true;
@@ -545,6 +545,65 @@ globalThis.PlayerManager = {
         );
     },
 
+    pose(player, name) {
+        if (!player || player.destroyed || player.isDestroyed) return;
+        try {
+            if (player.animationName === name) return;
+            if (typeof player.setAnimation === "function") player.setAnimation(name, "beginning");
+            else player.animationName = name;
+        } catch (error) {}
+    },
+
+    add(inst, axis, delta) {
+        if (!inst || !delta) return;
+        try { inst[axis] += delta; } catch (error) {}
+    },
+
+    rect(inst) {
+        if (!inst || inst.destroyed || inst.isDestroyed) return null;
+        try {
+            const box = inst.getBoundingBox();
+            if (box) return box;
+        } catch (error) {}
+        const width = Math.abs(inst.width || 0);
+        const height = Math.abs(inst.height || 0);
+        if (width < 1 || height < 1) return null;
+        const originX = typeof inst.originX === "number" ? inst.originX : 0.5;
+        const originY = typeof inst.originY === "number" ? inst.originY : 0.5;
+        return {
+            left: inst.x - width * originX,
+            right: inst.x + width * (1 - originX),
+            top: inst.y - height * originY,
+            bottom: inst.y + height * (1 - originY)
+        };
+    },
+
+    face(player, sign) {
+        if (!player || !sign || player.destroyed || player.isDestroyed) return;
+        const width = player.width || 0;
+        if (!width) return;
+        const next = Math.abs(width) * sign;
+        if (width === next) return;
+        try { player.width = next; } catch (error) {}
+    },
+
+    animate(player) {
+        if (!player) return;
+        if (globalThis.TransitionManager?.active || globalThis.TransitionManager?.entryActive) return;
+        if (globalThis.IntroManager?.playing) return;
+
+        let sign = 0;
+        if (this.velocityX > 30) sign = 1;
+        else if (this.velocityX < -30) sign = -1;
+        else if (this.keys.has("keya") || this.keys.has("arrowleft")) sign = -1;
+        else if (this.keys.has("keyd") || this.keys.has("arrowright")) sign = 1;
+
+        if (sign) this.face(player, sign);
+
+        const running = Math.abs(this.velocityX) > 40;
+        this.pose(player, running ? "run" : "Animation 1");
+    },
+
     setRunSound(playing) {
         if (playing === this.runPlaying) return;
 
@@ -574,6 +633,7 @@ globalThis.PlayerManager = {
             this.velocityX = 0;
             this.velocityY = 0;
             this.setRunSound(false);
+            this.animate(player);
 
             return {
                 jumpedFromBox: false,
@@ -592,12 +652,12 @@ globalThis.PlayerManager = {
 
         globalThis.GravityManager?.shoveBoxes(player, movementX);
 
-        player.x += movementX;
+        this.add(player, "x", movementX);
 
         const jumpedFromBox = this.handleJump(player, boxes, solidObstacles, dt);
 
         this.velocityY += this.gravity * this.gravitySign() * dt;
-        player.y += this.velocityY * dt;
+        this.add(player, "y", this.velocityY * dt);
 
         this.resolveCollisions(player, grounds, boxes, solidObstacles);
 
@@ -630,6 +690,8 @@ globalThis.PlayerManager = {
         if (this.onGround && globalThis.SpikeManager?.isTimer && !globalThis.SpikeManager.isSpike(this.support)) {
             globalThis.SpikeManager.timer = 1.0;
         }
+
+        this.animate(player);
 
         return {
             jumpedFromBox,

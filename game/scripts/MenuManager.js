@@ -623,18 +623,24 @@ globalThis.MenuManager = {
 		else if (tags.indexOf("go-settings") >= 0) this.show("settings");
 		else if (tags.indexOf("go-levels") >= 0) this.show("levels");
 		else if (tags.indexOf("go-home") >= 0) this.show("home");
-		else if (tags.indexOf("go-start") >= 0) this.go("Level1");
+		else if (tags.indexOf("go-start") >= 0) globalThis.IntroManager?.play(this.runtime);
 		else if (tags.indexOf("go-exit") >= 0) {
 			try {
 				globalThis.close();
 			} catch (error) {}
 		} else {
 			for (let i = 0; i < tags.length; i++) {
-				if (tags[i].indexOf("level-") !== 0) continue;
+				const tag = tags[i];
 
-				this.go("Level" + tags[i].slice(6));
+				if (tag.indexOf("level-") === 0) {
+					this.go("Level" + tag.slice(6));
+					return;
+				}
 
-				return;
+				if (tag.indexOf("final-") === 0) {
+					this.go("FinalLevel" + tag.slice(6));
+					return;
+				}
 			}
 		}
 	},
@@ -645,6 +651,7 @@ globalThis.MenuManager = {
 		this.open = false;
 		this.drag = "";
 		this.downId = null;
+		globalThis.RuntimeLoop?.stop?.();
 		this.runtime.goToLayout(layout);
 	},
 
@@ -694,6 +701,7 @@ globalThis.MenuManager = {
 	},
 
 	tick() {
+		if (globalThis.IntroManager?.playing) return;
 		if (this.runtime?.layout?.name !== "Menu") return;
 		if (this.open && this.items.length) return;
 		if (this.tries > 30) return;
@@ -703,6 +711,7 @@ globalThis.MenuManager = {
 	},
 
 	onDown(event) {
+		if (globalThis.IntroManager?.playing) return;
 		if (this.runtime?.layout?.name !== "Menu") return;
 		if (!this.open || !this.items.length) this.start(this.runtime);
 		if (!this.open) return;
@@ -719,6 +728,7 @@ globalThis.MenuManager = {
 	},
 
 	onMove(event) {
+		if (globalThis.IntroManager?.playing) return;
 		if (this.runtime?.layout?.name !== "Menu" || !this.open) return;
 
 		if (this.drag) {
@@ -743,6 +753,7 @@ globalThis.MenuManager = {
 	},
 
 	onUp(event) {
+		if (globalThis.IntroManager?.playing) return;
 		if (this.runtime?.layout?.name !== "Menu") return;
 		if (!this.open || !this.items.length) this.start(this.runtime);
 		if (!this.open) return;
@@ -770,6 +781,7 @@ globalThis.MenuManager = {
 	},
 
 	onKey(event) {
+		if (globalThis.IntroManager?.playing) return;
 		if (!this.open || event.repeat || this.runtime?.layout?.name !== "Menu") {
 			return;
 		}

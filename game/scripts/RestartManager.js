@@ -36,6 +36,7 @@ globalThis.RestartManager = {
 			playerManager.velocityY = 0;
 		}
 
+		globalThis.RuntimeLoop?.stop?.();
 		current.goToLayout(name);
 		if (globalThis.PauseManager) globalThis.PauseManager.paused = false;
 	}

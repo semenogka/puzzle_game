@@ -241,10 +241,13 @@ globalThis.TransitionManager = {
 
 	place(player, elapsed, duration, fromX, fromY, toX, toY) {
 		if (!player) return elapsed >= duration;
+		player.angleDegrees = 0;
 		const t = Math.min(elapsed / duration, 1);
 		const blend = this.smooth(t);
-		player.x = fromX + (toX - fromX) * blend;
-		player.y = fromY + (toY - fromY) * blend;
+		try {
+			player.x = fromX + (toX - fromX) * blend;
+			player.y = fromY + (toY - fromY) * blend;
+		} catch (error) {}
 		return t >= 1;
 	},
 
@@ -253,6 +256,25 @@ globalThis.TransitionManager = {
 		if (!playerManager) return;
 		playerManager.velocityX = 0;
 		playerManager.velocityY = 0;
+		
+	},
+
+	around(player) {
+		if (!player || player.destroyed || player.isDestroyed) return;
+		try {
+			if (player.animationName === "around") return;
+			if (typeof player.setAnimation === "function") player.setAnimation("around", "beginning");
+			else player.animationName = "around";
+		} catch (error) {}
+	},
+
+	idle(player) {
+		if (!player || player.destroyed || player.isDestroyed) return;
+		try {
+			if (player.animationName === "Animation 1") return;
+			if (typeof player.setAnimation === "function") player.setAnimation("Animation 1", "beginning");
+			else player.animationName = "Animation 1";
+		} catch (error) {}
 	},
 
 	start(runtime, player, nextLayout) {
@@ -261,9 +283,12 @@ globalThis.TransitionManager = {
 			this.reset();
 			globalThis.PauseManager?.close?.();
 			globalThis.PlayerManager?.keys?.clear();
+			globalThis.RuntimeLoop?.stop?.();
 			try {
 				current?.goToLayout("Menu");
-			} catch (error) {}
+			} catch (error) {
+				if (globalThis.RuntimeLoop) globalThis.RuntimeLoop.leaving = false;
+			}
 			return;
 		}
 		if (this.active) return;
@@ -284,6 +309,7 @@ globalThis.TransitionManager = {
 		}
 		this.computeCenter(player);
 		this.stopPlayer();
+		this.around(player);
 		globalThis.EffectManager?.door(this.runtime, player);
 	},
 
@@ -325,12 +351,14 @@ globalThis.TransitionManager = {
 			this.entryPhase = "bits";
 			this.entryBitsElapsed = 0;
 			this.stopPlayer();
+			this.around(player);
 		} catch (error) {
 			this.finishEntry();
 		}
 	},
 
 	finishEntry() {
+		this.idle(this.entryPlayer);
 		const items = this.entryFadeObjects || [];
 		for (let i = 0; i < items.length; i++) {
 			const item = items[i];
@@ -366,10 +394,12 @@ globalThis.TransitionManager = {
 			return;
 		}
 		this.pendingEntry = true;
+		globalThis.RuntimeLoop?.stop?.();
 		try {
 			runtime.goToLayout(next);
 		} catch (error) {
 			this.pendingEntry = false;
+			if (globalThis.RuntimeLoop) globalThis.RuntimeLoop.leaving = false;
 		}
 	},
 
@@ -383,6 +413,7 @@ globalThis.TransitionManager = {
 
 	advanceExit(dt) {
 		const player = this.player;
+		this.around(player);
 		if (this.phase === "moving") {
 			this.moveElapsed += dt;
 			const done = this.place(
@@ -438,10 +469,12 @@ globalThis.TransitionManager = {
 		this.player = null;
 		this.nextLayout = null;
 		this.fadeObjects = [];
+		globalThis.RuntimeLoop?.stop?.();
 		try {
 			runtime.goToLayout(next);
 		} catch (error) {
 			this.pendingEntry = false;
+			if (globalThis.RuntimeLoop) globalThis.RuntimeLoop.leaving = false;
 		}
 	},
 
@@ -457,6 +490,7 @@ globalThis.TransitionManager = {
 
 	advanceEntry(dt) {
 		const player = this.entryPlayer;
+		this.around(player);
 		if (this.entryPhase === "bits") {
 			this.entryBitsElapsed += dt;
 			this.tickOverlay(dt);
@@ -498,6 +532,7 @@ globalThis.TransitionManager = {
 			this.entryTargetY
 		);
 		if (!done) return;
+		this.idle(player);
 		this.entryActive = false;
 		this.entryPhase = "idle";
 		this.entryPlayer = null;

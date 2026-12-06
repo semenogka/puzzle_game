@@ -292,6 +292,10 @@ globalThis.GravityManager = {
 	holdsDoor(player) {
 		if (!this.active || !this.flipPlayer) return false;
 		if (!this.runtime || this.layoutName !== this.runtime.layout?.name) return false;
+
+		const spinning = this.playerAnim && !this.playerAnim.settleUpright;
+		if (this.awaitLanding || spinning) return false;
+
 		if (this.uprighting) return true;
 
 		if (this.freezePlayer) {

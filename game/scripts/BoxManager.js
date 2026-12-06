@@ -54,7 +54,7 @@ globalThis.BoxManager = {
 		});
 	},
 
-	updateMotions(boxes, deltaTime) {
+	updateMotions(boxes, deltaTime, player) {
 		for (const box of boxes) {
 			const motion = this.motions.get(box);
 
@@ -68,12 +68,24 @@ globalThis.BoxManager = {
 			);
 
 			const smooth = progress * progress * (3 - 2 * progress);
+			const fromX = box.x;
+			const fromY = box.y;
 
 			box.x = motion.startX +
 				(motion.targetX - motion.startX) * smooth;
 
 			box.y = motion.startY +
 				(motion.targetY - motion.startY) * smooth;
+
+			if (player && this.returnsHome(box) && this.stoodOn(box)) {
+				const move = globalThis.PlayerManager;
+				const dx = box.x - fromX;
+				const dy = box.y - fromY;
+				if (move?.add) {
+					move.add(player, "x", dx);
+					move.add(player, "y", dy);
+				}
+			}
 
 			if (progress >= 1) {
 				box.x = motion.targetX;
@@ -88,7 +100,7 @@ globalThis.BoxManager = {
 
 	checkCameraBounds(boxes, viewport) {
 		for (const box of boxes) {
-			if (this.motions.has(box)) continue;
+			if (this.motions.has(box) || this.returnsHome(box)) continue;
 
 			const startPosition = this.startPositions.get(box);
 			if (!startPosition) continue;
@@ -112,7 +124,95 @@ globalThis.BoxManager = {
 		}
 	},
 
+	aligned(angle) {
+		const turn = Math.abs(angle || 0) % (Math.PI / 2);
+		const delta = Math.min(turn, Math.PI / 2 - turn);
+		return delta < 0.02;
+	},
+
+	releaseDrag(box) {
+		const behavior = box?.behaviors?.["Перетаскивание"] || box?.behaviors?.["DragDrop"];
+		if (!behavior || !(behavior.isDragging || behavior.dragging)) return;
+		try {
+			if (typeof behavior.drop === "function") behavior.drop();
+		} catch (error) {}
+	},
+
+	muteSolid(inst) {
+		const solid = inst?.behaviors?.["Твёрдый"] || inst?.behaviors?.["Solid"];
+		if (!solid || solid.isEnabled === false) return;
+		try { solid.isEnabled = false; } catch (error) {}
+	},
+
+	orientedPush(box, obstacle) {
+		const ba = box.angle || 0;
+		const oa = obstacle.angle || 0;
+		const bc = Math.cos(ba);
+		const bs = Math.sin(ba);
+		const oc = Math.cos(oa);
+		const os = Math.sin(oa);
+		const bhw = Math.abs(box.width || 0) / 2;
+		const bhh = Math.abs(box.height || 0) / 2;
+		const ohw = Math.abs(obstacle.width || 0) / 2;
+		const ohh = Math.abs(obstacle.height || 0) / 2;
+		if (bhw < 1 || bhh < 1 || ohw < 1 || ohh < 1) return null;
+
+		const axes = [
+			[bc, bs],
+			[-bs, bc],
+			[oc, os],
+			[-os, oc]
+		];
+		const dx = box.x - obstacle.x;
+		const dy = box.y - obstacle.y;
+		let best = Infinity;
+		let px = 0;
+		let py = 0;
+
+		for (let i = 0; i < axes.length; i++) {
+			const nx = axes[i][0];
+			const ny = axes[i][1];
+			const delta = dx * nx + dy * ny;
+			const reach =
+				bhw * Math.abs(bc * nx + bs * ny) +
+				bhh * Math.abs(-bs * nx + bc * ny) +
+				ohw * Math.abs(oc * nx + os * ny) +
+				ohh * Math.abs(-os * nx + oc * ny);
+			const overlap = reach - Math.abs(delta);
+			if (overlap <= 0) return null;
+			if (overlap >= best) continue;
+			best = overlap;
+			const dir = delta > 0 ? 1 : delta < 0 ? -1 : 1;
+			px = nx * dir * overlap;
+			py = ny * dir * overlap;
+		}
+
+		return { x: px, y: py };
+	},
+
 	resolveCollision(box, obstacle, distance) {
+		if (!box || !obstacle || box === obstacle || obstacle.behaviors?.["Перетаскивание"] || obstacle.behaviors?.["DragDrop"]) return false;
+
+		const tilted = !this.aligned(box.angle) || !this.aligned(obstacle.angle);
+		if (tilted) {
+			this.muteSolid(obstacle);
+			let moved = false;
+			for (let n = 0; n < 4; n++) {
+				const push = this.orientedPush(box, obstacle);
+				if (!push) break;
+				const len = Math.hypot(push.x, push.y) || 1;
+				box.x += push.x + (push.x / len) * 3;
+				box.y += push.y + (push.y / len) * 3;
+				moved = true;
+				if (!this.returnsHome(box)) {
+					this.drop(box);
+					this.enableOrDisableDragging(box, true);
+				}
+			}
+			
+			return moved;
+		}
+
 		const boxBounds = box.getBoundingBox();
 		const obstacleBounds = obstacle.getBoundingBox();
 
@@ -138,9 +238,26 @@ globalThis.BoxManager = {
 		}
 		box.x = targetX;
 		box.y = targetY;
-		this.startMotion(box, targetX, targetY, this.pushDuration);
 
+		if (!this.returnsHome(box)) {
+			this.drop(box);
+			this.enableOrDisableDragging(box, true);
+		}
 		return true;
+	},
+
+	checkBoxCollisions(boxes) {
+		for (let i = 0; i < boxes.length; i++) {
+			const box = boxes[i];
+			if (!box || this.motions.has(box)) continue;
+			const behavior = box.behaviors?.["Перетаскивание"] || box.behaviors?.["DragDrop"];
+			if (!behavior || !(behavior.isDragging || behavior.dragging)) continue;
+
+			for (let j = 0; j < boxes.length; j++) {
+				if (i === j) continue;
+				if (this.resolveCollision(box, boxes[j], 0)) break;
+			}
+		}
 	},
 
 	checkGroundCollisions(boxes, grounds) {
@@ -184,9 +301,57 @@ globalThis.BoxManager = {
 		}
 	},
 
+	held(box) {
+		const behavior = box?.behaviors?.["Перетаскивание"] || box?.behaviors?.["DragDrop"];
+		return !!(behavior && (behavior.isDragging || behavior.dragging));
+	},
+
+	red(box) {
+		return String(box?.animationName || "").toLowerCase() === "square";
+	},
+
+	returnsHome(box) {
+		return box?.layout?.name === "FinalLevelF2" && this.red(box);
+	},
+
+	stoodOn(box) {
+		const player = globalThis.PlayerManager;
+		return !!player && (player.support === box || player.lastStandingBox === box);
+	},
+
+	rideDuration(box, start) {
+		const dist = Math.hypot(box.x - start.x, box.y - start.y);
+		return Math.min(1.1, Math.max(0.35, dist / 900));
+	},
+
+	springBack(boxes, player) {
+		const name = player?.layout?.name || boxes[0]?.layout?.name;
+		if (name !== "FinalLevelF2") return;
+
+		for (const box of boxes) {
+			if (!box || box.destroyed || !this.red(box)) continue;
+
+			if (this.motions.has(box)) continue;
+
+			const start = this.startPositions.get(box);
+			if (!start) continue;
+
+			const away = Math.abs(box.x - start.x) > 0.5 || Math.abs(box.y - start.y) > 0.5;
+
+			if (!away) {
+				if (!this.held(box) && !this.lockedBoxes.has(box)) this.enableOrDisableDragging(box, true);
+				continue;
+			}
+
+			if (this.held(box) && !this.stoodOn(box)) continue;
+
+			this.startMotion(box, start.x, start.y, this.rideDuration(box, start));
+		}
+	},
+
 	checkPlayerCollisions(boxes, player) {
 		for (const box of boxes) {
-			if (this.motions.has(box)) continue;
+			if (this.motions.has(box) || !this.held(box) || this.returnsHome(box)) continue;
 
 			this.resolveCollision(box, player, 0.01);
 		}
@@ -389,20 +554,24 @@ globalThis.BoxManager = {
 		const viewport = player.layer.getViewport();
 		this.register(boxes);
 		this.updateLockedBoxes(deltaTime);
-		this.updateMotions(boxes, deltaTime);
+		this.updateMotions(boxes, deltaTime, player);
 		this.checkCameraBounds(boxes, viewport);
 		this.checkDottedLine(boxes, lines);
 		this.checkGroundCollisions(boxes, grounds);
+		this.checkBoxCollisions(boxes);
 
 		if (player) {
 			this.checkPlayerCollisions(boxes, player);
 		}
+
+		this.springBack(boxes, player);
 
 		for (const box of boxes) {
 			const previous = this.previousPositions.get(box);
 			if (!previous) continue;
 			previous.x = box.x;
 			previous.y = box.y;
+			globalThis.GlassesManager?.sync?.(box);
 		}
 	}
 };
