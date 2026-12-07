@@ -237,10 +237,13 @@ globalThis.VeilManager = {
 			if (!mark || mark.destroyed || mark.isDestroyed) continue;
 			try { mark.opacity = 0; } catch (error) {}
 		}
-		if (transition && (transition.entryActive || transition.active)) {
+		const phase = transition?.entryPhase;
+		const rain = transition && (transition.active || phase === "bits");
+		if (rain) {
 			canvas.style.display = "none";
 			return;
 		}
+		const arriving = !!(transition && transition.entryActive);
 		const paused = !!globalThis.PauseManager?.paused;
 		if (!paused) this.clock += dt;
 		const player = this.runtime.objects?.Player?.getFirstInstance?.();
@@ -249,7 +252,7 @@ globalThis.VeilManager = {
 			const field = fields[i];
 			if (field.fade <= 0) continue;
 			const mark = field.inst;
-			const opened = (mark && mark.isVisible === false) || (player && this.entered(player, field));
+			const opened = !arriving && ((mark && mark.isVisible === false) || (player && this.entered(player, field)));
 			if (opened && !paused) field.fade = Math.max(0, field.fade - dt * 1.35);
 			if (field.fade > 0) shown += 1;
 		}

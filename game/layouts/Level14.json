@@ -243,40 +243,6 @@
 					}
 				},
 				{
-					"type": "Player",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 186,
-					"sid": 599677967374101,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 183,
-						"y": 940,
-						"width": 96,
-						"height": 105,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
@@ -555,10 +521,10 @@
 					}
 				},
 				{
-					"type": "пушка",
+					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Animation 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -567,7 +533,15 @@
 					"sid": 571539093802713,
 					"tags": "красная дверь",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -579,20 +553,20 @@
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
-							1,
-							1,
-							1,
+							0.36,
+							0.44,
+							0.58,
 							1
 						],
 						"z": 0,
-						"angle": 0.06570158627766387
+						"angle": 0
 					}
 				},
 				{
-					"type": "пушка",
+					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Animation 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -601,7 +575,15 @@
 					"sid": 249618073455449,
 					"tags": "зеленая дверь",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -613,20 +595,20 @@
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
-							1,
-							1,
-							1,
+							0.36,
+							0.44,
+							0.58,
 							1
 						],
 						"z": 0,
-						"angle": 0.06570158627766387
+						"angle": 0
 					}
 				},
 				{
-					"type": "пушка",
+					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Animation 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -635,7 +617,15 @@
 					"sid": 447601196777923,
 					"tags": "зеленая дверь",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -647,13 +637,13 @@
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
-							1,
-							1,
-							1,
+							0.36,
+							0.44,
+							0.58,
 							1
 						],
 						"z": 0,
-						"angle": 0.06570158627766387
+						"angle": 0
 					}
 				},
 				{
@@ -699,10 +689,10 @@
 					}
 				},
 				{
-					"type": "пушка",
+					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Animation 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -711,7 +701,15 @@
 					"sid": 914858211311798,
 					"tags": "синяя дверь",
 					"instanceVariables": {},
-					"behaviors": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
@@ -723,13 +721,13 @@
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
-							1,
-							1,
-							1,
+							0.36,
+							0.44,
+							0.58,
 							1
 						],
 						"z": 0,
-						"angle": 0.06570158627766387
+						"angle": 0
 					}
 				},
 				{
@@ -764,6 +762,40 @@
 						],
 						"z": 0,
 						"angle": 3.1536930933271057
+					}
+				},
+				{
+					"type": "Player",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 186,
+					"sid": 323151429217517,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 192,
+						"y": 943,
+						"width": 63,
+						"height": 73,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
 					}
 				}
 			],

@@ -377,15 +377,57 @@
 				{
 					"type": "Ground",
 					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
+						"initially-visible": false,
+						"initial-animation": "Animation 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 511,
-					"sid": 113960657979293,
-					"tags": "plain",
+					"uid": 388,
+					"sid": 392552294345671,
+					"tags": "pink",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1035,
+						"y": 826,
+						"width": 295,
+						"height": 48,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 403,
+					"sid": 537952273245364,
+					"tags": "spike",
 					"instanceVariables": {},
 					"behaviors": {
 						"Твёрдый": {
@@ -400,16 +442,16 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 963,
-						"y": 878,
-						"width": 341.2890068428414,
-						"height": 73.2448978395044,
+						"x": 868,
+						"y": 325.5,
+						"width": 1149.0951216698193,
+						"height": 39,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
-							1,
-							1,
-							1,
+							0.3803921568627451,
+							0.011764705882352941,
+							0,
 							1
 						],
 						"z": 0,

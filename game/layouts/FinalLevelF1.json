@@ -58,8 +58,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1764,
-						"y": 251,
+						"x": 1780,
+						"y": 231,
 						"width": 63,
 						"height": 73,
 						"originX": 0.5,
@@ -226,10 +226,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 109.5,
-						"y": 328,
-						"width": 243.75540717407114,
-						"height": 36,
+						"x": 102.5,
+						"y": 327,
+						"width": 257.75540717407114,
+						"height": 38,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -383,48 +383,6 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 314,
-					"sid": 891922624018729,
-					"tags": "pink",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 192,
-						"y": 1029,
-						"width": 159,
-						"height": 785.5610015692407,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0.7491501646717413
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
 					"uid": 313,
 					"sid": 606205297210885,
 					"tags": "spike",
@@ -456,6 +414,48 @@
 						],
 						"z": 0,
 						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 314,
+					"sid": 130880817603471,
+					"tags": "pink",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 49,
+						"y": 1017,
+						"width": 806.7659584701132,
+						"height": 136.5308186051259,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 5.513999983636046
 					}
 				}
 			],

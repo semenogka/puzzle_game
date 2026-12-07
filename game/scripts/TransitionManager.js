@@ -40,6 +40,7 @@ globalThis.TransitionManager = {
 	entryTotalFadeDuration: 0,
 	blackLayout: null,
 	blackSaved: null,
+	broken: false,
 
 	bind(runtime) {
 		if (this.bound || !runtime) return;
@@ -85,9 +86,10 @@ globalThis.TransitionManager = {
 		this.entryFadeElapsed = 0;
 	},
 
-	initialize(runtime, player) {
+	initialize(runtime, player, broken) {
 		this.bind(runtime);
 		this.runtime = runtime;
+		this.broken = !!broken;
 		if (this.entryActive) this.finishEntry();
 		if (!this.pendingEntry && !this.active) this.reset();
 		if (this.pendingEntry && player && !this.active) {
@@ -244,11 +246,21 @@ globalThis.TransitionManager = {
 		player.angleDegrees = 0;
 		const t = Math.min(elapsed / duration, 1);
 		const blend = this.smooth(t);
+		let x = fromX + (toX - fromX) * blend;
+		let y = fromY + (toY - fromY) * blend;
+		const done = t >= 1;
+		if (!done && this.broken) {
+			if (Math.random() < 0.5) {
+				x += (Math.random() - 0.5) * 42;
+				y += (Math.random() - 0.5) * 26;
+			}
+			if (Math.random() < 0.28) player.angleDegrees = (Math.random() - 0.5) * 34;
+		}
 		try {
-			player.x = fromX + (toX - fromX) * blend;
-			player.y = fromY + (toY - fromY) * blend;
+			player.x = x;
+			player.y = y;
 		} catch (error) {}
-		return t >= 1;
+		return done;
 	},
 
 	stopPlayer() {
@@ -569,6 +581,10 @@ globalThis.TransitionManager = {
 	},
 
 	buildOverlay() {
+		if (this.broken) {
+			this.buildGlitch();
+			return;
+		}
 		this.clearOverlay();
 		const runtime = this.runtime;
 		if (!runtime?.layout) return;
@@ -681,7 +697,7 @@ globalThis.TransitionManager = {
 
 	raiseOverlay() {
 		const overlay = this.overlay;
-		if (!overlay) return;
+		if (!overlay || overlay.glitch) return;
 		if (typeof overlay.veil?.moveToTop === "function") overlay.veil.moveToTop();
 		const columns = overlay.columns;
 		for (let i = 0; i < columns.length; i++) {
@@ -697,6 +713,10 @@ globalThis.TransitionManager = {
 		const overlay = this.overlay;
 		if (!overlay) return;
 		const value = Math.max(0, Math.min(1, opacity));
+		if (overlay.glitch) {
+			overlay.cover = value;
+			return;
+		}
 		const paint = (inst, amount) => {
 			if (!inst || inst.destroyed || inst.isDestroyed) return;
 			try {
@@ -713,6 +733,10 @@ globalThis.TransitionManager = {
 	tickOverlay(dt) {
 		const overlay = this.overlay;
 		if (!overlay) return;
+		if (overlay.glitch) {
+			this.tickGlitch(dt);
+			return;
+		}
 		this.raiseOverlay();
 		overlay.time += dt;
 		const time = overlay.time;
@@ -771,6 +795,11 @@ globalThis.TransitionManager = {
 	clearOverlay() {
 		const overlay = this.overlay;
 		if (!overlay) return;
+		if (overlay.canvas) {
+			try {
+				overlay.canvas.remove();
+			} catch (error) {}
+		}
 		overlay.nodes.forEach((inst) => {
 			try {
 				inst?.destroy?.();
@@ -779,5 +808,220 @@ globalThis.TransitionManager = {
 			}
 		});
 		this.overlay = null;
+	},
+
+	buildGlitch() {
+		this.clearOverlay();
+		const old = document.getElementById("norm-glitch-pass");
+		if (old) old.remove();
+		const canvas = document.createElement("canvas");
+		canvas.id = "norm-glitch-pass";
+		canvas.style.position = "fixed";
+		canvas.style.pointerEvents = "none";
+		canvas.style.zIndex = "6";
+		canvas.style.display = "block";
+		canvas.style.opacity = "1";
+		document.body.appendChild(canvas);
+		const slices = [];
+		for (let i = 0; i < 26; i++) {
+			slices.push({
+				shift: (Math.random() - 0.5) * 80,
+				seed: Math.random() * 999,
+				hue: Math.random(),
+				squash: 0.55 + Math.random() * 0.9
+			});
+		}
+		this.overlay = {
+			glitch: true,
+			canvas,
+			ctx: canvas.getContext("2d"),
+			nodes: new Set(),
+			columns: [],
+			heads: [],
+			veil: null,
+			time: 0,
+			cover: 1,
+			slices,
+			flash: 0,
+			flashKind: "white",
+			hold: 0,
+			words: ["СБОЙ", "NULL", "МИР", "КРАХ", "ERR", "VOID", "0xDEAD", "ТРЕЩИНА", "////", "ERROR"]
+		};
+		this.placeGlitch();
+		this.paintGlitch();
+	},
+
+	placeGlitch() {
+		const overlay = this.overlay;
+		const canvas = overlay?.canvas;
+		if (!canvas) return false;
+		const list = document.querySelectorAll("canvas");
+		let host = null;
+		let area = 0;
+		for (let i = 0; i < list.length; i++) {
+			const node = list[i];
+			if (node === canvas || node.id === "norm-binary-veil" || node.id === "norm-door-shards") continue;
+			const box = node.getBoundingClientRect();
+			const size = box.width * box.height;
+			if (size > area) {
+				area = size;
+				host = node;
+			}
+		}
+		if (!host) {
+			canvas.style.display = "none";
+			return false;
+		}
+		const rect = host.getBoundingClientRect();
+		if (rect.width < 8 || rect.height < 8) {
+			canvas.style.display = "none";
+			return false;
+		}
+		const width = Math.round(rect.width);
+		const height = Math.round(rect.height);
+		if (canvas.width !== width) canvas.width = width;
+		if (canvas.height !== height) canvas.height = height;
+		canvas.style.display = "block";
+		canvas.style.left = rect.left + "px";
+		canvas.style.top = rect.top + "px";
+		canvas.style.width = width + "px";
+		canvas.style.height = height + "px";
+		return true;
+	},
+
+	corruptLine(width, seed) {
+		const bank = "01░▒▓█▄▀?#%&$@/\\|=+*xX!^~IlO0";
+		const count = Math.max(8, Math.ceil(width / 13));
+		let line = "";
+		let n = (seed * 997) | 0;
+		for (let i = 0; i < count; i++) {
+			n = (n * 1103515245 + 12345 + i) | 0;
+			if ((n & 15) === 0) line += " ";
+			else line += bank[(n >>> 8) & 31] || "0";
+		}
+		return line;
+	},
+
+	tickGlitch(dt) {
+		const overlay = this.overlay;
+		if (!overlay?.canvas) return;
+		overlay.time += dt;
+		if (overlay.flash > 0) overlay.flash -= dt;
+		if (overlay.hold > 0) {
+			overlay.hold -= dt;
+			this.placeGlitch();
+			return;
+		}
+		if (Math.random() < 0.14) overlay.hold = 0.035 + Math.random() * 0.09;
+		if (Math.random() < 0.09) {
+			overlay.flash = 0.035 + Math.random() * 0.06;
+			overlay.flashKind = Math.random() < 0.55 ? "red" : "white";
+		}
+		const slices = overlay.slices;
+		for (let i = 0; i < slices.length; i++) {
+			const slice = slices[i];
+			if (Math.random() < 0.42) {
+				const kick = (Math.random() - 0.5) * (70 + (1 - overlay.cover) * 240);
+				slice.shift = Math.max(-280, Math.min(280, slice.shift * 0.35 + kick));
+			}
+			if (Math.random() < 0.22) slice.hue = Math.random();
+			if (Math.random() < 0.18) slice.squash = 0.35 + Math.random() * 1.35;
+			slice.seed = Math.random() * 999;
+		}
+		if (slices.length > 3 && Math.random() < 0.35) {
+			const a = (Math.random() * slices.length) | 0;
+			const b = (Math.random() * slices.length) | 0;
+			const tmp = slices[a];
+			slices[a] = slices[b];
+			slices[b] = tmp;
+		}
+		this.placeGlitch();
+		this.paintGlitch();
+	},
+
+	paintGlitch() {
+		const overlay = this.overlay;
+		const canvas = overlay?.canvas;
+		const ctx = overlay?.ctx;
+		if (!canvas || !ctx) return;
+		const w = canvas.width;
+		const h = canvas.height;
+		const cover = overlay.cover == null ? 1 : overlay.cover;
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.clearRect(0, 0, w, h);
+		if (cover <= 0.02) return;
+		const slices = overlay.slices;
+		const band = Math.max(6, h / slices.length);
+		ctx.textBaseline = "top";
+		for (let i = 0; i < slices.length; i++) {
+			const slice = slices[i];
+			if (Math.random() > cover * 0.9 + 0.06) continue;
+			const y = i * band + (Math.random() < 0.2 ? (Math.random() - 0.5) * band * 1.4 : 0);
+			const shift = slice.shift;
+			ctx.save();
+			ctx.beginPath();
+			ctx.rect(0, y, w, band * slice.squash + 2);
+			ctx.clip();
+			let fill = "#07080a";
+			let ink = "#d7fff2";
+			if (slice.hue < 0.1) {
+				fill = "#f2f2f2";
+				ink = "#140006";
+			} else if (slice.hue < 0.22) {
+				fill = "#2a0006";
+				ink = "#ff2a2a";
+			} else if (slice.hue < 0.34) {
+				fill = "#041c18";
+				ink = "#7dfff0";
+			} else if (slice.hue < 0.46) {
+				fill = "#120018";
+				ink = "#ff4ad8";
+			}
+			ctx.fillStyle = fill;
+			ctx.fillRect(shift - w, y, w * 3, band * slice.squash + 4);
+			ctx.font = "bold 15px Consolas, monospace";
+			const line = this.corruptLine(w + 40, slice.seed + i);
+			ctx.fillStyle = ink;
+			ctx.fillText(line, 6 + shift, y);
+			ctx.fillStyle = "rgba(255,30,40,0.7)";
+			ctx.fillText(line, 10 + shift, y + 1);
+			ctx.fillStyle = "rgba(0,255,220,0.45)";
+			ctx.fillText(line, shift - 2, y + 2);
+			ctx.restore();
+		}
+		const blocks = 4 + ((cover * 8) | 0);
+		for (let i = 0; i < blocks; i++) {
+			if (Math.random() > cover) continue;
+			const bw = 20 + Math.random() * w * 0.28;
+			const bh = 6 + Math.random() * 48;
+			const bx = Math.random() * w;
+			const by = Math.random() * h;
+			const roll = Math.random();
+			ctx.fillStyle = roll < 0.33 ? "#ff1230" : roll < 0.66 ? "#00ffd0" : "#000";
+			ctx.globalAlpha = 0.35 + Math.random() * 0.5;
+			ctx.fillRect(bx, by, bw, bh);
+			ctx.globalAlpha = 1;
+		}
+		const words = overlay.words;
+		const wordCount = 2 + ((cover * 4) | 0);
+		for (let i = 0; i < wordCount; i++) {
+			if (Math.random() > 0.8 * cover + 0.15) continue;
+			const word = words[(Math.random() * words.length) | 0];
+			ctx.save();
+			ctx.translate(Math.random() * w, Math.random() * h);
+			ctx.rotate((Math.random() - 0.5) * 0.6);
+			ctx.font = "bold " + (28 + ((Math.random() * 54) | 0)) + "px Consolas, monospace";
+			ctx.fillStyle = Math.random() < 0.5 ? "#ff1e28" : "#f4fff8";
+			ctx.globalAlpha = 0.55 + Math.random() * 0.45;
+			ctx.fillText(word, 0, 0);
+			ctx.restore();
+		}
+		ctx.globalAlpha = 1;
+		ctx.fillStyle = "rgba(0,0,0,0.28)";
+		for (let y = 0; y < h; y += 3) ctx.fillRect(0, y, w, 1);
+		if (overlay.flash > 0) {
+			ctx.fillStyle = overlay.flashKind === "red" ? "rgba(255,0,30,0.78)" : "rgba(255,255,255,0.84)";
+			ctx.fillRect(0, 0, w, h);
+		}
 	}
 };

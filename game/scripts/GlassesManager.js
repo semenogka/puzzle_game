@@ -487,6 +487,17 @@ globalThis.GlassesManager = {
 		}
 	},
 
+	present(inst) {
+		if (!this.alive(inst)) return false;
+
+		const role = this.role(inst);
+
+		if (role === "plain") return this.shown < 0.85;
+		if (role === "pink") return this.shown > 0.2;
+
+		return true;
+	},
+
 	solids(grounds) {
 		const out = this.buffer;
 		let count = 0;
@@ -501,19 +512,7 @@ globalThis.GlassesManager = {
 
 		if (grounds) {
 			for (let i = 0; i < grounds.length; i++) {
-				const inst = grounds[i];
-
-				if (!this.alive(inst)) continue;
-
-				const role = this.role(inst);
-
-				if (role === "plain") {
-					if (showPlain) push(inst);
-				} else if (role === "pink") {
-					if (showPink) push(inst);
-				} else {
-					push(inst);
-				}
+				if (this.present(grounds[i])) push(grounds[i]);
 			}
 		}
 
