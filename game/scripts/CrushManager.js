@@ -38,10 +38,9 @@ globalThis.CrushManager = {
 		return height > 500 && spans && solidWidth > playerWidth * 2;
 	},
 
-	dragging(inst) {
+	movable(inst) {
 		const behavior = inst?.behaviors?.["Перетаскивание"] || inst?.behaviors?.["DragDrop"];
-		if (!behavior) return false;
-		return !!(behavior.isDragging || behavior.dragging);
+		return !!behavior;
 	},
 
 	downSign() {
@@ -119,7 +118,7 @@ globalThis.CrushManager = {
 
 		for (let i = 0; i < count; i++) {
 			if (!this.active) return false;
-			if (this.dragging(list[i])) continue;
+			if (this.movable(list[i])) continue;
 
 			const crusher = rects[i];
 
