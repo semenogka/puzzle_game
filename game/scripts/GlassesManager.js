@@ -354,7 +354,7 @@ globalThis.GlassesManager = {
 			if (item.inst !== inst || item.collide) continue;
 
 			item.x = inst.x;
-			item.y = inst.y - offset;
+			item.y = item.canDrag ? inst.y : inst.y - offset;
 		}
 	},
 
@@ -453,6 +453,8 @@ globalThis.GlassesManager = {
 		if (!this.alive(inst)) return;
 
 		try {
+			if (item.canDrag) offset = 0;
+
 			if (item.collide) {
 				inst.y = item.y;
 				return;

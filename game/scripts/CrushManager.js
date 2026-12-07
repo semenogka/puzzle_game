@@ -117,6 +117,16 @@ globalThis.CrushManager = {
 		const depth = 6;
 
 		for (let i = 0; i < count; i++) {
+			if (!this.movable(list[i])) continue;
+
+			const box = rects[i];
+			if (this.overlapX(playerBox, box) < minOverlapX) continue;
+
+			const overlapY = Math.min(playerBox.bottom, box.bottom) - Math.max(playerBox.top, box.top);
+			if (overlapY > depth) return false;
+		}
+
+		for (let i = 0; i < count; i++) {
 			if (!this.active) return false;
 			if (this.movable(list[i])) continue;
 
