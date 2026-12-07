@@ -496,9 +496,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": -42,
+						"x": -45.05307535886203,
 						"y": 480,
-						"width": 85,
+						"width": 78.89384928227594,
 						"height": 1176,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -513,17 +513,17 @@
 					}
 				},
 				{
-					"type": "Ground",
+					"type": "DottedLine",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Default",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 434,
-					"sid": 151496853381126,
-					"tags": "spike",
+					"uid": 436,
+					"sid": 578749826227703,
+					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {
 						"Твёрдый": {
@@ -538,20 +538,62 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 677,
-						"y": 281.5,
-						"width": 67.09512166981926,
-						"height": 568,
+						"x": 1260,
+						"y": 528.5,
+						"width": 1106,
+						"height": 96,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
-							0.3803921568627451,
-							0.011764705882352941,
-							0,
-							1
+							1,
+							1,
+							1,
+							0
 						],
 						"z": 0,
-						"angle": 0
+						"angle": 4.71238898038469
+					}
+				},
+				{
+					"type": "DottedLine",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 437,
+					"sid": 610180631765444,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1454,
+						"y": 554,
+						"width": 1087,
+						"height": 96,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0
+						],
+						"z": 0,
+						"angle": 4.71238898038469
 					}
 				}
 			],

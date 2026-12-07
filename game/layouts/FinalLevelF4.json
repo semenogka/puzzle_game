@@ -100,9 +100,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1938.5,
+						"x": 2040,
 						"y": 464.0655050681289,
-						"width": 38,
+						"width": 241,
 						"height": 1470.8689898637422,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -142,9 +142,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": -26.056502932178937,
+						"x": -113.05650293217894,
 						"y": 497,
-						"width": 50.88699413564213,
+						"width": 224.8869941356421,
 						"height": 1559,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -1545,48 +1545,6 @@
 					"locked": false,
 					"world": {
 						"x": 1906,
-						"y": 1041,
-						"width": 74.28900684284145,
-						"height": 80.91953121091609,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 550,
-					"sid": 216661524504130,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1979,
 						"y": 1041,
 						"width": 74.28900684284145,
 						"height": 80.91953121091609,

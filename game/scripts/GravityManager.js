@@ -276,6 +276,15 @@ globalThis.GravityManager = {
 		return pressed;
 	},
 
+	snapPlayer(upright) {
+		const player = this.player;
+		if (!player) return;
+
+		try {
+			player.angle = upright || this.playerSign > 0 ? 0 : Math.PI;
+		} catch (error) {}
+	},
+
 	startAngleAnim(inst, slot) {
 		if (!inst) return;
 
@@ -288,8 +297,12 @@ globalThis.GravityManager = {
 			elapsed: 0
 		};
 
-		if (slot === "player") this.playerAnim = anim;
-		else slot.anim = anim;
+		if (slot === "player") {
+			this.playerAnim = anim;
+			this.snapPlayer(false);
+		} else {
+			slot.anim = anim;
+		}
 	},
 
 	holdsDoor(player) {
@@ -334,11 +347,12 @@ globalThis.GravityManager = {
 
 		this.playerAnim = {
 			inst,
-			from: inst.angle || 0,
-			to: (inst.angle || 0) + Math.PI,
+			from: 0,
+			to: 0,
 			elapsed: 0,
 			settleUpright: true
 		};
+		this.snapPlayer(true);
 
 		globalThis.EffectManager?.flip(this.runtime, inst);
 	},
@@ -694,6 +708,17 @@ globalThis.GravityManager = {
 	advanceAnim(anim, dt) {
 		if (!anim || !anim.inst) return null;
 
+		if (anim.inst === this.player) {
+			anim.elapsed += dt;
+			this.snapPlayer(!!anim.settleUpright);
+
+			if (anim.elapsed < this.animDuration) return anim;
+
+			if (anim.settleUpright) this.uprighting = false;
+
+			return null;
+		}
+
 		anim.elapsed += dt;
 
 		const t = Math.min(1, anim.elapsed / this.animDuration);
@@ -715,6 +740,8 @@ globalThis.GravityManager = {
 		if (globalThis.GameOverManager?.active) return;
 
 		this.playerAnim = this.advanceAnim(this.playerAnim, dt);
+
+		if (this.flipPlayer && this.player && !this.playerAnim) this.snapPlayer(false);
 
 		for (const body of this.bodies) {
 			body.anim = this.advanceAnim(body.anim, dt);

@@ -114,10 +114,12 @@ globalThis.GlassesManager = {
 
 		if (this.stepTick === runtime.tickCount) {
 			this.placeVeil();
+			this.finishDrag();
 			return;
 		}
 
 		this.preUpdate(Math.min(runtime.dt || 0, 0.05));
+		this.finishDrag();
 	},
 
 	dropDom() {
@@ -251,12 +253,22 @@ globalThis.GlassesManager = {
 			const role = this.role(inst);
 			if (!role) return;
 
+			const drag = inst.behaviors?.["Перетаскивание"] || inst.behaviors?.["DragDrop"];
+			let canDrag = false;
+
+			try {
+				canDrag = !!(drag && drag.isEnabled !== false);
+			} catch (error) {
+				canDrag = !!drag;
+			}
+
 			const item = {
 				inst,
 				x: inst.x,
 				y: inst.y,
 				fromGround,
-				collide: fromGround
+				collide: fromGround,
+				canDrag
 			};
 
 			if (role === "pink") {
@@ -360,22 +372,16 @@ globalThis.GlassesManager = {
 	},
 
 	armDrag(item, visible) {
-		const inst = item?.inst;
+		if (!item?.canDrag) return;
+
+		const inst = item.inst;
 		const behavior = inst?.behaviors?.["Перетаскивание"]
 			|| inst?.behaviors?.["DragDrop"];
 
 		if (!behavior) return;
 
 		if (!visible) {
-			if (!item.dragSaved) {
-				item.dragSaved = true;
-
-				try {
-					item.dragOn = behavior.isEnabled !== false && behavior.enabled !== false;
-				} catch (error) {
-					item.dragOn = true;
-				}
-			}
+			item.dragPaused = true;
 
 			try {
 				if ((behavior.isDragging || behavior.dragging) && typeof behavior.drop === "function") {
@@ -384,22 +390,50 @@ globalThis.GlassesManager = {
 			} catch (error) {}
 
 			try { behavior.isEnabled = false; } catch (error) {}
-			try { behavior.enabled = false; } catch (error) {}
 			return;
 		}
 
-		if (!item.dragSaved) return;
-
-		item.dragSaved = false;
-
-		if (!item.dragOn) return;
-
-		const boxes = globalThis.BoxManager;
-
-		if (boxes?.dragHeld || boxes?.motions?.has(inst) || boxes?.lockedBoxes?.has(inst)) return;
+		if (!item.dragPaused) return;
 
 		try { behavior.isEnabled = true; } catch (error) {}
-		try { behavior.enabled = true; } catch (error) {}
+	},
+
+	finishDrag() {
+		const resume = (list) => {
+			for (let i = 0; i < list.length; i++) {
+				const item = list[i];
+
+				if (!item?.dragPaused || !item.canDrag) continue;
+
+				const inst = item.inst;
+
+				if (!this.alive(inst)) continue;
+
+				try {
+					if (inst.isVisible === false || inst.opacity <= 0.03) continue;
+				} catch (error) {
+					continue;
+				}
+
+				const boxes = globalThis.BoxManager;
+
+				if (boxes?.dragHeld || boxes?.motions?.has(inst) || boxes?.lockedBoxes?.has(inst)) continue;
+
+				const behavior = inst.behaviors?.["Перетаскивание"] || inst.behaviors?.["DragDrop"];
+
+				if (!behavior) {
+					item.dragPaused = false;
+					continue;
+				}
+
+				try { behavior.isEnabled = true; } catch (error) {}
+
+				item.dragPaused = false;
+			}
+		};
+
+		resume(this.plain);
+		resume(this.pink);
 	},
 
 	dragging(inst) {
