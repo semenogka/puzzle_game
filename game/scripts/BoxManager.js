@@ -455,6 +455,7 @@ globalThis.BoxManager = {
 
 	enableOrDisableDragging(box, status) {
 		if (status && (this.motions.has(box) || this.lockedBoxes.has(box))) return;
+		if (status && globalThis.GlassesManager?.draggable && !globalThis.GlassesManager.draggable(box)) return;
 
 		const behavior = box.behaviors["Перетаскивание"];
 

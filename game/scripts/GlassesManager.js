@@ -346,6 +346,62 @@ globalThis.GlassesManager = {
 		}
 	},
 
+	draggable(inst) {
+		if (!this.active || !this.role(inst)) return true;
+
+		try {
+			if (inst.isVisible === false) return false;
+			if (typeof inst.opacity === "number" && inst.opacity <= 0.03) return false;
+		} catch (error) {
+			return false;
+		}
+
+		return true;
+	},
+
+	armDrag(item, visible) {
+		const inst = item?.inst;
+		const behavior = inst?.behaviors?.["Перетаскивание"]
+			|| inst?.behaviors?.["DragDrop"];
+
+		if (!behavior) return;
+
+		if (!visible) {
+			if (!item.dragSaved) {
+				item.dragSaved = true;
+
+				try {
+					item.dragOn = behavior.isEnabled !== false && behavior.enabled !== false;
+				} catch (error) {
+					item.dragOn = true;
+				}
+			}
+
+			try {
+				if ((behavior.isDragging || behavior.dragging) && typeof behavior.drop === "function") {
+					behavior.drop();
+				}
+			} catch (error) {}
+
+			try { behavior.isEnabled = false; } catch (error) {}
+			try { behavior.enabled = false; } catch (error) {}
+			return;
+		}
+
+		if (!item.dragSaved) return;
+
+		item.dragSaved = false;
+
+		if (!item.dragOn) return;
+
+		const boxes = globalThis.BoxManager;
+
+		if (boxes?.dragHeld || boxes?.motions?.has(inst) || boxes?.lockedBoxes?.has(inst)) return;
+
+		try { behavior.isEnabled = true; } catch (error) {}
+		try { behavior.enabled = true; } catch (error) {}
+	},
+
 	dragging(inst) {
 		try {
 			const drag = inst?.behaviors?.["Перетаскивание"]
@@ -394,13 +450,16 @@ globalThis.GlassesManager = {
 				}
 
 				const opacity = role === "plain" ? 1 - fade : fade;
+				const visible = opacity > 0.03;
 
 				try {
 					inst.opacity = opacity;
-					inst.isVisible = opacity > 0.03;
+					inst.isVisible = visible;
 				} catch (error) {
 					continue;
 				}
+
+				this.armDrag(item, visible);
 
 				const offset = role === "plain"
 					? -fade * 18
