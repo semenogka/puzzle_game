@@ -380,7 +380,7 @@ globalThis.PlayerManager = {
                 const obstacleBox = cached[i];
                 const obstacle = obstacleBox.inst;
 
-                if (!obstacle) continue;
+                if (!obstacle || globalThis.BoxManager?.open?.has(obstacle)) continue;
 
                 const hit = obstacleBox.tilted
                     ? this.orientedHit(playerBox, obstacleBox)
@@ -489,6 +489,7 @@ globalThis.PlayerManager = {
     resolveCollisions(player, grounds, boxes, solids) {
         this.onGround = false;
         this.support = null;
+        globalThis.BoxManager?.touch?.(player, boxes);
 
         if (!this.crushed && globalThis.CrushManager?.isCrushed(player, grounds, boxes)) {
             this.crushed = true;

@@ -587,10 +587,17 @@ globalThis.GlassesManager = {
 
 		const role = this.role(inst);
 
-		if (role === "plain") return this.shown < 0.85;
-		if (role === "pink") return this.shown > 0.2;
+		if (role !== "plain" && role !== "pink") return true;
 
-		return true;
+		let amount = this.shown;
+
+		try {
+			const drag = inst.behaviors?.["Перетаскивание"] || inst.behaviors?.["DragDrop"];
+			if (drag) amount = this.target;
+		} catch (error) {}
+
+		if (role === "plain") return amount < 0.85;
+		return amount > 0.2;
 	},
 
 	solids(grounds) {

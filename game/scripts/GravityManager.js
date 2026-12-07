@@ -463,7 +463,6 @@ globalThis.GravityManager = {
 
 			this.playerPending = true;
 			this.playerLeftSurface = false;
-			this.player.y += this.playerSign * 4;
 
 			this.startAngleAnim(this.player, "player");
 		}

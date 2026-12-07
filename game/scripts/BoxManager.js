@@ -3,6 +3,8 @@ globalThis.BoxManager = {
 	previousPositions: new Map(),
 	motions: new Map(),
 	lockedBoxes: new Map(),
+	open: new Set(),
+	muted: new Set(),
 
 	pushDistance: 20,
 	pushDuration: 0.18,
@@ -11,10 +13,13 @@ globalThis.BoxManager = {
 	jumpLockDuration: 1,
 
 	reset() {
+		for (const box of this.muted) this.restoreSolid(box);
 		this.startPositions.clear();
 		this.previousPositions.clear();
 		this.motions.clear();
 		this.lockedBoxes.clear();
+		this.open.clear();
+		this.muted.clear();
 		this.dragHeld = null;
 	},
 
@@ -140,8 +145,80 @@ globalThis.BoxManager = {
 
 	muteSolid(inst) {
 		const solid = inst?.behaviors?.["Твёрдый"] || inst?.behaviors?.["Solid"];
-		if (!solid || solid.isEnabled === false) return;
-		try { solid.isEnabled = false; } catch (error) {}
+		if (!solid || solid.isEnabled === false) return false;
+		try {
+			solid.isEnabled = false;
+			return true;
+		} catch (error) {
+			return false;
+		}
+	},
+
+	restoreSolid(inst) {
+		const solid = inst?.behaviors?.["Твёрдый"] || inst?.behaviors?.["Solid"];
+		if (!solid) return;
+		try { solid.isEnabled = true; } catch (error) {}
+	},
+
+	touch(player, boxes) {
+		const playerBox = globalThis.PlayerManager?.actorBox?.(player);
+		const seen = this.seen || (this.seen = new Set());
+		seen.clear();
+
+		if (!playerBox || !boxes) {
+			for (const box of this.muted) this.restoreSolid(box);
+			this.muted.clear();
+			this.open.clear();
+			return;
+		}
+
+		for (let i = 0; i < boxes.length; i++) {
+			const box = boxes[i];
+			if (!box) continue;
+			seen.add(box);
+
+			const behavior = box.behaviors?.["Перетаскивание"] || box.behaviors?.["DragDrop"];
+			if (!behavior) {
+				if (this.muted.has(box)) this.restoreSolid(box);
+				this.muted.delete(box);
+				this.open.delete(box);
+				continue;
+			}
+
+			let hit = false;
+			try {
+				const bounds = box.getBoundingBox();
+				hit = bounds.right > playerBox.left
+					&& bounds.left < playerBox.right
+					&& bounds.bottom > playerBox.top
+					&& bounds.top < playerBox.bottom;
+			} catch (error) {}
+
+			const held = !!(behavior.isDragging || behavior.dragging);
+
+			if (!hit) {
+				if (this.muted.has(box)) this.restoreSolid(box);
+				this.muted.delete(box);
+				this.open.delete(box);
+				continue;
+			}
+
+			if (!held && !this.open.has(box)) continue;
+
+			this.open.add(box);
+			if (this.muteSolid(box)) this.muted.add(box);
+		}
+
+		const stale = [];
+		for (const box of this.open) {
+			if (!seen.has(box)) stale.push(box);
+		}
+		for (let i = 0; i < stale.length; i++) {
+			const box = stale[i];
+			if (this.muted.has(box)) this.restoreSolid(box);
+			this.muted.delete(box);
+			this.open.delete(box);
+		}
 	},
 
 	orientedPush(box, obstacle) {
@@ -351,7 +428,7 @@ globalThis.BoxManager = {
 
 	checkPlayerCollisions(boxes, player) {
 		for (const box of boxes) {
-			if (this.motions.has(box) || !this.held(box) || this.returnsHome(box)) continue;
+			if (this.motions.has(box) || !this.held(box) || this.returnsHome(box) || this.open.has(box)) continue;
 
 			this.resolveCollision(box, player, 0.01);
 		}
