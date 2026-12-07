@@ -7,6 +7,40 @@
 			"subLayers": [],
 			"instances": [
 				{
+					"type": "Backdrop",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "black",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 558,
+					"sid": 986150425977646,
+					"tags": "bg-sky",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1068,
+						"y": 390,
+						"width": 4213.666666666667,
+						"height": 3055.666666666667,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
@@ -551,7 +585,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "Две плиты\nСерая балка на потолке не пускает.\nДо жёлтых островков с пола не допрыгнуть.\nВорота открыты, только пока заняты обе плиты.",
+						"text": "",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 26,

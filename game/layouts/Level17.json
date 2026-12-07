@@ -7,6 +7,40 @@
 			"subLayers": [],
 			"instances": [
 				{
+					"type": "Backdrop",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "black",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 563,
+					"sid": 466231051441953,
+					"tags": "bg-sky",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1039,
+						"y": 644,
+						"width": 4213.666666666667,
+						"height": 3055.666666666667,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
@@ -2329,106 +2363,6 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "A / D — наклон лабиринта",
-						"enable-bbcode": false,
-						"font": "Correction Brush",
-						"size": 26,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							0.08,
-							0.08,
-							0.1,
-							1
-						],
-						"horizontal-alignment": "left",
-						"vertical-alignment": "center",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": true,
-						"origin": "top-left",
-						"read-aloud": false
-					},
-					"uid": 917037,
-					"sid": 917170000000037,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 60,
-						"y": 60,
-						"width": 460,
-						"height": 50,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Текст",
-					"properties": {
-						"text": "E — розовые очки",
-						"enable-bbcode": false,
-						"font": "Correction Brush",
-						"size": 26,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							0.08,
-							0.08,
-							0.1,
-							1
-						],
-						"horizontal-alignment": "left",
-						"vertical-alignment": "center",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": true,
-						"origin": "top-left",
-						"read-aloud": false
-					},
-					"uid": 917038,
-					"sid": 917170000000038,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 60,
-						"y": 115,
-						"width": 460,
-						"height": 50,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Текст",
-					"properties": {
 						"text": "Попытки: 3",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
@@ -2437,9 +2371,9 @@
 						"bold": false,
 						"italic": false,
 						"color": [
-							0.75,
-							0.16,
-							0.16,
+							1,
+							1,
+							1,
 							1
 						],
 						"horizontal-alignment": "left",

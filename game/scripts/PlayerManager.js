@@ -19,6 +19,7 @@ globalThis.PlayerManager = {
     maxCollisionIterations: 12,
     crushed: false,
     runPlaying: false,
+    facing: 1,
     stepTimer: 0,
     trailTimer: 0,
     inputBound: false,
@@ -38,6 +39,7 @@ globalThis.PlayerManager = {
         this.lastStandingBox = null;
         this.crushed = false;
         this.runPlaying = false;
+        this.facing = 1;
         this.stepTimer = 0;
         this.trailTimer = 0;
         globalThis.SoundManager?.stopAll();
@@ -598,7 +600,9 @@ globalThis.PlayerManager = {
         else if (this.keys.has("keya") || this.keys.has("arrowleft")) sign = -1;
         else if (this.keys.has("keyd") || this.keys.has("arrowright")) sign = 1;
 
-        if (sign) this.face(player, sign);
+        if (sign) this.facing = sign;
+        const turned = Math.cos(player.angle || 0) < 0;
+        this.face(player, turned ? -this.facing : this.facing);
 
         const running = Math.abs(this.velocityX) > 40;
         this.pose(player, running ? "run" : "Animation 1");

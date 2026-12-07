@@ -17,7 +17,7 @@ globalThis.VeilManager = {
 		this.ensureCanvas();
 		runtime.addEventListener("afterlayoutstart", () => this.begin());
 		runtime.addEventListener("tick", () => {
-			if (this.wanted() && !this.active) this.begin();
+			if (this.wanted() && !this.fresh()) this.begin();
 			this.step(Math.min(runtime.dt || 0, 0.05));
 		});
 	},
@@ -58,7 +58,8 @@ globalThis.VeilManager = {
 	},
 
 	wanted() {
-		return this.runtime?.layout?.name === "Level7";
+		const name = this.runtime?.layout?.name;
+		return name === "Level7" || name === "Level15";
 	},
 
 	release() {
@@ -74,9 +75,18 @@ globalThis.VeilManager = {
 		try { inst.collisionsEnabled = false; } catch (error) {}
 	},
 
+	fresh() {
+		if (!this.active || this.layoutName !== this.runtime?.layout?.name || !this.fields.length) return false;
+		for (let i = 0; i < this.fields.length; i++) {
+			const inst = this.fields[i].inst;
+			if (!inst || inst.destroyed || inst.isDestroyed) return false;
+		}
+		return true;
+	},
+
 	begin() {
 		if (!this.wanted()) return;
-		if (this.active && this.layoutName === this.runtime.layout.name && this.fields.length) return;
+		if (this.fresh()) return;
 		this.release();
 		const type = this.runtime.objects?.what;
 		const list = type?.getAllInstances?.() || [];
@@ -84,7 +94,7 @@ globalThis.VeilManager = {
 		const fields = this.fields;
 		for (let i = 0; i < list.length; i++) {
 			const inst = list[i];
-			if (!inst) continue;
+			if (!inst || inst.destroyed || inst.isDestroyed) continue;
 			this.hideMark(inst);
 			const width = inst.width || 0;
 			const height = inst.height || 0;
@@ -101,6 +111,7 @@ globalThis.VeilManager = {
 		if (!fields.length) return;
 		this.layoutName = this.runtime.layout.name;
 		this.active = true;
+		this.step(0);
 	},
 
 	gameCanvas() {
@@ -220,6 +231,12 @@ globalThis.VeilManager = {
 			return;
 		}
 		const transition = globalThis.TransitionManager;
+		const fields = this.fields;
+		for (let i = 0; i < fields.length; i++) {
+			const mark = fields[i].inst;
+			if (!mark || mark.destroyed || mark.isDestroyed) continue;
+			try { mark.opacity = 0; } catch (error) {}
+		}
 		if (transition && (transition.entryActive || transition.active)) {
 			canvas.style.display = "none";
 			return;
@@ -227,7 +244,6 @@ globalThis.VeilManager = {
 		const paused = !!globalThis.PauseManager?.paused;
 		if (!paused) this.clock += dt;
 		const player = this.runtime.objects?.Player?.getFirstInstance?.();
-		const fields = this.fields;
 		let shown = 0;
 		for (let i = 0; i < fields.length; i++) {
 			const field = fields[i];

@@ -124,11 +124,7 @@ globalThis.RainManager = {
 
 	watchKey() {
 		if (!this.active) return;
-		const keys = globalThis.PlayerManager?.keys;
-		if (!keys) return;
-		const down = keys.has("keyq") || keys.has("q");
-		if (down && !this.prevQ) this.sign = -this.sign;
-		this.prevQ = down;
+		this.sign = globalThis.GravityManager.sign;
 	},
 
 	step(dt) {

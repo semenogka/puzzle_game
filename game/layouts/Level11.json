@@ -7,6 +7,40 @@
 			"subLayers": [],
 			"instances": [
 				{
+					"type": "Backdrop",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "black",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 557,
+					"sid": 726418065048853,
+					"tags": "bg-sky",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 920,
+						"y": 540,
+						"width": 4213.666666666667,
+						"height": 3055.666666666667,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
@@ -419,7 +453,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "Яма\nQ переворачивает тягу — и тебя, и ящик.\nЯщик толкается.\nПеренеси его по потолку за балку,\nна правый пол. Дальше две полки.",
+						"text": "",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 24,

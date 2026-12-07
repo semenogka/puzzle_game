@@ -6,6 +6,7 @@ globalThis.GravityManager = {
 	objectTag: null,
 	objectGravity: 1400,
 	playerSign: 1,
+	sign: 1,
 	player: null,
 	playerPending: false,
 	playerLeftSurface: false,
@@ -54,6 +55,7 @@ globalThis.GravityManager = {
 		this.objectGravity = options.objectGravity || 1400;
 		this.pushBoxes = !!options.pushBoxes;
 		this.playerSign = 1;
+		this.sign = 1;
 		this.playerPending = false;
 		this.playerLeftSurface = false;
 		this.playerAnim = null;
@@ -150,6 +152,7 @@ globalThis.GravityManager = {
 		this.active = false;
 		this.flipPlayer = false;
 		this.playerSign = 1;
+		this.sign = 1;
 		this.layoutName = "";
 		this.objectTag = null;
 		this.player = null;
@@ -435,7 +438,7 @@ globalThis.GravityManager = {
 
 		this.awaitLanding = true;
 		this.leftContact = false;
-
+		this.sign *= -1;
 		if (hasPlayer) {
 			this.playerSign *= -1;
 
