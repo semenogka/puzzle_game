@@ -38,6 +38,16 @@ globalThis.CrushManager = {
 		return height > 500 && spans && solidWidth > playerWidth * 2;
 	},
 
+	dragging(inst) {
+		const behavior = inst?.behaviors?.["Перетаскивание"] || inst?.behaviors?.["DragDrop"];
+		if (!behavior) return false;
+		try {
+			return !!(behavior.isDragging || behavior.dragging);
+		} catch (error) {
+			return false;
+		}
+	},
+
 	downSign() {
 		const sign = globalThis.PlayerManager?.gravitySign?.();
 		return sign < 0 ? -1 : 1;
@@ -110,11 +120,10 @@ globalThis.CrushManager = {
 		const minOverlapX = Math.max(16, width * 0.42);
 		const mid = (playerBox.top + playerBox.bottom) * 0.5;
 		const depth = 6;
-		const open = globalThis.BoxManager?.open;
 
 		for (let i = 0; i < count; i++) {
 			if (!this.active) return false;
-			if (open?.has(list[i])) continue;
+			if (this.dragging(list[i])) continue;
 
 			const crusher = rects[i];
 
@@ -132,7 +141,7 @@ globalThis.CrushManager = {
 			if (!fromAbove && !fromBelow) continue;
 
 			for (let j = 0; j < count; j++) {
-				if (j === i || open?.has(list[j])) continue;
+				if (j === i) continue;
 
 				const support = rects[j];
 
