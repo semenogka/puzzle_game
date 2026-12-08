@@ -442,7 +442,6 @@ globalThis.BoxManager = {
 
 					box.x += nx * (offset + 1) * direction;
 					box.y += ny * (offset + 1) * direction;
-
 					break;
 				}
 
