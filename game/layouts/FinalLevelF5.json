@@ -105,7 +105,7 @@
 							1
 						],
 						"z": 0,
-						"angle": 3.141592653589793
+						"angle": 0
 					}
 				},
 				{
@@ -511,7 +511,7 @@
 					},
 					"uid": 446,
 					"sid": 174946122534060,
-					"tags": "gravity up dotted",
+					"tags": "gravity up",
 					"instanceVariables": {},
 					"behaviors": {
 						"Перетаскивание": {
