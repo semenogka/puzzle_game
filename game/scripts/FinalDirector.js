@@ -3,8 +3,8 @@ globalThis.FinalDirector = {
 	blocking: false,
 	live: false,
 	passed: false,
-	remaining: 240,
-	limit: 240,
+	remaining: 1200,
+	limit: 1200,
 	pending: "FinalLevelF1",
 	mode: "",
 	elapsed: 0,
@@ -27,7 +27,7 @@ globalThis.FinalDirector = {
 		"STACK // NULL PLAYER",
 		"SIGNAL LOST",
 		"PROTOCOL FINAL",
-		"04:00"
+		"20:00"
 	],
 	ending: [
 		"TIME OVER",
