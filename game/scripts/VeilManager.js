@@ -15,6 +15,11 @@ globalThis.VeilManager = {
 		this.runtime = runtime;
 		this.paintTile();
 		this.ensureCanvas();
+		runtime.addEventListener("beforelayoutstart", () => {
+			this.release();
+			// Same-layout restart can keep the old what sprites, still marked open.
+			this.seal = true;
+		});
 		runtime.addEventListener("afterlayoutstart", () => this.begin());
 		runtime.addEventListener("tick", () => {
 			if (this.wanted() && !this.fresh()) this.begin();
@@ -87,7 +92,9 @@ globalThis.VeilManager = {
 	begin() {
 		if (!this.wanted()) return;
 		if (this.fresh()) return;
+		const seal = this.seal;
 		this.release();
+		this.seal = seal;
 		const type = this.runtime.objects?.what;
 		const list = type?.getAllInstances?.() || [];
 		if (!list.length) return;
@@ -95,6 +102,9 @@ globalThis.VeilManager = {
 		for (let i = 0; i < list.length; i++) {
 			const inst = list[i];
 			if (!inst || inst.destroyed || inst.isDestroyed) continue;
+			if (seal) {
+				try { inst.isVisible = true; } catch (error) {}
+			}
 			this.hideMark(inst);
 			const width = inst.width || 0;
 			const height = inst.height || 0;
@@ -109,6 +119,7 @@ globalThis.VeilManager = {
 			});
 		}
 		if (!fields.length) return;
+		this.seal = false;
 		this.layoutName = this.runtime.layout.name;
 		this.active = true;
 		this.step(0);
@@ -232,9 +243,11 @@ globalThis.VeilManager = {
 		}
 		const transition = globalThis.TransitionManager;
 		const fields = this.fields;
+		const closed = new Array(fields.length);
 		for (let i = 0; i < fields.length; i++) {
 			const mark = fields[i].inst;
 			if (!mark || mark.destroyed || mark.isDestroyed) continue;
+			try { closed[i] = mark.isVisible !== false; } catch (error) { closed[i] = true; }
 			try { mark.opacity = 0; } catch (error) {}
 		}
 		const phase = transition?.entryPhase;
@@ -244,6 +257,7 @@ globalThis.VeilManager = {
 			return;
 		}
 		const arriving = !!(transition && transition.entryActive);
+		const dead = !!globalThis.GameOverManager?.active;
 		const paused = !!globalThis.PauseManager?.paused;
 		if (!paused) this.clock += dt;
 		const player = this.runtime.objects?.Player?.getFirstInstance?.();
@@ -251,8 +265,8 @@ globalThis.VeilManager = {
 		for (let i = 0; i < fields.length; i++) {
 			const field = fields[i];
 			if (field.fade <= 0) continue;
-			const mark = field.inst;
-			const opened = !arriving && ((mark && mark.isVisible === false) || (player && this.entered(player, field)));
+			const inside = !!(player && this.entered(player, field));
+			const opened = !dead && !arriving && (closed[i] === false || inside);
 			if (opened && !paused) field.fade = Math.max(0, field.fade - dt * 1.35);
 			if (field.fade > 0) shown += 1;
 		}

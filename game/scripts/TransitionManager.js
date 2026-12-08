@@ -306,6 +306,7 @@ globalThis.TransitionManager = {
 		if (this.active) return;
 		if (this.entryActive) this.finishEntry();
 		globalThis.PauseManager?.close?.();
+		globalThis.SoundManager.stopAll();
 		this.bind(runtime);
 		this.runtime = runtime || this.runtime;
 		this.player = player;

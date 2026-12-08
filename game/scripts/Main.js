@@ -118,7 +118,8 @@ runOnStartup(runtime => {
 			globalThis.MouthManager.release();
 			globalThis.BackdropManager.clear();
 			globalThis.RainManager.release();
-			globalThis.VeilManager.release();
+			
+			globalThis.VeilManager.begin();
 			globalThis.WindowManager.release();
 			globalThis.IntroManager.release();
 		});
