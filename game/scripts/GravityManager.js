@@ -31,8 +31,6 @@ globalThis.GravityManager = {
 	shake: null,
 	tickBound: false,
 	pushBoxes: false,
-	liftMode: false,
-	lift: null,
 
 	easeIn(t) {
 		const x = Math.min(1, Math.max(0, t));
@@ -56,8 +54,6 @@ globalThis.GravityManager = {
 		this.objectTag = options.objectTag || null;
 		this.objectGravity = options.objectGravity || 1400;
 		this.pushBoxes = !!options.pushBoxes;
-		this.liftMode = !!options.liftToCenter;
-		this.lift = null;
 		this.playerSign = 1;
 		this.sign = 1;
 		this.playerPending = false;
@@ -171,8 +167,6 @@ globalThis.GravityManager = {
 		this.awaitLanding = false;
 		this.leftContact = false;
 		this.pushBoxes = false;
-		this.liftMode = false;
-		this.lift = null;
 		this.obstacles.length = 0;
 		this.playerSolids.length = 0;
 		this.solidList.length = 0;
@@ -447,168 +441,7 @@ globalThis.GravityManager = {
 		if (!waiting) this.leftContact = false;
 	},
 
-	lifted(inst) {
-		const lift = this.lift;
-		if (!lift || lift.phase === "fall" || !inst) return false;
-		const items = lift.items;
-		for (let i = 0; i < items.length; i++) {
-			if (items[i].inst === inst) return true;
-		}
-		return false;
-	},
-
-	screenMid() {
-		const layer = this.player?.layer || this.runtime?.layout?.getLayer?.(0);
-		if (layer && typeof layer.getViewport === "function") {
-			const view = layer.getViewport();
-			if (view) return (view.top + view.bottom) * 0.5;
-		}
-		return (this.runtime?.layout?.height || 1080) * 0.5;
-	},
-
-		startLift() {
-		if (this.lift) return;
-		if (this.uprighting || this.freezePlayer || globalThis.GameOverManager?.active) return;
-		if (!this.bodies.length) return;
-
-		const mid = this.screenMid();
-		const items = [];
-
-		for (let i = 0; i < this.bodies.length; i++) {
-			const body = this.bodies[i];
-			const inst = body.inst;
-			if (!inst || inst.destroyed) continue;
-			body.vy = 0;
-			body.onGround = false;
-			items.push({
-				inst,
-				body,
-				fromX: inst.x,
-				fromY: inst.y,
-				fromSign: body.sign ?? 1, // Запоминаем исходное направление гравитации (1 или -1)
-				baseX: inst.x,
-				baseY: mid
-			});
-		}
-
-		if (!items.length) return;
-
-		this.lift = {
-			phase: "rise",
-			elapsed: 0,
-			rise: 0.8,
-			shake: 0.42,
-			items
-		};
-
-		const effects = globalThis.EffectManager;
-		if (effects && this.runtime) {
-			for (let i = 0; i < items.length; i++) effects.lift(this.runtime, items[i].inst);
-		}
-	},
-
-	advanceLift(dt) {
-		const lift = this.lift;
-		if (!lift) return;
-
-		lift.elapsed += dt;
-
-		if (lift.phase === "rise") {
-			const t = Math.min(1, lift.elapsed / lift.rise);
-			const ease = t * t * (3 - 2 * t);
-			const items = lift.items;
-			for (let i = 0; i < items.length; i++) {
-				const item = items[i];
-				const inst = item.inst;
-				if (!inst || inst.destroyed) continue;
-				inst.x = item.fromX;
-				inst.y = item.fromY + (item.baseY - item.fromY) * ease;
-			}
-			if (t < 1) return;
-			lift.phase = "shake";
-			lift.elapsed = 0;
-			return;
-		}
-
-		if (lift.phase !== "shake") return;
-
-		const t = Math.min(1, lift.elapsed / lift.shake);
-		const damp = 0.35 + 0.65 * (1 - t);
-		const items = lift.items;
-		for (let i = 0; i < items.length; i++) {
-			const item = items[i];
-			const inst = item.inst;
-			if (!inst || inst.destroyed) continue;
-			const wave = lift.elapsed * 46 + i * 1.4;
-			inst.x = item.baseX + Math.sin(wave) * 8 * damp;
-			inst.y = item.baseY + Math.cos(wave * 0.8) * 5 * damp;
-		}
-
-		if (t < 1) return;
-
-		for (let i = 0; i < items.length; i++) {
-			const item = items[i];
-			if (!item.inst || item.inst.destroyed) continue;
-			item.inst.x = item.baseX;
-			item.inst.y = item.baseY;
-
-			// Возвращаем объекту его родную гравитацию (вниз если 1, вверх если -1)
-			// Если исходно он был выше центра, толкаем вверх (-1), если ниже — вниз (1)
-			const dir = item.fromY < item.baseY ? -1 : 1;
-			item.body.sign = item.fromSign || dir;
-			item.body.vy = 0;
-			item.body.pending = false;
-			item.body.onGround = false;
-			item.body.leftSurface = true;
-		}
-
-		lift.phase = "fall";
-		lift.elapsed = 0;
-	},
-
-	finishLift(dt) {
-		const lift = this.lift;
-		if (!lift || lift.phase !== "fall") return;
-
-		lift.elapsed += dt;
-
-		let allReturned = true;
-		const items = lift.items;
-
-		for (let i = 0; i < items.length; i++) {
-			const item = items[i];
-			const inst = item.inst;
-			if (!inst || inst.destroyed) continue;
-
-			// Проверяем достижение исходной точки с учетом направления (вниз или вверх)
-			const goingUp = item.fromY < item.baseY;
-			const reached = goingUp ? inst.y <= item.fromY : inst.y >= item.fromY;
-
-			if (reached || lift.elapsed > 3.2) {
-				inst.x = item.fromX;
-				inst.y = item.fromY;
-				item.body.sign = item.fromSign;
-				item.body.vy = 0;
-				item.body.onGround = true;
-				item.body.leftSurface = false;
-			} else {
-				allReturned = false;
-			}
-		}
-
-		if (allReturned) {
-			this.lift = null;
-		}
-	},
-
-
-	
-
 	flip() {
-		if (this.liftMode) {
-			this.startLift();
-			return;
-		}
 		if (this.uprighting || this.freezePlayer || globalThis.GameOverManager?.active) return;
 		if (this.flipLock > 0 || this.awaitLanding) return;
 
@@ -663,17 +496,9 @@ globalThis.GravityManager = {
 
 		this.flipLock = Math.max(0, this.flipLock - dt);
 
-		const pressed = this.flipPressed();
-		if (pressed && !this.lift) this.flip();
-
-		if (this.lift && this.lift.phase !== "fall") {
-			this.advanceLift(dt);
-			if (!this.lift || this.lift.phase !== "fall") return;
-		}
+		if (this.flipPressed()) this.flip();
 
 		this.updateBodies(dt);
-
-		if (this.lift) this.finishLift(dt);
 	},
 
 	postUpdate(player, grounds) {

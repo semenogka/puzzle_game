@@ -53,12 +53,9 @@ globalThis.GameOverManager = {
 			playerManager.runPlaying = false;
 		}
 		globalThis.SoundManager?.stopAll();
-		// A death during the bit rain leaves entryPhase on "bits" and hides the zone veil.
-		if (typeof globalThis.TransitionManager?.reset === "function") globalThis.TransitionManager.reset();
-		else if (globalThis.TransitionManager) globalThis.TransitionManager.pendingEntry = false;
+		globalThis.TransitionManager && (globalThis.TransitionManager.pendingEntry = false);
 
-		const allLayers = runtime.layout?.getAllLayers?.() || [];
-		const layer = allLayers[allLayers.length - 1] || player?.layer || runtime.layout.getLayer(0);
+		const layer = player?.layer || runtime.layout.getLayer(0);
 		if (!layer) return;
 		const layerRef = this.layerRef(layer);
 
@@ -73,120 +70,21 @@ globalThis.GameOverManager = {
 		const card = this.panel(runtime, layerRef, cx, cy + 8, 680, 360, 0);
 		const accent = this.accent(runtime, layerRef, cx, cy - 92);
 
-		this.nodes = [veil, card, accent].filter(Boolean);
+		const title = this.label(runtime, layerRef, cx, cy - 48, 600, 96, copy.title, 68, [0.97, 0.96, 0.93]);
+		const detail = copy.detail
+			? this.label(runtime, layerRef, cx, cy + 28, 560, 64, copy.detail, 28, [0.78, 0.78, 0.76])
+			: null;
+		const hint = this.label(runtime, layerRef, cx, cy + 108, 560, 48, copy.hint, 22, [0.62, 0.74, 0.82]);
+
+		this.nodes = [veil, card, accent, title, detail, hint].filter(Boolean);
 		for (const node of this.nodes) {
-			if (typeof node.moveToLayer === "function") node.moveToLayer(layer);
 			if (typeof node.moveToTop === "function") node.moveToTop();
 		}
 		this.veil = veil;
 		this.card = card;
 		this.cardWidth = 680;
 		this.cardHeight = 360;
-		this.openCopy(copy);
 		this.apply(0);
-	},
-
-	openCopy(copy) {
-		const old = document.getElementById("norm-gameover");
-		if (old) old.remove();
-		const root = document.createElement("div");
-		root.id = "norm-gameover";
-		root.style.position = "fixed";
-		root.style.pointerEvents = "none";
-		root.style.zIndex = "40";
-		root.style.display = "none";
-		root.style.overflow = "visible";
-		const title = this.copyLine(copy.title, "rgb(247,245,237)");
-		const detail = this.copyLine(copy.detail, "rgb(199,199,194)");
-		const hint = this.copyLine(copy.hint, "rgb(158,189,209)");
-		root.append(title, detail, hint);
-		document.body.appendChild(root);
-		this.copyRoot = root;
-		this.copyTitle = title;
-		this.copyDetail = detail;
-		this.copyHint = hint;
-	},
-
-	copyLine(text, color) {
-		const line = document.createElement("div");
-		line.textContent = text || "";
-		line.style.position = "absolute";
-		line.style.left = "0";
-		line.style.width = "100%";
-		line.style.textAlign = "center";
-		line.style.pointerEvents = "none";
-		line.style.fontFamily = '"Correction Brush", sans-serif';
-		line.style.fontWeight = "400";
-		line.style.lineHeight = "1";
-		line.style.whiteSpace = "pre";
-		line.style.color = color;
-		return line;
-	},
-
-	gameCanvas() {
-		const own = this.copyRoot;
-		const list = document.querySelectorAll("canvas");
-		let best = null;
-		let area = 0;
-		for (let i = 0; i < list.length; i++) {
-			const canvas = list[i];
-			if (canvas === own) continue;
-			if (canvas.id === "norm-binary-veil" || canvas.id === "norm-glitch-pass" || canvas.id === "norm-door-shards") continue;
-			const box = canvas.getBoundingClientRect();
-			const size = box.width * box.height;
-			if (size > area) {
-				area = size;
-				best = canvas;
-			}
-		}
-		return best;
-	},
-
-	paintCopy(eased) {
-		const root = this.copyRoot;
-		if (!root) return;
-		const host = this.gameCanvas();
-		const layer = this.runtime?.layout?.getLayer?.(0);
-		const view = layer?.getViewport?.();
-		if (!host || !view) {
-			root.style.display = "none";
-			return;
-		}
-		const rect = host.getBoundingClientRect();
-		const viewHeight = view.bottom - view.top;
-		if (rect.width < 8 || rect.height < 8 || viewHeight < 8) {
-			root.style.display = "none";
-			return;
-		}
-		const scale = rect.height / viewHeight;
-		root.style.display = "block";
-		root.style.left = rect.left + "px";
-		root.style.top = rect.top + "px";
-		root.style.width = rect.width + "px";
-		root.style.height = rect.height + "px";
-		root.style.opacity = String(eased);
-		const mid = (view.top + view.bottom) * 0.5;
-		this.placeLine(this.copyTitle, mid - 48, 68, scale, view, rect);
-		this.placeLine(this.copyDetail, mid + 28, 28, scale, view, rect);
-		this.placeLine(this.copyHint, mid + 108, 22, scale, view, rect);
-		if (this.copyDetail) this.copyDetail.style.display = this.copyDetail.textContent ? "block" : "none";
-	},
-
-	placeLine(line, layoutY, sizePt, scale, view, rect) {
-		if (!line) return;
-		const span = view.bottom - view.top;
-		const y = ((layoutY - view.top) / span) * rect.height;
-		line.style.top = y + "px";
-		line.style.fontSize = (sizePt * scale * 96 / 72) + "px";
-		line.style.transform = "translateY(-50%)";
-	},
-
-	closeCopy() {
-		if (this.copyRoot) this.copyRoot.remove();
-		this.copyRoot = null;
-		this.copyTitle = null;
-		this.copyDetail = null;
-		this.copyHint = null;
 	},
 
 	layerRef(layer) {
@@ -203,6 +101,7 @@ globalThis.GameOverManager = {
 		inst.width = width;
 		inst.height = height;
 		inst.opacity = opacity;
+		if (inst.colorRgb) inst.colorRgb = [0, 0, 0];
 		return inst;
 	},
 
@@ -223,6 +122,34 @@ globalThis.GameOverManager = {
 		return inst;
 	},
 
+	label(runtime, layer, centerX, centerY, width, height, text, size, color) {
+		const type = runtime.objects["Текст"];
+		if (!type) return null;
+		const inst = type.createInstance(layer, centerX - width / 2, centerY - height / 2);
+		inst.width = width;
+		inst.height = height;
+		inst.opacity = 0;
+		try {
+			inst.text = text;
+		} catch (error) {
+			// A missing typewriter renderer must not hide the death screen.
+		}
+		try {
+			if ("fontFace" in inst) inst.fontFace = "Correction Brush";
+			if ("sizePt" in inst) inst.sizePt = size;
+		} catch (error) {
+			// The label still shows in the default face.
+		}
+		if ("horizontalAlign" in inst) inst.horizontalAlign = "center";
+		if ("verticalAlign" in inst) inst.verticalAlign = "center";
+		if ("fontColor" in inst) inst.fontColor = color;
+		if ("isBold" in inst) inst.isBold = false;
+		const bounds = inst.getBoundingBox();
+		inst.x += centerX - (bounds.left + bounds.right) / 2;
+		inst.y += centerY - (bounds.top + bounds.bottom) / 2;
+		return inst;
+	},
+
 	apply(progress) {
 		const eased = this.easeOut(progress);
 		if (this.veil) this.veil.opacity = 0.9 * eased;
@@ -236,7 +163,6 @@ globalThis.GameOverManager = {
 			if (!node || node === this.veil || node === this.card) continue;
 			node.opacity = eased;
 		}
-		this.paintCopy(eased);
 	},
 
 	tick() {
@@ -259,18 +185,12 @@ globalThis.GameOverManager = {
 
 	requestRestart() {
 		if (!this.active || !this.ready || !this.runtime) return;
-		const runtime = this.runtime;
-		const layoutName = this.layoutName || runtime.layout?.name;
+		const layoutName = this.layoutName || this.runtime.layout?.name;
 		this.dismiss();
-		if (globalThis.RestartManager?.restart) {
-			globalThis.RestartManager.restart(runtime);
-			return;
-		}
-		if (typeof globalThis.TransitionManager?.reset === "function") globalThis.TransitionManager.reset();
-		else if (globalThis.TransitionManager) globalThis.TransitionManager.pendingEntry = false;
+		if (globalThis.TransitionManager) globalThis.TransitionManager.pendingEntry = false;
 		if (!layoutName) return;
 		globalThis.RuntimeLoop?.stop?.();
-		runtime.goToLayout(layoutName);
+		this.runtime.goToLayout(layoutName);
 	},
 
 	dismiss() {
@@ -284,7 +204,6 @@ globalThis.GameOverManager = {
 		this.nodes = [];
 		this.veil = null;
 		this.card = null;
-		this.closeCopy();
 		this.active = false;
 		this.ready = false;
 		this.elapsed = 0;

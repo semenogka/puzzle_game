@@ -637,9 +637,9 @@
 						"bold": false,
 						"italic": false,
 						"color": [
-							1,
-							1,
-							1,
+							0.06,
+							0.06,
+							0.08,
 							1
 						],
 						"horizontal-alignment": "left",
@@ -904,8 +904,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 441,
-						"y": 739,
+						"x": 440,
+						"y": 736.5,
 						"width": 866,
 						"height": 519,
 						"originX": 0.5,
@@ -914,7 +914,7 @@
 							1,
 							1,
 							1,
-							0
+							1
 						],
 						"z": 0,
 						"angle": 0
@@ -948,7 +948,7 @@
 							1,
 							1,
 							1,
-							0
+							1
 						],
 						"z": 0,
 						"angle": 0

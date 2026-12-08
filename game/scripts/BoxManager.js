@@ -262,7 +262,7 @@ globalThis.BoxManager = {
 
 	checkGroundCollisions(boxes, grounds) {
 		for (const box of boxes) {
-			if (this.motions.has(box) || globalThis.GravityManager?.lifted?.(box)) continue;
+			if (this.motions.has(box)) continue;
 
 			const prev = this.previousPositions.get(box);
 			if (!prev) continue;
@@ -442,6 +442,7 @@ globalThis.BoxManager = {
 
 					box.x += nx * (offset + 1) * direction;
 					box.y += ny * (offset + 1) * direction;
+
 					break;
 				}
 
