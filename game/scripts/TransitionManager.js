@@ -250,11 +250,11 @@ globalThis.TransitionManager = {
 		let y = fromY + (toY - fromY) * blend;
 		const done = t >= 1;
 		if (!done && this.broken) {
-			if (Math.random() < 0.5) {
-				x += (Math.random() - 0.5) * 42;
-				y += (Math.random() - 0.5) * 26;
+			if (Math.random() < 0.22) {
+				x += (Math.random() - 0.5) * 16;
+				y += (Math.random() - 0.5) * 10;
 			}
-			if (Math.random() < 0.28) player.angleDegrees = (Math.random() - 0.5) * 34;
+			if (Math.random() < 0.1) player.angleDegrees = (Math.random() - 0.5) * 12;
 		}
 		try {
 			player.x = x;
@@ -290,6 +290,7 @@ globalThis.TransitionManager = {
 	},
 
 	start(runtime, player, nextLayout) {
+		if (globalThis.FinalDirector?.intercept?.(runtime, player, nextLayout)) return;
 		if (nextLayout === "Menu") {
 			const current = runtime || this.runtime;
 			this.reset();
@@ -828,7 +829,7 @@ globalThis.TransitionManager = {
 			slices.push({
 				shift: (Math.random() - 0.5) * 80,
 				seed: Math.random() * 999,
-				hue: Math.random(),
+				hue: 0.12 + Math.random() * 0.88,
 				squash: 0.55 + Math.random() * 0.9
 			});
 		}
@@ -913,23 +914,23 @@ globalThis.TransitionManager = {
 			this.placeGlitch();
 			return;
 		}
-		if (Math.random() < 0.14) overlay.hold = 0.035 + Math.random() * 0.09;
-		if (Math.random() < 0.09) {
-			overlay.flash = 0.035 + Math.random() * 0.06;
-			overlay.flashKind = Math.random() < 0.55 ? "red" : "white";
+		if (Math.random() < 0.05) overlay.hold = 0.04 + Math.random() * 0.05;
+		if (Math.random() < 0.03) {
+			overlay.flash = 0.04 + Math.random() * 0.04;
+			overlay.flashKind = "red";
 		}
 		const slices = overlay.slices;
 		for (let i = 0; i < slices.length; i++) {
 			const slice = slices[i];
-			if (Math.random() < 0.42) {
-				const kick = (Math.random() - 0.5) * (70 + (1 - overlay.cover) * 240);
-				slice.shift = Math.max(-280, Math.min(280, slice.shift * 0.35 + kick));
+			if (Math.random() < 0.16) {
+				const kick = (Math.random() - 0.5) * (28 + (1 - overlay.cover) * 70);
+				slice.shift = Math.max(-120, Math.min(120, slice.shift * 0.55 + kick));
 			}
-			if (Math.random() < 0.22) slice.hue = Math.random();
-			if (Math.random() < 0.18) slice.squash = 0.35 + Math.random() * 1.35;
-			slice.seed = Math.random() * 999;
+			if (Math.random() < 0.08) slice.hue = 0.12 + Math.random() * 0.88;
+			if (Math.random() < 0.07) slice.squash = 0.7 + Math.random() * 0.5;
+			if (Math.random() < 0.2) slice.seed = Math.random() * 999;
 		}
-		if (slices.length > 3 && Math.random() < 0.35) {
+		if (slices.length > 3 && Math.random() < 0.1) {
 			const a = (Math.random() * slices.length) | 0;
 			const b = (Math.random() * slices.length) | 0;
 			const tmp = slices[a];
@@ -957,7 +958,7 @@ globalThis.TransitionManager = {
 		for (let i = 0; i < slices.length; i++) {
 			const slice = slices[i];
 			if (Math.random() > cover * 0.9 + 0.06) continue;
-			const y = i * band + (Math.random() < 0.2 ? (Math.random() - 0.5) * band * 1.4 : 0);
+			const y = i * band + (Math.random() < 0.06 ? (Math.random() - 0.5) * band * 0.35 : 0);
 			const shift = slice.shift;
 			ctx.save();
 			ctx.beginPath();
@@ -984,36 +985,34 @@ globalThis.TransitionManager = {
 			const line = this.corruptLine(w + 40, slice.seed + i);
 			ctx.fillStyle = ink;
 			ctx.fillText(line, 6 + shift, y);
-			ctx.fillStyle = "rgba(255,30,40,0.7)";
-			ctx.fillText(line, 10 + shift, y + 1);
-			ctx.fillStyle = "rgba(0,255,220,0.45)";
-			ctx.fillText(line, shift - 2, y + 2);
+			ctx.fillStyle = "rgba(255,30,40,0.22)";
+			ctx.fillText(line, 8 + shift, y + 1);
 			ctx.restore();
 		}
-		const blocks = 4 + ((cover * 8) | 0);
+		const blocks = 2 + ((cover * 3) | 0);
 		for (let i = 0; i < blocks; i++) {
 			if (Math.random() > cover) continue;
-			const bw = 20 + Math.random() * w * 0.28;
-			const bh = 6 + Math.random() * 48;
+			const bw = 16 + Math.random() * w * 0.16;
+			const bh = 4 + Math.random() * 18;
 			const bx = Math.random() * w;
 			const by = Math.random() * h;
 			const roll = Math.random();
-			ctx.fillStyle = roll < 0.33 ? "#ff1230" : roll < 0.66 ? "#00ffd0" : "#000";
-			ctx.globalAlpha = 0.35 + Math.random() * 0.5;
+			ctx.fillStyle = roll < 0.33 ? "#6a1020" : roll < 0.66 ? "#0c3a34" : "#000";
+			ctx.globalAlpha = 0.16 + Math.random() * 0.18;
 			ctx.fillRect(bx, by, bw, bh);
 			ctx.globalAlpha = 1;
 		}
 		const words = overlay.words;
-		const wordCount = 2 + ((cover * 4) | 0);
+		const wordCount = 1 + ((cover * 2) | 0);
 		for (let i = 0; i < wordCount; i++) {
-			if (Math.random() > 0.8 * cover + 0.15) continue;
+			if (Math.random() > 0.55 * cover + 0.1) continue;
 			const word = words[(Math.random() * words.length) | 0];
 			ctx.save();
 			ctx.translate(Math.random() * w, Math.random() * h);
-			ctx.rotate((Math.random() - 0.5) * 0.6);
-			ctx.font = "bold " + (28 + ((Math.random() * 54) | 0)) + "px Consolas, monospace";
-			ctx.fillStyle = Math.random() < 0.5 ? "#ff1e28" : "#f4fff8";
-			ctx.globalAlpha = 0.55 + Math.random() * 0.45;
+			ctx.rotate((Math.random() - 0.5) * 0.25);
+			ctx.font = "bold " + (22 + ((Math.random() * 20) | 0)) + "px Consolas, monospace";
+			ctx.fillStyle = Math.random() < 0.35 ? "#c44858" : "#d7fff2";
+			ctx.globalAlpha = 0.28 + Math.random() * 0.22;
 			ctx.fillText(word, 0, 0);
 			ctx.restore();
 		}
@@ -1021,7 +1020,7 @@ globalThis.TransitionManager = {
 		ctx.fillStyle = "rgba(0,0,0,0.28)";
 		for (let y = 0; y < h; y += 3) ctx.fillRect(0, y, w, 1);
 		if (overlay.flash > 0) {
-			ctx.fillStyle = overlay.flashKind === "red" ? "rgba(255,0,30,0.78)" : "rgba(255,255,255,0.84)";
+			ctx.fillStyle = "rgba(90,8,16,0.28)";
 			ctx.fillRect(0, 0, w, h);
 		}
 	}

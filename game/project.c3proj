@@ -124,15 +124,15 @@
 			"Level20",
 			"Level21",
 			"FinalLevelF1",
-			"FinalLevelF2",
 			"FinalLevelF3",
-			"FinalLevelF4",
-			"FinalLevelF5",
 			"FinalLevelF6",
-			"FinalLevelF7",
 			"FinalLevelF8",
 			"FinalLevelF9",
-			"FinalLevelF10"
+			"FinalLevelF5",
+			"FinalLevelF7",
+			"FinalLevelF2",
+			"FinalLevelF4",
+			"FinalLevel10"
 		],
 		"subfolders": []
 	},
@@ -413,6 +413,14 @@
 					"script-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "FinalDirector.js",
+					"type": "application/javascript",
+					"sid": 881529000000200,
+					"script-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": []
@@ -484,6 +492,14 @@
 					"name": "peek.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 934351728648901,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Final.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 287753224324947,
 					"file-info": {
 						"purpose": "none"
 					}

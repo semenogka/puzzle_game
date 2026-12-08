@@ -20,7 +20,8 @@ globalThis.MusicManager = {
 		if (runtime) this.runtime = runtime;
 		if (!this.runtime?.assets) return;
 
-		const track = trackName || this.defaultTrack;
+		let track = trackName || this.defaultTrack;
+		if (globalThis.FinalDirector?.live && track === this.defaultTrack) track = "Final.webm";
 		if (this.currentTrack === track && (this.audio || this.loading)) {
 			this.started = true;
 			if (this.audio) {

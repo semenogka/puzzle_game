@@ -63,7 +63,7 @@
 						"globalThis.SoundManager.initialize(runtime);",
 						"spikeManager.initialize(runtime);",
 						"spikeManager.isTimer = false;",
-						"globalThis.TransitionManager.initialize(runtime, player);",
+						"globalThis.TransitionManager.initialize(runtime, player, true);",
 						"",
 						"function checkLevelTransition() {",
 						"\tif (levelChanging || isDead || playerManager.crushed || !player || !door) return;",

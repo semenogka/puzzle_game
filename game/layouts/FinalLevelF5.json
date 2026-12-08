@@ -15,7 +15,7 @@
 						"enable-collisions": false,
 						"live-preview": false
 					},
-					"uid": 440,
+					"uid": 604,
 					"sid": 161742683281213,
 					"tags": "bg-sky",
 					"instanceVariables": {},
@@ -49,7 +49,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 441,
+					"uid": 605,
 					"sid": 123951845947644,
 					"tags": "gravity",
 					"instanceVariables": {},
@@ -83,7 +83,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 442,
+					"uid": 589,
 					"sid": 398662717435736,
 					"tags": "",
 					"instanceVariables": {},
@@ -167,7 +167,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 445,
+					"uid": 591,
 					"sid": 976318498611944,
 					"tags": "",
 					"instanceVariables": {},
@@ -209,7 +209,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 449,
+					"uid": 595,
 					"sid": 787952494365735,
 					"tags": "spike",
 					"instanceVariables": {},
@@ -251,7 +251,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 451,
+					"uid": 597,
 					"sid": 797859832945046,
 					"tags": "spike",
 					"instanceVariables": {},
@@ -293,7 +293,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 452,
+					"uid": 598,
 					"sid": 479073288230403,
 					"tags": "",
 					"instanceVariables": {},
@@ -335,7 +335,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 453,
+					"uid": 599,
 					"sid": 146040749294774,
 					"tags": "",
 					"instanceVariables": {},
@@ -377,7 +377,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 454,
+					"uid": 600,
 					"sid": 471118409430718,
 					"tags": "",
 					"instanceVariables": {},
@@ -419,7 +419,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 511,
+					"uid": 601,
 					"sid": 372983341740016,
 					"tags": "spike",
 					"instanceVariables": {},
@@ -461,7 +461,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 443,
+					"uid": 590,
 					"sid": 743563862399579,
 					"tags": "gravity dotted",
 					"instanceVariables": {},
@@ -509,7 +509,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 446,
+					"uid": 592,
 					"sid": 174946122534060,
 					"tags": "gravity up",
 					"instanceVariables": {},
@@ -557,7 +557,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 447,
+					"uid": 593,
 					"sid": 351994773264712,
 					"tags": "gravity dotted",
 					"instanceVariables": {},
@@ -605,7 +605,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 448,
+					"uid": 594,
 					"sid": 864762906779709,
 					"tags": "",
 					"instanceVariables": {},
@@ -647,7 +647,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 450,
+					"uid": 596,
 					"sid": 960187008987475,
 					"tags": "spike",
 					"instanceVariables": {},
@@ -689,7 +689,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 550,
+					"uid": 602,
 					"sid": 617288149264548,
 					"tags": "",
 					"instanceVariables": {},
@@ -731,7 +731,7 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 569,
+					"uid": 603,
 					"sid": 319126313419174,
 					"tags": "",
 					"instanceVariables": {},

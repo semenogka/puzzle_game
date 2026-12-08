@@ -1442,8 +1442,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 445,
-						"y": 945,
+						"x": 475,
+						"y": 928,
 						"width": 63,
 						"height": 73,
 						"originX": 0.5,
@@ -1494,6 +1494,216 @@
 							1,
 							1,
 							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 606,
+					"sid": 641485659511288,
+					"tags": "maze plain",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 481,
+						"y": 453.5,
+						"width": 60,
+						"height": 161,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.88,
+							0.2,
+							0.2,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 607,
+					"sid": 182639659468908,
+					"tags": "maze plain",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 717,
+						"y": 185,
+						"width": 60,
+						"height": 105,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.88,
+							0.2,
+							0.2,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 608,
+					"sid": 500570933890155,
+					"tags": "maze pink",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 542,
+						"y": 595.5,
+						"width": 26,
+						"height": 78,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.88,
+							0.2,
+							0.2,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 609,
+					"sid": 733304473737866,
+					"tags": "maze plain",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 376.5,
+						"y": 594,
+						"width": 113,
+						"height": 78,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.88,
+							0.2,
+							0.2,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 610,
+					"sid": 630586815831099,
+					"tags": "maze pink",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 690,
+						"y": 752,
+						"width": 113,
+						"height": 92,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.88,
+							0.2,
+							0.2,
 							1
 						],
 						"z": 0,

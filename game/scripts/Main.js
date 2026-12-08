@@ -26,6 +26,7 @@ import "./RainManager.js";
 import "./VeilManager.js";
 import "./WindowManager.js";
 import "./IntroManager.js";
+import "./FinalDirector.js";
 import "./CrtManager.js";
 
 globalThis.RuntimeLoop = {
@@ -65,6 +66,7 @@ globalThis.RuntimeLoop = {
 				globalThis.PauseManager.tick();
 				return;
 			}
+			if (globalThis.FinalDirector?.blocking) return;
 			const tick = this.tick;
 			if (!tick) return;
 			try {
@@ -94,6 +96,7 @@ runOnStartup(runtime => {
 		globalThis.VeilManager.bind(runtime);
 		globalThis.WindowManager.bind(runtime);
 		globalThis.IntroManager.bind(runtime);
+		globalThis.FinalDirector.bind(runtime);
 		globalThis.CrtManager.bind(runtime);
 		globalThis.GlassesManager.bind(runtime);
 

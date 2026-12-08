@@ -647,6 +647,7 @@ globalThis.MenuManager = {
 
 	go(layout) {
 		if (!this.runtime) return;
+		if (globalThis.FinalDirector?.interceptMenu?.(this.runtime, layout)) return;
 
 		this.open = false;
 		this.drag = "";

@@ -67,7 +67,7 @@ globalThis.GlassesManager = {
 
 	covers(name) {
 		if (!name) return false;
-		if (name === "FinalLevelF1" || name === "FinalLevelF3") return true;
+		if (name === "FinalLevelF1" || name === "FinalLevelF3" || name === "FinalLevelF6") return true;
 		if (!name.startsWith("Level")) return false;
 
 		const number = Number(name.slice(5));
