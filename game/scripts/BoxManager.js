@@ -446,7 +446,7 @@ globalThis.BoxManager = {
 		if (!lines?.length) return;
 
 		for (const line of lines) {
-			if (!line) continue;
+			if (!line || line.destroyed) continue;
 
 			const angle = line.angle ?? 0;
 			const nx = -Math.sin(angle);

@@ -225,6 +225,7 @@ globalThis.FrameManager = {
 				this.frameLanded = false;
 				this.boxesInFrame = [...boxes];
 				this.updatePercentText(percentTextObject, 100);
+				this.clearLines();
 				this.startCameraShake();
 
 				this.boxesInFrame.forEach(box => {
@@ -235,8 +236,52 @@ globalThis.FrameManager = {
 		});
 	},
 
+	clearLines() {
+		const lines = this.runtime?.objects?.DottedLine?.getAllInstances?.() || [];
+		for (let i = 0; i < lines.length; i++) {
+			const line = lines[i];
+			if (!line || line.destroyed) continue;
+			const solid = line.behaviors?.["Твёрдый"] || line.behaviors?.["Solid"];
+			if (solid && solid.isEnabled !== false) {
+				try { solid.isEnabled = false; } catch (error) {}
+			}
+			try { line.opacity = 0; } catch (error) {}
+			try { line.destroy(); } catch (error) {}
+		}
+	},
+
+	ride(frame, dy) {
+		if (!dy || !frame) return;
+		const player = this.runtime?.objects?.Player?.getFirstInstance?.();
+		const manager = globalThis.PlayerManager;
+		if (!player || player.destroyed) return;
+
+		let body;
+		let host;
+		try {
+			body = manager?.actorBox ? manager.actorBox(player) : player.getBoundingBox();
+			host = frame.getBoundingBox();
+		} catch (error) {
+			return;
+		}
+
+		if (body.top > host.bottom - 4) return;
+
+		const onPicture =
+			body.right > host.left &&
+			body.left < host.right &&
+			body.bottom > host.top - 12 &&
+			body.top < host.bottom;
+		const support = manager?.support;
+		const held = support === frame || (this.boxesInFrame && this.boxesInFrame.indexOf(support) >= 0);
+		if (!onPicture && !held) return;
+
+		try { player.y += dy; } catch (error) {}
+	},
+
 	handleFrameFalling(grounds, deltaTime) {
 		if (!this.frameFalling) return;
+		this.clearLines();
 
 		const frame = this.runtime.objects.Frame.getFirstInstance();
 		if (!frame) return;
@@ -273,6 +318,7 @@ globalThis.FrameManager = {
 		this.boxesInFrame.forEach(box => {
 			box.y += actualMoveY;
 		});
+		this.ride(frame, actualMoveY);
 
 		if (hitGround) {
 			this.frameVelocityY = 0;

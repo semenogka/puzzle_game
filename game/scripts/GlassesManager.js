@@ -6,7 +6,7 @@ globalThis.GlassesManager = {
 	stepTick: -1,
 	shown: 0,
 	target: 0,
-	duration: 0.24,
+	duration: 0.12,
 	prevDown: false,
 	veil: null,
 	veilOpacity: 0,

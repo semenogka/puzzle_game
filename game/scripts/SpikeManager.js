@@ -3,6 +3,7 @@ globalThis.SpikeManager = {
 	layoutName: "",
 	spikes: [],
 	timer: 0.0,
+	duration: 1.0,
 	isTimer: false,
 	isSpike(inst) {
 		if (!inst) return false;
@@ -59,6 +60,7 @@ globalThis.SpikeManager = {
 		this.layoutName = "";
 		this.spikes = [];
 		this.timer = 0;
+		this.duration = 1.0;
 		this.isTimer = false;
 	},
 

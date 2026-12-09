@@ -61,11 +61,11 @@
 							"points": [
 								0.5139775390625001,
 								0,
-								0.550865234375,
+								0.5268650385423097,
 								0,
+								0.9760000727220031,
 								1,
-								1,
-								0,
+								0.04400000095367432,
 								1
 							]
 						},
@@ -96,13 +96,13 @@
 						"imageSpriteId": 7397986,
 						"collisionPoly": {
 							"points": [
-								0,
+								0.044000000953674304,
 								0,
 								0.59270703125,
 								0,
-								0.05087500000000016,
-								0.9817841796875,
-								0,
+								0.1028749767130068,
+								1,
+								0.05199997671300661,
 								1
 							]
 						},
@@ -426,6 +426,45 @@
 				],
 				"sid": 777073638351876,
 				"name": "Boot",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.724,
+						"originY": 0.176,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 131763,
+						"collisionPoly": {
+							"points": [
+								0.22799998950958264,
+								0,
+								1,
+								0,
+								1,
+								1,
+								0,
+								1,
+								0,
+								0.832
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 391478365746564,
+				"name": "new",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,

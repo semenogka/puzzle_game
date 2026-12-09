@@ -150,6 +150,7 @@ globalThis.PauseManager = {
 		this.wantMenu = false;
 		this.menuWait = 0;
 		this.close();
+		globalThis.FinalDirector?.dismiss?.();
 		globalThis.RuntimeLoop?.stop?.();
 		runtime.goToLayout("Menu");
 	},

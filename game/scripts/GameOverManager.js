@@ -52,6 +52,8 @@ globalThis.GameOverManager = {
 			playerManager.velocityY = 0;
 			playerManager.runPlaying = false;
 		}
+		try { if (player) player.animationSpeed = 0; } catch (error) {}
+		try { player?.stopAnimation?.(); } catch (error) {}
 		globalThis.SoundManager?.stopAll();
 		// A death during the bit rain leaves entryPhase on "bits" and hides the zone veil.
 		if (typeof globalThis.TransitionManager?.reset === "function") globalThis.TransitionManager.reset();

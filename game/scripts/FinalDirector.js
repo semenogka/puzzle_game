@@ -105,11 +105,14 @@ globalThis.FinalDirector = {
 	},
 
 	stopRun() {
-		this.live = false;
 		this.passed = true;
+		this.dismiss();
+	},
+
+	dismiss() {
+		this.live = false;
+		this.dropHud();
 		this.clearShake();
-		this.hideTimer();
-		this.hideCode();
 	},
 
 	passing() {
@@ -121,11 +124,15 @@ globalThis.FinalDirector = {
 		this.runtime = runtime || this.runtime;
 		const name = this.runtime?.layout?.name || "";
 		if (this.blocking) return;
-		if (!this.final(name) || this.passed || this.passing()) {
-			this.clearShake();
+		if (!this.final(name)) {
+			this.dismiss();
+			this.dropCut();
+			return;
+		}
+		if (this.passed || this.passing()) {
 			this.hideTimer();
 			this.hideCode();
-			if (!this.blocking) this.dropCut();
+			this.clearShake();
 			return;
 		}
 		if (!this.live) {
@@ -146,7 +153,16 @@ globalThis.FinalDirector = {
 			return;
 		}
 		const name = this.runtime?.layout?.name || "";
-		if (!this.final(name) || this.passed) return;
+		if (!this.final(name)) {
+			if (this.live || this.timer || this.code || this.tools || this.shakeLayer) this.dismiss();
+			return;
+		}
+		if (this.passed) {
+			this.hideTimer();
+			this.hideCode();
+			this.clearShake();
+			return;
+		}
 		if (this.passing()) {
 			this.hideTimer();
 			this.hideCode();
@@ -329,6 +345,18 @@ globalThis.FinalDirector = {
 		if (this.tools) this.tools.style.display = "none";
 	},
 
+	dropHud() {
+		try { this.timer?.remove?.(); } catch (error) {}
+		try { this.tools?.remove?.(); } catch (error) {}
+		try { this.code?.remove?.(); } catch (error) {}
+		this.timer = null;
+		this.digits = null;
+		this.bar = null;
+		this.tools = null;
+		this.code = null;
+		this.slots = [];
+	},
+
 	paintTools() {
 		const name = this.runtime?.layout?.name || "";
 		const list = this.toolsFor(name);
@@ -474,9 +502,18 @@ globalThis.FinalDirector = {
 
 	clearShake() {
 		const layer = this.shakeLayer;
-		if (layer && (this.ox || this.oy)) this.shift(layer, 0, 0);
+		const ox = this.ox;
+		const oy = this.oy;
+		this.shakeLayer = null;
 		this.ox = 0;
 		this.oy = 0;
-		this.shakeLayer = null;
+		if (!layer || (!ox && !oy)) return;
+		try {
+			if (typeof layer.scrollTo === "function") layer.scrollTo(layer.scrollX - ox, layer.scrollY - oy);
+			else {
+				layer.scrollX -= ox;
+				layer.scrollY -= oy;
+			}
+		} catch (error) {}
 	}
 };

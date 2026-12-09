@@ -61,9 +61,38 @@ globalThis.CrushManager = {
 		return box;
 	},
 
+	frameOf() {
+		const runtime = globalThis.PlayerManager?.runtime;
+		try {
+			return runtime?.objects?.Frame?.getFirstInstance?.() || null;
+		} catch (error) {
+			return null;
+		}
+	},
+
+	inPicture(inst, frame) {
+		if (!inst || !frame) return false;
+		if (inst === frame) return true;
+
+		let box;
+		let host;
+		try {
+			box = inst.getBoundingBox();
+			host = frame.getBoundingBox();
+		} catch (error) {
+			return false;
+		}
+
+		const cx = (box.left + box.right) * 0.5;
+		const cy = (box.top + box.bottom) * 0.5;
+		return cx > host.left && cx < host.right && cy > host.top && cy < host.bottom;
+	},
+
 	isCrushed(player, grounds, boxes) {
 		if (!this.active) return false;
 		if (!player) return false;
+
+		const frame = this.frameOf();
 
 		const manager = globalThis.PlayerManager;
 		const playerBox = this.faceDown(manager?.actorBox
@@ -159,6 +188,8 @@ globalThis.CrushManager = {
 					support.bottom >= playerBox.top - 10 &&
 					support.bottom <= mid + 4 &&
 					support.top < playerBox.top + 4;
+
+				if (this.inPicture(list[i], frame) && this.inPicture(list[j], frame)) continue;
 
 				if (floorUnderFeet || ceilingOverHead) return true;
 			}

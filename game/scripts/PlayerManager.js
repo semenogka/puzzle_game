@@ -27,6 +27,28 @@ globalThis.PlayerManager = {
     joined: [],
     boundCache: [],
     boundCount: 0,
+    polyAxes: new Float64Array(24),
+    boxShapes: {
+        Triangle: { ox: 0.5, oy: 0.5, pts: [0.5139775390625, 0, 0.5268650385423097, 0, 0.9760000727220031, 1, 0.04400000095367432, 1] },
+        Angle: { ox: 0.5, oy: 0.5, pts: [0.044000000953674304, 0, 0.59270703125, 0, 0.1028749767130068, 1, 0.05199997671300661, 1] },
+        Angle2: { ox: 0.5, oy: 0.5, pts: [0, 0, 1, 0, 1, 1, 0.4814326171875, 0.529052734375] },
+        Cut: { ox: 0.5, oy: 0.5, pts: [0.5563037109375, 0, 1, 0, 1, 1, 0, 1] },
+        Cut2: { ox: 0.5, oy: 0.5, pts: [0.7993857421875, 0, 1, 0, 1, 1, 0, 1] },
+        Angle3: { ox: 0.5, oy: 0.5, pts: [0, 0, 0.34081640625, 0.35339453125, 1, 1, 0, 1] },
+        Cut3: { ox: 0.5, oy: 0.5, pts: [0, 0, 1, 0, 1, 1, 0.6422939453125, 1] },
+        Triangle2: { ox: 0.5, oy: 0.5, pts: [0.4979775875438355, 0.02400006155534356, 0.5188653313376708, 0.02799991515766305, 0.8760002414530035, 0.7920000931479733, 0.852000276184088, 0.9960000121203338, 0, 1] },
+        Boot: { ox: 0.724, oy: 0.176, pts: [0.712, 0, 1, 0, 1, 1, 0, 1, 0, 0.832] },
+        new: { ox: 0.724, oy: 0.176, pts: [0.22799998950958264, 0, 1, 0, 1, 1, 0, 1, 0, 0.832] }
+    },
+    box2Shapes: {
+        Triangle: { ox: 0.5, oy: 0.5, pts: [0.5139775390625, 0, 0.550865234375, 0, 1, 1, 0, 1] },
+        Angle: { ox: 0.5, oy: 0.5, pts: [0, 0, 0.59270703125, 0, 0.050875, 0.9817841796875, 0, 1] },
+        Angle2: { ox: 0.5, oy: 0.5, pts: [0, 0, 1, 0, 1, 1, 0.4814326171875, 0.529052734375] },
+        Cut: { ox: 0.5, oy: 0.5, pts: [0.5563037109375, 0, 1, 0, 1, 1, 0, 1] },
+        Cut2: { ox: 0.5, oy: 0.5, pts: [0.7993857421875, 0, 1, 0, 1, 1, 0, 1] },
+        Angle3: { ox: 0.5, oy: 0.5, pts: [0, 0, 0.34081640625, 0.35339453125, 1, 1, 0, 1] },
+        Cut3: { ox: 0.5, oy: 0.5, pts: [0, 0, 1, 0, 1, 1, 0.6422939453125, 1] }
+    },
 
     reset() {
         this.keys.clear();
@@ -149,9 +171,21 @@ globalThis.PlayerManager = {
 
             if (!obstacle) {
                 rect.inst = null;
+                rect.shaped = false;
                 continue;
             }
 
+            const shape = this.shapeOf(obstacle);
+
+            if (shape) {
+                this.placeShape(rect, obstacle, shape);
+                rect.shaped = true;
+                rect.tilted = false;
+                rect.inst = obstacle;
+                continue;
+            }
+
+            rect.shaped = false;
             const angle = obstacle.angle || 0;
 
             if (this.aligned(angle)) {
@@ -226,6 +260,99 @@ globalThis.PlayerManager = {
         }
 
         return false;
+    },
+
+    shapeOf(inst) {
+        const type = inst?.objectType?.name;
+        const table = type === "Box" ? this.boxShapes : type === "Box2" ? this.box2Shapes : null;
+        if (!table) return null;
+        return table[inst.animationName] || null;
+    },
+
+    placeShape(rect, inst, shape) {
+        const w = inst.width || 0;
+        const h = inst.height || 0;
+        const cos = Math.cos(inst.angle || 0);
+        const sin = Math.sin(inst.angle || 0);
+        const src = shape.pts;
+        const dst = rect.pts || (rect.pts = []);
+        const n = src.length >> 1;
+
+        for (let i = 0; i < n; i++) {
+            const lx = (src[i * 2] - shape.ox) * w;
+            const ly = (src[i * 2 + 1] - shape.oy) * h;
+            dst[i * 2] = inst.x + lx * cos - ly * sin;
+            dst[i * 2 + 1] = inst.y + lx * sin + ly * cos;
+        }
+
+        rect.n = n;
+    },
+
+    polyHit(playerBox, pose) {
+        const pts = pose.pts;
+        const n = pose.n || 0;
+        if (!pts || n < 3) return null;
+
+        const pcx = (playerBox.left + playerBox.right) / 2;
+        const pcy = (playerBox.top + playerBox.bottom) / 2;
+        const pw = (playerBox.right - playerBox.left) / 2;
+        const ph = (playerBox.bottom - playerBox.top) / 2;
+        const axes = this.polyAxes;
+        let axisCount = 2;
+
+        axes[0] = 1;
+        axes[1] = 0;
+        axes[2] = 0;
+        axes[3] = 1;
+
+        for (let i = 0; i < n; i++) {
+            const j = (i + 1) % n;
+            const ex = pts[j * 2] - pts[i * 2];
+            const ey = pts[j * 2 + 1] - pts[i * 2 + 1];
+            const len = Math.hypot(ex, ey);
+            if (len < 0.001) continue;
+            const slot = axisCount * 2;
+            if (slot + 1 >= axes.length) break;
+            axes[slot] = ey / len;
+            axes[slot + 1] = -ex / len;
+            axisCount++;
+        }
+
+        let best = Infinity;
+        let pushX = 0;
+        let pushY = 0;
+        const sign = this.gravitySign();
+
+        for (let a = 0; a < axisCount; a++) {
+            const nx = axes[a * 2];
+            const ny = axes[a * 2 + 1];
+            let minP = Infinity;
+            let maxP = -Infinity;
+
+            for (let i = 0; i < n; i++) {
+                const d = pts[i * 2] * nx + pts[i * 2 + 1] * ny;
+                if (d < minP) minP = d;
+                if (d > maxP) maxP = d;
+            }
+
+            const center = pcx * nx + pcy * ny;
+            const radius = pw * Math.abs(nx) + ph * Math.abs(ny);
+            const overlap = Math.min(center + radius, maxP) - Math.max(center - radius, minP);
+
+            if (overlap <= 0) return null;
+            if (overlap >= best) continue;
+
+            best = overlap;
+
+            const mid = (minP + maxP) / 2;
+            let direction = center > mid ? 1 : center < mid ? -1 : 0;
+            if (direction === 0) direction = ny * sign > 0 ? -1 : 1;
+
+            pushX = nx * direction * overlap;
+            pushY = ny * direction * overlap;
+        }
+
+        return { pen: best, pushX, pushY };
     },
 
     aligned(angle) {
@@ -382,17 +509,20 @@ globalThis.PlayerManager = {
 
                 if (!obstacle) continue;
 
-                const hit = obstacleBox.tilted
-                    ? this.orientedHit(playerBox, obstacleBox)
-                    : this.separation(playerBox, obstacleBox);
+                const shaped = !!obstacleBox.shaped;
+                const hit = shaped
+                    ? this.polyHit(playerBox, obstacleBox)
+                    : obstacleBox.tilted
+                        ? this.orientedHit(playerBox, obstacleBox)
+                        : this.separation(playerBox, obstacleBox);
 
                 if (!hit || hit.pen >= minOverlap) continue;
 
                 minOverlap = hit.pen;
                 deepestObstacle = obstacle;
-                deepestTilted = !!obstacleBox.tilted;
+                deepestTilted = !!obstacleBox.tilted || shaped;
 
-                if (obstacleBox.tilted) {
+                if (obstacleBox.tilted || shaped) {
                     pushDirectionX = hit.pushX;
                     pushDirectionY = hit.pushY;
                 } else {
@@ -637,7 +767,12 @@ globalThis.PlayerManager = {
             this.velocityX = 0;
             this.velocityY = 0;
             this.setRunSound(false);
-            this.animate(player);
+            if (this.crushed || globalThis.GameOverManager?.active) {
+                try { if (player) player.animationSpeed = 0; } catch (error) {}
+                try { player?.stopAnimation?.(); } catch (error) {}
+            } else {
+                this.animate(player);
+            }
 
             return {
                 jumpedFromBox: false,
@@ -692,7 +827,7 @@ globalThis.PlayerManager = {
         }
 
         if (this.onGround && globalThis.SpikeManager?.isTimer && !globalThis.SpikeManager.isSpike(this.support)) {
-            globalThis.SpikeManager.timer = 1.0;
+            globalThis.SpikeManager.timer = globalThis.SpikeManager.duration || 1.0;
         }
 
         this.animate(player);
