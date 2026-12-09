@@ -87,6 +87,7 @@ runOnStartup(runtime => {
 		globalThis.GameOverManager.initialize(runtime);
 		globalThis.TransitionManager.bind(runtime);
 		globalThis.EffectManager.bind(runtime);
+		globalThis.BoxManager.bind(runtime);
 		globalThis.RuntimeLoop.bind(runtime);
 		globalThis.MenuManager.bind(runtime);
 		globalThis.PauseManager.bind(runtime);

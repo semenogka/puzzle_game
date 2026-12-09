@@ -18,6 +18,62 @@ globalThis.BoxManager = {
 		this.dragHeld = null;
 	},
 
+	enforceDottedLines(runtime) {
+		const layout = runtime?.layout;
+		if (!layout || layout.name === "Menu") return;
+		if (globalThis.PauseManager?.paused) return;
+		if (globalThis.FinalDirector?.blocking) return;
+		if (globalThis.GameOverManager?.active) return;
+
+		const type = runtime.objects?.Box;
+		const lines = runtime.objects?.DottedLine?.getAllInstances?.() || [];
+		if (!type || !lines.length) return;
+
+		const boxes = type.getAllInstances?.() || [];
+		if (!boxes.length) return;
+
+		this.checkDottedLine(boxes, lines);
+
+		return boxes;
+	},
+
+	syncPrevious(boxes) {
+		if (!boxes) return;
+
+		for (const box of boxes) {
+			const previous = this.previousPositions.get(box);
+			if (!previous) continue;
+			previous.x = box.x;
+			previous.y = box.y;
+		}
+	},
+
+	bind(runtime) {
+		if (this.bound || !runtime) return;
+		this.bound = true;
+
+		const enforce = (sync) => {
+			try {
+				if (globalThis.RuntimeLoop?.leaving) return;
+				const boxes = this.enforceDottedLines(runtime);
+				if (sync) this.syncPrevious(boxes);
+			} catch (error) {}
+		};
+
+		// "tick2" runs at the end of a tick, after behaviors have updated. The
+		// built-in Drag & Drop behavior can move a box after the regular "tick"
+		// handler has already finished, so clamping again there means a fast
+		// drag cannot leave the box on the wrong side of a dotted line.
+		runtime.addEventListener("tick2", () => enforce(true));
+
+		// Drag & Drop moves the instance directly from pointermove events, which
+		// can arrive between ticks. The runtime dispatch order for a DOM event is
+		// the behavior's internal listener first and user script listeners after,
+		// so clamping here happens right after the drag position is applied and
+		// before the frame is drawn.
+		runtime.addEventListener("pointermove", () => enforce(false));
+	},
+
 	register(boxes) {
 		for (const box of boxes) {
 			if (!this.startPositions.has(box)) {
@@ -306,6 +362,35 @@ globalThis.BoxManager = {
 		return !!(behavior && (behavior.isDragging || behavior.dragging));
 	},
 
+	dotted(box) {
+		if (!box) return false;
+		if (typeof box.hasTag === "function" && box.hasTag("dotted")) return true;
+		if (typeof box.getAllTags === "function") {
+			for (const tag of box.getAllTags()) {
+				if (this.hasWord(tag, "dotted")) return true;
+			}
+		}
+		const raw = box.tags ?? box.tag;
+		if (typeof raw === "string") {
+			if (this.hasWord(raw, "dotted")) return true;
+		} else if (raw && typeof raw[Symbol.iterator] === "function") {
+			for (const tag of raw) {
+				if (this.hasWord(tag, "dotted")) return true;
+			}
+		}
+		return false;
+	},
+
+	hasWord(value, word) {
+		const text = String(value ?? "").toLowerCase();
+		if (!text) return false;
+		const parts = text.split(/\s+/);
+		for (let i = 0; i < parts.length; i++) {
+			if (parts[i] === word) return true;
+		}
+		return false;
+	},
+
 	red(box) {
 		return String(box?.animationName || "").toLowerCase() === "square";
 	},
@@ -358,6 +443,8 @@ globalThis.BoxManager = {
 	},
 
 	checkDottedLine(boxes, lines) {
+		if (!lines?.length) return;
+
 		for (const line of lines) {
 			if (!line) continue;
 
@@ -367,87 +454,67 @@ globalThis.BoxManager = {
 			const dx = Math.cos(angle);
 			const dy = Math.sin(angle);
 
-			const halfLength = line.width / 2;
+			const halfLength = Math.abs(line.width ?? 0) / 2;
 			const lineProjection = line.x * nx + line.y * ny;
 
 			for (const box of boxes) {
-				if (this.motions.has(box) || this.lockedBoxes.has(box)) continue;
+				if (!box || box.destroyed || this.motions.has(box) || this.lockedBoxes.has(box)) continue;
 
-				const hasDottedTag =
-					box.tags?.includes('dotted') ||
-					box.tag === 'dotted' ||
-					box.hasTag?.('dotted');
-
-				if (!hasDottedTag) continue;
+				if (!this.dotted(box)) continue;
 
 				const startPos = this.startPositions.get(box);
-				const prevPos = this.previousPositions.get(box);
+				if (!startPos) continue;
 
-				if (!startPos || !prevPos) continue;
+				const startProjection = startPos.x * nx + startPos.y * ny;
 
-				const dxMove = box.x - prevPos.x;
-				const dyMove = box.y - prevPos.y;
-				const distance = Math.hypot(dxMove, dyMove);
-				const steps = Math.max(1, Math.ceil(distance / 10));
+				// If the box started on the line there is no meaningful side to keep it on.
+				if (Math.abs(startProjection - lineProjection) < 0.5) continue;
 
-				const originalX = box.x;
-				const originalY = box.y;
+				const direction = startProjection < lineProjection ? -1 : 1;
 
-				for (let i = 1; i <= steps; i++) {
-					const ratio = i / steps;
+				const bounds = box.getBoundingBox();
+				const corners = [
+					[bounds.left, bounds.top],
+					[bounds.right, bounds.top],
+					[bounds.left, bounds.bottom],
+					[bounds.right, bounds.bottom]
+				];
 
-					box.x = prevPos.x + dxMove * ratio;
-					box.y = prevPos.y + dyMove * ratio;
+				let minAlong = Infinity;
+				let maxAlong = -Infinity;
+				let minProjection = Infinity;
+				let maxProjection = -Infinity;
 
-					const bounds = box.getBoundingBox();
+				for (const [x, y] of corners) {
+					const along = (x - line.x) * dx + (y - line.y) * dy;
+					const projection = x * nx + y * ny;
 
-					const corners = [
-						[bounds.left, bounds.top],
-						[bounds.right, bounds.top],
-						[bounds.left, bounds.bottom],
-						[bounds.right, bounds.bottom]
-					];
-
-					let minAlong = Infinity;
-					let maxAlong = -Infinity;
-					let minProjection = Infinity;
-					let maxProjection = -Infinity;
-
-					for (const [x, y] of corners) {
-						const along = (x - line.x) * dx + (y - line.y) * dy;
-						const projection = x * nx + y * ny;
-
-						minAlong = Math.min(minAlong, along);
-						maxAlong = Math.max(maxAlong, along);
-						minProjection = Math.min(minProjection, projection);
-						maxProjection = Math.max(maxProjection, projection);
-					}
-
-					const insideLine =
-						maxAlong >= -halfLength &&
-						minAlong <= halfLength;
-
-					const crossedLine =
-						minProjection <= lineProjection &&
-						maxProjection >= lineProjection;
-
-					if (!insideLine || !crossedLine) continue;
-
-					const centerProjection = startPos.x * nx + startPos.y * ny;
-					const direction = centerProjection < lineProjection ? -1 : 1;
-
-					const offset = direction < 0
-						? maxProjection - lineProjection
-						: lineProjection - minProjection;
-
-					box.x += nx * (offset + 1) * direction;
-					box.y += ny * (offset + 1) * direction;
-					break;
+					minAlong = Math.min(minAlong, along);
+					maxAlong = Math.max(maxAlong, along);
+					minProjection = Math.min(minProjection, projection);
+					maxProjection = Math.max(maxProjection, projection);
 				}
 
-				if (box.x !== originalX || box.y !== originalY) {
-					this.enableOrDisableDragging(box, true);
-				}
+				// Only enforce the line where it actually exists, so a box can
+				// still be moved around the end of a shorter line.
+				if (maxAlong < -halfLength || minAlong > halfLength) continue;
+
+				// Already fully on the side where the box started: nothing to do.
+				if (direction < 0 && maxProjection <= lineProjection) continue;
+				if (direction > 0 && minProjection >= lineProjection) continue;
+
+				// This is the important part: do not wait until the box overlaps
+				// the line. If a fast drag jumps the box completely past the line
+				// in one frame, it is still on the wrong side, so push it back to
+				// the side it started on. This makes the line a hard boundary.
+				const penetration = direction < 0
+					? maxProjection - lineProjection
+					: lineProjection - minProjection;
+
+				const push = penetration + 1;
+
+				box.x += nx * push * direction;
+				box.y += ny * push * direction;
 			}
 		}
 	},
@@ -556,7 +623,6 @@ globalThis.BoxManager = {
 		this.updateLockedBoxes(deltaTime);
 		this.updateMotions(boxes, deltaTime, player);
 		this.checkCameraBounds(boxes, viewport);
-		this.checkDottedLine(boxes, lines);
 		this.checkGroundCollisions(boxes, grounds);
 		this.checkBoxCollisions(boxes);
 
@@ -564,6 +630,7 @@ globalThis.BoxManager = {
 			this.checkPlayerCollisions(boxes, player);
 		}
 
+		this.checkDottedLine(boxes, lines);
 		this.springBack(boxes, player);
 
 		for (const box of boxes) {

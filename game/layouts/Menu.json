@@ -43,7 +43,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "меню",
+						"text": "Меню",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 20,
@@ -341,7 +341,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "играть",
+						"text": "Играть",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 20,
@@ -391,7 +391,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "с чего начнём",
+						"text": "Настройки",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 46,
@@ -591,7 +591,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "уровни",
+						"text": "Уровни",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 20,
@@ -623,7 +623,7 @@
 					"locked": false,
 					"world": {
 						"x": 156,
-						"y": 88,
+						"y": 72,
 						"width": 480,
 						"height": 32,
 						"originX": 0,
@@ -641,7 +641,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "выбери этап",
+						"text": "Выбери этап",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 40,
@@ -673,7 +673,7 @@
 					"locked": false,
 					"world": {
 						"x": 156,
-						"y": 122,
+						"y": 104,
 						"width": 720,
 						"height": 64,
 						"originX": 0,
@@ -694,7 +694,7 @@
 						"text": "Назад",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
-						"size": 26,
+						"size": 34,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
@@ -723,9 +723,9 @@
 					"locked": false,
 					"world": {
 						"x": 156,
-						"y": 198,
-						"width": 240,
-						"height": 48,
+						"y": 758,
+						"width": 520,
+						"height": 72,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -773,7 +773,7 @@
 					"locked": false,
 					"world": {
 						"x": 156,
-						"y": 270,
+						"y": 230,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -823,7 +823,7 @@
 					"locked": false,
 					"world": {
 						"x": 156,
-						"y": 344,
+						"y": 304,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -873,7 +873,7 @@
 					"locked": false,
 					"world": {
 						"x": 156,
-						"y": 418,
+						"y": 378,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -923,7 +923,7 @@
 					"locked": false,
 					"world": {
 						"x": 156,
-						"y": 492,
+						"y": 452,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -973,7 +973,7 @@
 					"locked": false,
 					"world": {
 						"x": 156,
-						"y": 566,
+						"y": 526,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1023,7 +1023,7 @@
 					"locked": false,
 					"world": {
 						"x": 156,
-						"y": 640,
+						"y": 600,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1073,7 +1073,7 @@
 					"locked": false,
 					"world": {
 						"x": 156,
-						"y": 714,
+						"y": 674,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1123,7 +1123,7 @@
 					"locked": false,
 					"world": {
 						"x": 406,
-						"y": 270,
+						"y": 230,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1173,7 +1173,7 @@
 					"locked": false,
 					"world": {
 						"x": 406,
-						"y": 344,
+						"y": 304,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1223,7 +1223,7 @@
 					"locked": false,
 					"world": {
 						"x": 406,
-						"y": 418,
+						"y": 378,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1273,7 +1273,7 @@
 					"locked": false,
 					"world": {
 						"x": 406,
-						"y": 492,
+						"y": 452,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1323,7 +1323,7 @@
 					"locked": false,
 					"world": {
 						"x": 406,
-						"y": 566,
+						"y": 526,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1373,7 +1373,7 @@
 					"locked": false,
 					"world": {
 						"x": 406,
-						"y": 640,
+						"y": 600,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1423,7 +1423,7 @@
 					"locked": false,
 					"world": {
 						"x": 406,
-						"y": 714,
+						"y": 674,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1473,7 +1473,7 @@
 					"locked": false,
 					"world": {
 						"x": 606,
-						"y": 270,
+						"y": 230,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1523,7 +1523,7 @@
 					"locked": false,
 					"world": {
 						"x": 606,
-						"y": 344,
+						"y": 304,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1573,7 +1573,7 @@
 					"locked": false,
 					"world": {
 						"x": 606,
-						"y": 418,
+						"y": 378,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1623,7 +1623,7 @@
 					"locked": false,
 					"world": {
 						"x": 606,
-						"y": 492,
+						"y": 452,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1673,7 +1673,7 @@
 					"locked": false,
 					"world": {
 						"x": 606,
-						"y": 566,
+						"y": 526,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1723,7 +1723,7 @@
 					"locked": false,
 					"world": {
 						"x": 606,
-						"y": 640,
+						"y": 600,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1773,7 +1773,7 @@
 					"locked": false,
 					"world": {
 						"x": 606,
-						"y": 714,
+						"y": 674,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1823,7 +1823,7 @@
 					"locked": false,
 					"world": {
 						"x": 806,
-						"y": 270,
+						"y": 230,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1873,7 +1873,7 @@
 					"locked": false,
 					"world": {
 						"x": 806,
-						"y": 344,
+						"y": 304,
 						"width": 180,
 						"height": 64,
 						"originX": 0,
@@ -1891,7 +1891,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "настройки",
+						"text": "Настройки",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 20,
@@ -1941,7 +1941,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "громкость",
+						"text": "Громкость",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 46,
@@ -2120,7 +2120,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 156,
+						"x": 370,
 						"y": 448,
 						"width": 340,
 						"height": 3,
@@ -2168,7 +2168,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 156,
+						"x": 200,
 						"y": 448,
 						"width": 14,
 						"height": 14,
@@ -2316,7 +2316,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 156,
+						"x": 370,
 						"y": 568,
 						"width": 340,
 						"height": 3,
@@ -2364,7 +2364,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 156,
+						"x": 200,
 						"y": 568,
 						"width": 14,
 						"height": 14,

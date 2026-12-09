@@ -408,7 +408,7 @@
 						"text": "3.0",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
-						"size": 42,
+						"size": 120,
 						"line-height": 0,
 						"bold": false,
 						"italic": false,
@@ -438,8 +438,8 @@
 					"world": {
 						"x": 747,
 						"y": 62,
-						"width": 220,
-						"height": 64,
+						"width": 308,
+						"height": 254,
 						"originX": 0,
 						"originY": 0,
 						"color": [
