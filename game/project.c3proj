@@ -1,6 +1,6 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 50604,
+	"savedWithRelease": 51500,
 	"name": "norm_game",
 	"runtime": "c3",
 	"useWorker": "auto",
@@ -90,7 +90,10 @@
 			"Pink",
 			"window_opening_strip",
 			"abyss_hands_bottom",
-			"Спрайт2"
+			"Спрайт2",
+			"fuzzDI",
+			"fuzzDI2",
+			"fuzzDI3"
 		],
 		"subfolders": []
 	},
@@ -627,6 +630,7 @@
 		"authorEmail": "",
 		"authorWebsite": "",
 		"appId": "",
+		"androidAppCategory": "game",
 		"saveLLMContextFile": true,
 		"pixelRounding": false,
 		"fov": 0.7853981633974483,
@@ -669,6 +673,7 @@
 		"loaderStyle": "splash",
 		"preloadSounds": true,
 		"uidAllocationMode": "increment",
+		"collisionsMode": "2d",
 		"zAxisScale": "regular",
 		"cordovaiOSScheme": "app",
 		"cordovaAndroidScheme": "https",

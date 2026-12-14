@@ -212,7 +212,7 @@
 					"type": "Door",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Анимация 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -229,7 +229,7 @@
 						"x": 1611,
 						"y": 897,
 						"width": 125,
-						"height": 207.00000000000003,
+						"height": 206.99999999999997,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1625,7 +1625,12 @@
 	"height": 1080,
 	"unboundedScrolling": true,
 	"sampling": "auto",
-	"ambientLight": 0.03,
+	"ambientLight": [
+		0.03,
+		0.03,
+		0.03,
+		0
+	],
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",

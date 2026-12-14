@@ -220,8 +220,8 @@
 					"world": {
 						"x": -400,
 						"y": -400,
-						"width": 120.00000000000001,
-						"height": 190,
+						"width": 273.4177215189874,
+						"height": 432.9113924050633,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1307,7 +1307,12 @@
 	"height": 1080,
 	"unboundedScrolling": false,
 	"sampling": "auto",
-	"ambientLight": 0.03,
+	"ambientLight": [
+		0.03,
+		0.03,
+		0.03,
+		0
+	],
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",

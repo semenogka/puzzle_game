@@ -41,7 +41,7 @@
 					}
 				},
 				{
-					"type": "room4_seeking_eyes_anim",
+					"type": "fuzzDI3",
 					"properties": {
 						"initially-visible": true,
 						"initial-animation": "Default",
@@ -50,7 +50,7 @@
 						"live-preview": false
 					},
 					"uid": 43,
-					"sid": 969245616121568,
+					"sid": 295187424910381,
 					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
@@ -58,10 +58,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 955.5,
-						"y": 540,
-						"width": 1929,
-						"height": 1076,
+						"x": 960,
+						"y": 544,
+						"width": 1932,
+						"height": 1092,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2118,7 +2118,7 @@
 					"type": "Door",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Анимация 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2132,10 +2132,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 102,
-						"y": 456,
-						"width": 78,
-						"height": 118.00000000000003,
+						"x": 64,
+						"y": 453.5,
+						"width": 89,
+						"height": 128,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2152,7 +2152,7 @@
 					"type": "Door",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Анимация 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2166,10 +2166,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 864,
-						"y": 455,
-						"width": 78,
-						"height": 118.00000000000003,
+						"x": 826,
+						"y": 452.5,
+						"width": 89,
+						"height": 128,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2186,7 +2186,7 @@
 					"type": "Door",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Анимация 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2202,8 +2202,8 @@
 					"world": {
 						"x": 1806,
 						"y": 457,
-						"width": 78,
-						"height": 118.00000000000003,
+						"width": 89,
+						"height": 128,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2220,7 +2220,7 @@
 					"type": "Door",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Анимация 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -2234,10 +2234,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1799,
-						"y": 976,
-						"width": 78,
-						"height": 118.00000000000003,
+						"x": 1778,
+						"y": 970,
+						"width": 89,
+						"height": 128,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2254,9 +2254,9 @@
 					"type": "Door",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Анимация 1",
 						"initial-frame": 0,
-						"enable-collisions": true,
+						"enable-collisions": false,
 						"live-preview": false
 					},
 					"uid": 131,
@@ -2268,10 +2268,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 839,
-						"y": 975,
-						"width": 78,
-						"height": 118.00000000000003,
+						"x": 816,
+						"y": 973,
+						"width": 89,
+						"height": 128,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2302,8 +2302,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1445,
-						"y": 255,
+						"x": 1440,
+						"y": 257,
 						"width": 976,
 						"height": 516,
 						"originX": 0.5,
@@ -2336,8 +2336,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1441,
-						"y": 819,
+						"x": 1431,
+						"y": 806,
 						"width": 970,
 						"height": 532,
 						"originX": 0.5,
@@ -2370,8 +2370,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 462,
-						"y": 817,
+						"x": 461,
+						"y": 810,
 						"width": 940,
 						"height": 530,
 						"originX": 0.5,
@@ -2543,7 +2543,12 @@
 	"height": 1080,
 	"unboundedScrolling": false,
 	"sampling": "auto",
-	"ambientLight": 0.03,
+	"ambientLight": [
+		0.03,
+		0.03,
+		0.03,
+		0
+	],
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",
