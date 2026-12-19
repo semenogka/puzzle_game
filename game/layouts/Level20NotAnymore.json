@@ -1,5 +1,5 @@
 {
-	"name": "Level20",
+	"name": "Level20NotAnymore",
 	"layers": [
 		{
 			"name": "Слой 0",
@@ -186,8 +186,8 @@
 					"world": {
 						"x": 1837,
 						"y": 90,
-						"width": 140,
-						"height": 80,
+						"width": 7.402164862614488,
+						"height": 6.140089418777944,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [

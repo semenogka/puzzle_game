@@ -36,7 +36,7 @@
 						"const fallLimit = 1200;",
 						"",
 						"const nextLevels = {",
-						"\t\"Level4\": \"Level5\"",
+						"\t\"Level4\": \"Level6\"",
 						"};",
 						"",
 						"playerManager.initialize(runtime);",

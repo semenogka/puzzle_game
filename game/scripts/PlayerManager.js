@@ -584,7 +584,14 @@ globalThis.PlayerManager = {
                 }
             } else if (pushDirectionX !== 0) {
                 this.add(player, "x", pushDirectionX);
-                this.velocityX = 0;
+
+                // A box that was successfully shoved this frame must not act
+                // like a wall: zeroing the speed here makes the player stop and
+                // re-accelerate on every frame of a push (visible stuttering).
+                const pushed = globalThis.GravityManager?.pushedBoxes;
+                if (!pushed || !pushed.has(deepestObstacle)) {
+                    this.velocityX = 0;
+                }
             }
 
             if (!deepestTilted && pushDirectionY !== 0) {

@@ -31,6 +31,7 @@ globalThis.GravityManager = {
 	shake: null,
 	tickBound: false,
 	pushBoxes: false,
+	pushedBoxes: new Set(),
 	liftMode: false,
 	lift: null,
 
@@ -56,6 +57,7 @@ globalThis.GravityManager = {
 		this.objectTag = options.objectTag || null;
 		this.objectGravity = options.objectGravity || 1400;
 		this.pushBoxes = !!options.pushBoxes;
+		this.pushedBoxes.clear();
 		this.liftMode = !!options.liftToCenter;
 		this.lift = null;
 		this.playerSign = 1;
@@ -77,53 +79,114 @@ globalThis.GravityManager = {
 		this.centerView(runtime);
 	},
 
-	rectsHit(a, b) {
-		const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-		const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-		if (ox <= 2 || oy <= 2) return false;
-		if (oy < 10 && oy < ox) return false;
-		return true;
+	// How far a box can travel along X before it touches something. Only
+	// obstacles with a real vertical overlap count: a box resting on the floor
+	// has zero overlap with it and must not be treated as blocked by it.
+	pushLimit(box, dir, obstacles) {
+		const bounds = this.readBounds(box);
+		let limit = Infinity;
+		let blocker = null;
+
+		for (let i = 0; i < obstacles.length; i++) {
+			const obstacle = obstacles[i];
+			if (!obstacle || obstacle === box || obstacle.destroyed) continue;
+
+			const other = this.readBounds(obstacle);
+			const overlapY = Math.min(bounds.bottom, other.bottom) - Math.max(bounds.top, other.top);
+			if (overlapY <= 2) continue;
+
+			// A box resting on a floor can sink a pixel into it between physics
+			// steps. That shallow contact is not a horizontal wall.
+			const overlapX = Math.min(bounds.right, other.right) - Math.max(bounds.left, other.left);
+			if (overlapY < 10 && overlapY < overlapX) continue;
+
+			// Only objects in front of the box can stop it. A wall behind the
+			// box has a negative distance and must not zero out the whole push.
+			const centerBox = (bounds.left + bounds.right) / 2;
+			const centerOther = (other.left + other.right) / 2;
+			if (dir > 0 ? centerOther <= centerBox : centerOther >= centerBox) continue;
+
+			const distance = dir > 0 ? other.left - bounds.right : bounds.left - other.right;
+			if (distance < limit) {
+				limit = distance;
+				blocker = obstacle;
+			}
+		}
+
+		return { limit, blocker };
 	},
 
-	boxBlocked(box) {
-		const bounds = box.getBoundingBox();
-		const grounds = this.grounds || [];
-
-		for (let i = 0; i < grounds.length; i++) {
-			const ground = grounds[i];
-			if (!ground || ground === box) continue;
-			if (this.rectsHit(bounds, ground.getBoundingBox())) return true;
-		}
-
+	pushable(box) {
 		for (let i = 0; i < this.bodies.length; i++) {
-			const other = this.bodies[i].inst;
-			if (!other || other === box) continue;
-			if (this.rectsHit(bounds, other.getBoundingBox())) return true;
+			if (this.bodies[i].inst === box) return true;
 		}
-
 		return false;
 	},
 
+	// Build the row of boxes in front of the player. If the first box rests
+	// against another pushable box, both move together instead of the whole
+	// push being discarded. A static obstacle (wall, gate) still limits the row.
+	pushChain(box, dir, desired) {
+		const chain = [box];
+		const obstacles = [];
+		const grounds = this.grounds || [];
+		let limit = Infinity;
+
+		for (let n = 0; n < 16; n++) {
+			obstacles.length = 0;
+
+			for (let i = 0; i < grounds.length; i++) {
+				if (grounds[i]) obstacles.push(grounds[i]);
+			}
+
+			for (let i = 0; i < this.bodies.length; i++) {
+				const inst = this.bodies[i].inst;
+				if (inst && chain.indexOf(inst) === -1) obstacles.push(inst);
+			}
+
+			let blocker = null;
+			limit = Infinity;
+
+			for (let i = 0; i < chain.length; i++) {
+				const hit = this.pushLimit(chain[i], dir, obstacles);
+				if (hit.limit < limit) {
+					limit = hit.limit;
+					blocker = hit.blocker;
+				}
+			}
+
+			if (limit >= desired) return { boxes: chain, limit: desired };
+			if (!blocker || chain.indexOf(blocker) !== -1 || !this.pushable(blocker)) {
+				return { boxes: chain, limit: Math.max(0, limit) };
+			}
+
+			chain.push(blocker);
+		}
+
+		return { boxes: chain, limit: Math.max(0, limit) };
+	},
+
 	shoveBoxes(player, movementX) {
+		this.pushedBoxes.clear();
 		if (!this.pushBoxes || !this.active || !movementX || !player) return;
 
 		const dir = movementX > 0 ? 1 : -1;
 		const travel = Math.abs(movementX);
-		const playerBox = player.getBoundingBox();
+		// The collision pass uses the very same rectangle, so the gap measured
+		// here and the overlap resolved there cannot disagree frame to frame.
+		const playerBox = globalThis.PlayerManager?.actorBox?.(player) || this.readBounds(player);
 		let closest = null;
 		let closestGap = Infinity;
 
 		for (let i = 0; i < this.bodies.length; i++) {
 			const box = this.bodies[i].inst;
-			if (!box) continue;
+			if (!box || box.destroyed) continue;
 
-			const bounds = box.getBoundingBox();
+			const bounds = this.readBounds(box);
 			const overlapY = Math.min(playerBox.bottom, bounds.bottom) - Math.max(playerBox.top, bounds.top);
-
 			if (overlapY < 28) continue;
 
 			const gap = dir > 0 ? bounds.left - playerBox.right : playerBox.left - bounds.right;
-
 			if (gap > travel + 1 || gap < -36) continue;
 
 			if (gap < closestGap) {
@@ -134,13 +197,20 @@ globalThis.GravityManager = {
 
 		if (!closest) return;
 
-		const push = travel - Math.max(0, closestGap);
-		if (push <= 0) return;
+		// Move the row exactly up to the player: the remaining gap becomes zero
+		// instead of a few pixels of overlap that get resolved by stopping the
+		// player. Negative gap means the player already overlaps the box, so
+		// the extra distance is included as well.
+		const desired = Math.max(0, travel - closestGap);
+		const push = this.pushChain(closest, dir, desired);
+		const shift = Math.min(push.limit, desired);
+		if (shift <= 0) return;
 
-		const old = closest.x;
-		closest.x += dir * push;
-
-		if (this.boxBlocked(closest)) closest.x = old;
+		for (let i = 0; i < push.boxes.length; i++) {
+			const box = push.boxes[i];
+			box.x += dir * shift;
+			this.pushedBoxes.add(box);
+		}
 	},
 
 	bind(player) {
@@ -171,6 +241,7 @@ globalThis.GravityManager = {
 		this.awaitLanding = false;
 		this.leftContact = false;
 		this.pushBoxes = false;
+		this.pushedBoxes.clear();
 		this.liftMode = false;
 		this.lift = null;
 		this.obstacles.length = 0;
@@ -657,6 +728,7 @@ globalThis.GravityManager = {
 	preUpdate(deltaTime, grounds) {
 		if (!this.active) return;
 
+		this.pushedBoxes.clear();
 		if (grounds) this.grounds = grounds;
 
 		const dt = Math.min(deltaTime || 0, 0.05);

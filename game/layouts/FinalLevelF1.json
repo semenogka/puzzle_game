@@ -134,9 +134,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 101.5,
+						"x": 95.2406159351311,
 						"y": 283,
-						"width": 258,
+						"width": 245.4812318702622,
 						"height": 50,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -194,48 +194,6 @@
 							1,
 							1,
 							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 497,
-					"sid": 465885226187008,
-					"tags": "spike",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 102.5,
-						"y": 327,
-						"width": 257.75540717407114,
-						"height": 38,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.3803921568627451,
-							0.011764705882352941,
-							0,
 							1
 						],
 						"z": 0,
@@ -358,9 +316,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 940,
+						"x": 925.5299512483559,
 						"y": 243,
-						"width": 81,
+						"width": 109.94009750328803,
 						"height": 493,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -368,48 +326,6 @@
 							1,
 							1,
 							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 313,
-					"sid": 606205297210885,
-					"tags": "spike",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 939.6727256805341,
-						"y": 506.9387512207031,
-						"width": 81.09512166981926,
-						"height": 36,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.3803921568627451,
-							0.011764705882352941,
-							0,
 							1
 						],
 						"z": 0,
@@ -540,6 +456,132 @@
 						],
 						"z": 0,
 						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 400,
+					"sid": 310114414051787,
+					"tags": "spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 925.4165649414062,
+						"y": 498.2904357910156,
+						"width": 121.29376301896912,
+						"height": 50.41946565520395,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 3.141592653589793
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 313,
+					"sid": 677603388107274,
+					"tags": "spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 55.110294342041016,
+						"y": 318.7510681152344,
+						"width": 121.29376301896912,
+						"height": 50.41946565520395,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 3.141592653589793
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 497,
+					"sid": 755798244020951,
+					"tags": "spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 163.82601928710938,
+						"y": 318.7510986328125,
+						"width": 121.29376301896912,
+						"height": 50.41946565520395,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 3.141592653589793
 					}
 				}
 			],

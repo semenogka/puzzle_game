@@ -288,7 +288,7 @@
 					"type": "Box",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "SquareBlue",
+						"initial-animation": "Gravity",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false

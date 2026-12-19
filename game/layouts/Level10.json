@@ -192,9 +192,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1810,
+						"x": 1714,
 						"y": -160,
-						"width": 580.0000000000001,
+						"width": 772.0000000000001,
 						"height": 500,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -380,7 +380,7 @@
 					"type": "Box",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "SquareBlue",
+						"initial-animation": "Gravity",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -631,40 +631,6 @@
 						"x": 888.1088433558782,
 						"y": 38.941411035378486,
 						"width": 216.7853914032554,
-						"height": 76.24884030313653,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 3.141592653589793
-					}
-				},
-				{
-					"type": "abyss_hands_bottom",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 491,
-					"sid": 710293775121756,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1408.0281682861535,
-						"y": 38.34210205078125,
-						"width": 222.96990180368732,
 						"height": 76.24884030313653,
 						"originX": 0.5,
 						"originY": 0.5,

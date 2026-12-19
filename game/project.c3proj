@@ -1,6 +1,6 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 51500,
+	"savedWithRelease": 51502,
 	"name": "norm_game",
 	"runtime": "c3",
 	"useWorker": "auto",
@@ -93,7 +93,9 @@
 			"Спрайт2",
 			"fuzzDI",
 			"fuzzDI2",
-			"fuzzDI3"
+			"fuzzDI3",
+			"ШипаНаПотолок",
+			"ШипНаПотолок"
 		],
 		"subfolders": []
 	},
@@ -111,8 +113,8 @@
 			"Level2",
 			"Level3",
 			"Level4",
-			"Level5",
-			"Level6",
+			"Level5NotAnymore",
+			"Level6Redisign",
 			"Level7",
 			"Level8",
 			"Level9",
@@ -124,7 +126,7 @@
 			"Level15",
 			"Level16",
 			"Level17",
-			"Level20",
+			"Level20NotAnymore",
 			"Level21",
 			"FinalLevelF1",
 			"FinalLevelF3",

@@ -24,8 +24,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1068,
-						"y": 390,
+						"x": 1079.6448974609375,
+						"y": 517.8505859375,
 						"width": 4213.666666666667,
 						"height": 3055.666666666667,
 						"originX": 0.5,
@@ -34,6 +34,48 @@
 							1,
 							1,
 							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 13109,
+					"sid": 891130000020009,
+					"tags": "gate g1 need2",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1620,
+						"y": 524.5,
+						"width": 80,
+						"height": 951,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.36,
+							0.44,
+							0.58,
 							1
 						],
 						"z": 0,
@@ -150,9 +192,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 795,
+						"x": 960,
 						"y": -30,
-						"width": 1570,
+						"width": 1900,
 						"height": 160,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -175,48 +217,6 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 13104,
-					"sid": 891130000020004,
-					"tags": "spike",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1785,
-						"y": 20,
-						"width": 250,
-						"height": 260,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
 					"uid": 13105,
 					"sid": 891130000020005,
 					"tags": "",
@@ -224,7 +224,7 @@
 					"behaviors": {
 						"Твёрдый": {
 							"properties": {
-								"enabled": true,
+								"enabled": false,
 								"use-instance-tags": true,
 								"tags": ""
 							}
@@ -377,52 +377,10 @@
 					}
 				},
 				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 13109,
-					"sid": 891130000020009,
-					"tags": "gate g1 need2",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1620,
-						"y": 500.5,
-						"width": 80,
-						"height": 999,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.36,
-							0.44,
-							0.58,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "Box",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "SquareBlue",
+						"initial-animation": "Gravity",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -440,7 +398,7 @@
 						},
 						"Твёрдый": {
 							"properties": {
-								"enabled": true,
+								"enabled": false,
 								"use-instance-tags": true,
 								"tags": ""
 							}
@@ -450,8 +408,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 180,
-						"y": 940,
+						"x": 260,
+						"y": 919,
 						"width": 140,
 						"height": 120,
 						"originX": 0.5,
@@ -470,7 +428,7 @@
 					"type": "Box",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "SquareBlueWithRed",
+						"initial-animation": "Gravity",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -488,7 +446,7 @@
 						},
 						"Твёрдый": {
 							"properties": {
-								"enabled": true,
+								"enabled": false,
 								"use-instance-tags": true,
 								"tags": ""
 							}
@@ -498,8 +456,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 400,
-						"y": 940,
+						"x": 584,
+						"y": 914,
 						"width": 140,
 						"height": 120,
 						"originX": 0.5,
@@ -532,8 +490,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1800,
-						"y": 905,
+						"x": 1798,
+						"y": 896,
 						"width": 125,
 						"height": 206.99999999999997,
 						"originX": 0.5,
@@ -658,9 +616,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 937.5,
-						"y": 655.5,
-						"width": 239,
+						"x": 938.0292856923357,
+						"y": 652.3240966796875,
+						"width": 235.824119045016,
 						"height": 27,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -700,9 +658,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1308,
-						"y": 655,
-						"width": 253.00000000000003,
+						"x": 1313.822547846637,
+						"y": 652.8827514648438,
+						"width": 250.88273633797624,
 						"height": 27,
 						"originX": 0.5,
 						"originY": 0.5,

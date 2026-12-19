@@ -26,7 +26,7 @@
 						"}",
 						"",
 						"const nextLevels = {",
-						"\t\"Level17\": \"Level20\"",
+						"\t\"Level17\": \"Level21\"",
 						"};",
 						"",
 						"const player = runtime.objects.Player.getFirstInstance();",

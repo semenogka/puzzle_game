@@ -41,40 +41,6 @@
 					}
 				},
 				{
-					"type": "fuzzDI3",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 43,
-					"sid": 295187424910381,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 960,
-						"y": 544,
-						"width": 1932,
-						"height": 1092,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
@@ -606,8 +572,8 @@
 					"world": {
 						"x": 1791,
 						"y": -28,
-						"width": 266.2216666666667,
-						"height": 216.3223880597015,
+						"width": 14.075833333333334,
+						"height": 16.602985074626865,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -640,8 +606,8 @@
 					"world": {
 						"x": 1791,
 						"y": -28,
-						"width": 266.2216666666667,
-						"height": 216.3223880597015,
+						"width": 15.862374305555557,
+						"height": 23.569454221430163,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [

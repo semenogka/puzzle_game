@@ -24,10 +24,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1039,
-						"y": 644,
-						"width": 4213.666666666667,
-						"height": 3055.666666666667,
+						"x": 979.5,
+						"y": 529.5,
+						"width": 2190.666666666667,
+						"height": 1138.666666666667,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -360,9 +360,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1148,
+						"x": 1150.1272729713976,
 						"y": 745,
-						"width": 284,
+						"width": 279.7454540572047,
 						"height": 20,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -696,9 +696,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 920,
+						"x": 899.4769956143762,
 						"y": 255,
-						"width": 60,
+						"width": 101.04600877124778,
 						"height": 16,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -738,9 +738,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 800,
+						"x": 779.4769956143762,
 						"y": 255,
-						"width": 180,
+						"width": 138.95399122875222,
 						"height": 16,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -1494,9 +1494,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 906,
+						"x": 912.2024283804856,
 						"y": 703,
-						"width": 16,
+						"width": 3.5951432390288574,
 						"height": 64,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -1513,50 +1513,8 @@
 				{
 					"type": "Ground",
 					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917131,
-					"sid": 917170000000231,
-					"tags": "maze spike",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1271,
-						"y": 105.5,
-						"width": 18,
-						"height": 79,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
 						"initially-visible": false,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Spike3",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -1578,520 +1536,16 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1130,
-						"y": 238,
-						"width": 70,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
+						"x": 1151.466036961905,
+						"y": 242.32484806086046,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
 						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917133,
-					"sid": 917170000000233,
-					"tags": "maze spike plain",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 845,
-						"y": 238,
-						"width": 70,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917134,
-					"sid": 917170000000234,
-					"tags": "maze spike",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 649,
-						"y": 214.5,
-						"width": 18,
-						"height": 77,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917135,
-					"sid": 917170000000235,
-					"tags": "maze spike plain",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 882,
-						"y": 348,
-						"width": 38,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": false,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917136,
-					"sid": 917170000000236,
-					"tags": "maze spike pink",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1016,
-						"y": 348,
-						"width": 126,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917137,
-					"sid": 917170000000237,
-					"tags": "maze spike",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1271,
-						"y": 322.5,
-						"width": 18,
-						"height": 73,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": false,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917152,
-					"sid": 917170000000252,
-					"tags": "maze spike pink",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1140,
-						"y": 458,
-						"width": 68,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917138,
-					"sid": 917170000000238,
-					"tags": "maze spike plain",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 790,
-						"y": 458,
-						"width": 68,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917139,
-					"sid": 917170000000239,
-					"tags": "maze spike",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 649,
-						"y": 439.5,
-						"width": 18,
-						"height": 87,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": false,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917140,
-					"sid": 917170000000240,
-					"tags": "maze spike pink",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1024.5,
-						"y": 568,
-						"width": 117,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917141,
-					"sid": 917170000000241,
-					"tags": "maze spike",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1271,
-						"y": 547.5,
-						"width": 18,
-						"height": 83,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917142,
-					"sid": 917170000000242,
-					"tags": "maze spike",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 767,
-						"y": 726,
-						"width": 254,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 917143,
-					"sid": 917170000000243,
-					"tags": "maze spike",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": false,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1143.5,
-						"y": 726,
-						"width": 273,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							0.86,
-							0.14,
-							0.12,
+							1,
+							1,
+							1,
 							1
 						],
 						"z": 0,
@@ -2276,8 +1730,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1760,
-						"y": 805,
+						"x": 1754,
+						"y": 795,
 						"width": 125,
 						"height": 206.99999999999997,
 						"originX": 0.5,
@@ -2400,6 +1854,888 @@
 						"height": 50,
 						"originX": 0,
 						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 325,
+					"sid": 449346924424320,
+					"tags": "maze spike plain",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 872.2547304124442,
+						"y": 242.41410613482108,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 176,
+					"sid": 763711332316929,
+					"tags": "maze spike plain",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 882.1533813476562,
+						"y": 352.28466796875,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 329,
+					"sid": 717767591342246,
+					"tags": "maze spike pink",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 992.8681640625,
+						"y": 352.2846984863281,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 330,
+					"sid": 883821875449720,
+					"tags": "maze spike pink",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1037.850314305655,
+						"y": 352.0727576067589,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 331,
+					"sid": 603523421853069,
+					"tags": "maze spike pink",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1149.2471923828125,
+						"y": 462.3403625488281,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 332,
+					"sid": 334655240099458,
+					"tags": "maze spike plain",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 903.5555419921875,
+						"y": 462.7798767089844,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 333,
+					"sid": 509323372094883,
+					"tags": "maze spike pink",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 993.0574259576673,
+						"y": 573.0870971679688,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 335,
+					"sid": 213020329281734,
+					"tags": "maze spike pink",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1037.862178515864,
+						"y": 572.8663330078125,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 336,
+					"sid": 638957483803344,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 663.4292602539062,
+						"y": 730.7347106933594,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 337,
+					"sid": 118895084983234,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 707.7467651367188,
+						"y": 730.5139465332031,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 338,
+					"sid": 988128899857147,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 753.3616333007812,
+						"y": 730.7347106933594,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 339,
+					"sid": 808217184103348,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 797.6791381835938,
+						"y": 730.5139465332031,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 340,
+					"sid": 651030753016067,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 842.5111887965021,
+						"y": 730.7347106933594,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 341,
+					"sid": 137611075224552,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 887.3249705347833,
+						"y": 730.7619934082031,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 342,
+					"sid": 601725808921853,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1033.0465337218022,
+						"y": 730.7347106933594,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 343,
+					"sid": 412638895323860,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1077.3640386046147,
+						"y": 730.5139465332031,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 344,
+					"sid": 878964493171540,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1122.9789067686772,
+						"y": 730.7347106933594,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 345,
+					"sid": 407844273003461,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1167.2964116514897,
+						"y": 730.5139465332031,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 346,
+					"sid": 653731224988873,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1212.1284622643982,
+						"y": 730.7347106933594,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 347,
+					"sid": 387219430513962,
+					"tags": "maze spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1256.9422440026794,
+						"y": 730.7619934082031,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Spike3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 383,
+					"sid": 387559938583656,
+					"tags": "maze spike plain",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": false,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 732.3070678710938,
+						"y": 571.161865234375,
+						"width": 50.21411557086181,
+						"height": 20.6781605653596,
+						"originX": 0.4701492537313433,
+						"originY": 0.7727272727272727,
 						"color": [
 							1,
 							1,
