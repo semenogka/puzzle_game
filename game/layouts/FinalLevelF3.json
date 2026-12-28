@@ -151,56 +151,6 @@
 					}
 				},
 				{
-					"type": "Текст",
-					"properties": {
-						"text": "что-то",
-						"enable-bbcode": false,
-						"font": "Correction Brush",
-						"size": 42,
-						"line-height": 0,
-						"bold": false,
-						"italic": false,
-						"color": [
-							0.96,
-							0.96,
-							0.94,
-							1
-						],
-						"horizontal-alignment": "left",
-						"vertical-alignment": "center",
-						"wrapping": "word",
-						"text-direction": "ltr",
-						"icon-set": -1,
-						"initially-visible": true,
-						"origin": "top-left",
-						"read-aloud": false
-					},
-					"uid": 507,
-					"sid": 243795832895676,
-					"tags": "timer",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 694,
-						"y": 62,
-						"width": 220,
-						"height": 64,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
@@ -228,7 +178,7 @@
 					"world": {
 						"x": 1866.7619441701784,
 						"y": 307,
-						"width": 116.29270914064841,
+						"width": 116.29270914064843,
 						"height": 27,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -1116,7 +1066,7 @@
 					"world": {
 						"x": 340.85726215929645,
 						"y": 866.53515625,
-						"width": 325.7583015744757,
+						"width": 325.75830157447564,
 						"height": 27,
 						"originX": 0.5,
 						"originY": 0.5,

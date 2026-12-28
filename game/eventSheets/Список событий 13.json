@@ -56,7 +56,7 @@
 						"if (bullet) bullet.isVisible = false;",
 						"",
 						"playerManager.initialize(runtime);",
-						"musicManager?.start(runtime, \"bgm.webm\");",
+						"musicManager?.start(runtime, \"bgm1.webm\");",
 						"soundManager?.initialize(runtime);",
 						"transitionManager?.initialize(runtime, player);",
 						"",

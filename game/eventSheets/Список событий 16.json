@@ -32,7 +32,7 @@
 						"const fallLimit = 1200;",
 						"",
 						"playerManager.initialize(runtime);",
-						"globalThis.MusicManager.start(runtime, \"bgm.webm\");",
+						"globalThis.MusicManager.start(runtime, \"bgm2.webm\");",
 						"globalThis.SoundManager.initialize(runtime);",
 						"glasses.initialize(runtime);",
 						"globalThis.TransitionManager.initialize(runtime, player);",

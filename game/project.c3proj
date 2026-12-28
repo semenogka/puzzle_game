@@ -114,7 +114,7 @@
 			"Level3",
 			"Level4",
 			"Level5NotAnymore",
-			"Level6Redisign",
+			"Level6",
 			"Level7",
 			"Level8",
 			"Level9",
@@ -505,6 +505,22 @@
 					"name": "Final.webm",
 					"type": "audio/webm; codecs=opus",
 					"sid": 287753224324947,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bgm1.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 826050405713766,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bgm2.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 783479237205157,
 					"file-info": {
 						"purpose": "none"
 					}
