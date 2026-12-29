@@ -7,27 +7,129 @@
 			"subLayers": [],
 			"instances": [
 				{
-					"type": "Backdrop",
+					"type": "BackGrounds1",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "black",
+						"initial-animation": "bg1.7.4",
 						"initial-frame": 0,
-						"enable-collisions": false,
+						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 68,
-					"sid": 215172850481816,
-					"tags": "bg-sky",
+					"uid": 706,
+					"sid": 546130892266219,
+					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1211.9661865234375,
-						"y": 666.3784580230713,
-						"width": 4213.666666666667,
-						"height": 3055.666666666667,
+						"x": 1420,
+						"y": 816,
+						"width": 947,
+						"height": 529.7080459770115,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BackGrounds1",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bg1.7.3",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 692,
+					"sid": 539589137624536,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 457,
+						"y": 814,
+						"width": 947,
+						"height": 529.7080459770115,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BackGrounds1",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bg1.7.2",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 595,
+					"sid": 322212102047696,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1419,
+						"y": 263,
+						"width": 947,
+						"height": 557.5333333333333,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BackGrounds1",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bg1.7.1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 68,
+					"sid": 499052980148285,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 460.5,
+						"y": 264.5,
+						"width": 947,
+						"height": 557.5333333333333,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -570,10 +672,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1745.235420775612,
-						"y": 57.22641020230526,
-						"width": 33.71879402518244,
-						"height": 36.93515518779452,
+						"x": 1809.126059666617,
+						"y": 13.06326552716127,
+						"width": 82.58961585254725,
+						"height": 84.01255236094403,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -604,10 +706,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1824.1310478338278,
-						"y": 41.97438250691846,
-						"width": 40.624450461907074,
-						"height": 46.681426603765956,
+						"x": 1807.7660472076818,
+						"y": 19.108172560573717,
+						"width": 86.805135307949,
+						"height": 76.27293339831706,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2268,8 +2370,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1455.999267578125,
-						"y": 296.2088212966919,
+						"x": 1429,
+						"y": 256,
 						"width": 976,
 						"height": 516,
 						"originX": 0.5,

@@ -7,27 +7,27 @@
 			"subLayers": [],
 			"instances": [
 				{
-					"type": "Backdrop",
+					"type": "BackGrounds1",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "black",
+						"initial-animation": "bg1.4",
 						"initial-frame": 0,
-						"enable-collisions": false,
+						"enable-collisions": true,
 						"live-preview": false
 					},
 					"uid": 28,
-					"sid": 766880733175238,
-					"tags": "bg-sky",
+					"sid": 934748757584714,
+					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 907,
-						"y": 681,
-						"width": 4156.225215242436,
-						"height": 1656.6666666666667,
+						"x": 948,
+						"y": 543.5,
+						"width": 1993,
+						"height": 1142,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [

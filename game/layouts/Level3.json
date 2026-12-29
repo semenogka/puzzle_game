@@ -7,27 +7,27 @@
 			"subLayers": [],
 			"instances": [
 				{
-					"type": "Backdrop",
+					"type": "BackGrounds1",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "black",
+						"initial-animation": "bg1.3",
 						"initial-frame": 0,
-						"enable-collisions": false,
+						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 772410034,
-					"sid": 772420034,
-					"tags": "bg-fog",
+					"uid": 495,
+					"sid": 875756365118865,
+					"tags": "",
 					"instanceVariables": {},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 968,
-						"y": 557,
-						"width": 1972.6666666666667,
-						"height": 1154.6666666666667,
+						"x": 941,
+						"y": 531.5,
+						"width": 1937,
+						"height": 1073,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [

@@ -95,7 +95,9 @@
 			"fuzzDI2",
 			"fuzzDI3",
 			"ШипаНаПотолок",
-			"ШипНаПотолок"
+			"ШипНаПотолок",
+			"BackGrounds1",
+			"BackGrounds2"
 		],
 		"subfolders": []
 	},
