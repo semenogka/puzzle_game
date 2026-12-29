@@ -36,7 +36,7 @@
 						"};",
 						"",
 						"playerManager.initialize(runtime);",
-						"MusicManager.start(runtime, \"bgm.webm\");",
+						"MusicManager.start(runtime, \"bgm1.webm\");",
 						"SoundManager.initialize(runtime);",
 						"globalThis.TransitionManager.initialize(runtime, player);",
 						"gravityManager.initialize(runtime, {",

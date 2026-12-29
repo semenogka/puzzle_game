@@ -84,35 +84,38 @@ globalThis.FrameManager = {
 
 	isBoxInsideFrame(box, frame) {
 		const frameBox = frame.getBoundingBox();
+		const halfWidth = Math.abs(box.width || 0) / 2;
+		const halfHeight = Math.abs(box.height || 0) / 2;
+		if (halfWidth < 1 || halfHeight < 1) return false;
 
-		const halfWidth = box.width / 2;
-		const halfHeight = box.height / 2;
+		const cos = Math.cos(box.angle || 0);
+		const sin = Math.sin(box.angle || 0);
+		const steps = 4;
+		let samples = 0;
 
-		const cos = Math.cos(box.angle);
-		const sin = Math.sin(box.angle);
+		for (let ix = 0; ix <= steps; ix++) {
+			for (let iy = 0; iy <= steps; iy++) {
+				const localX = -halfWidth + (2 * halfWidth * ix) / steps;
+				const localY = -halfHeight + (2 * halfHeight * iy) / steps;
+				const worldX = box.x + localX * cos - localY * sin;
+				const worldY = box.y + localX * sin + localY * cos;
 
-		const corners = [
-			[-halfWidth, -halfHeight],
-			[halfWidth, -halfHeight],
-			[-halfWidth, halfHeight],
-			[halfWidth, halfHeight]
-		];
+				if (typeof box.containsPoint === "function" && !box.containsPoint(worldX, worldY)) continue;
 
-		for (const [x, y] of corners) {
-			const worldX = box.x + x * cos - y * sin;
-			const worldY = box.y + x * sin + y * cos;
+				samples++;
 
-			if (
-				worldX < frameBox.left ||
-				worldX > frameBox.right ||
-				worldY < frameBox.top ||
-				worldY > frameBox.bottom
-			) {
-				return false;
+				if (
+					worldX < frameBox.left ||
+					worldX > frameBox.right ||
+					worldY < frameBox.top ||
+					worldY > frameBox.bottom
+				) {
+					return false;
+				}
 			}
 		}
 
-		return true;
+		return samples > 0;
 	},
 
 	updatePercentText(percentTextObject, percentage) {
@@ -222,6 +225,7 @@ globalThis.FrameManager = {
 				this.frameLanded = false;
 				this.boxesInFrame = [...boxes];
 				this.updatePercentText(percentTextObject, 100);
+				this.clearLines();
 				this.startCameraShake();
 
 				this.boxesInFrame.forEach(box => {
@@ -232,8 +236,52 @@ globalThis.FrameManager = {
 		});
 	},
 
+	clearLines() {
+		const lines = this.runtime?.objects?.DottedLine?.getAllInstances?.() || [];
+		for (let i = 0; i < lines.length; i++) {
+			const line = lines[i];
+			if (!line || line.destroyed) continue;
+			const solid = line.behaviors?.["Твёрдый"] || line.behaviors?.["Solid"];
+			if (solid && solid.isEnabled !== false) {
+				try { solid.isEnabled = false; } catch (error) {}
+			}
+			try { line.opacity = 0; } catch (error) {}
+			try { line.destroy(); } catch (error) {}
+		}
+	},
+
+	ride(frame, dy) {
+		if (!dy || !frame) return;
+		const player = this.runtime?.objects?.Player?.getFirstInstance?.();
+		const manager = globalThis.PlayerManager;
+		if (!player || player.destroyed) return;
+
+		let body;
+		let host;
+		try {
+			body = manager?.actorBox ? manager.actorBox(player) : player.getBoundingBox();
+			host = frame.getBoundingBox();
+		} catch (error) {
+			return;
+		}
+
+		if (body.top > host.bottom - 4) return;
+
+		const onPicture =
+			body.right > host.left &&
+			body.left < host.right &&
+			body.bottom > host.top - 12 &&
+			body.top < host.bottom;
+		const support = manager?.support;
+		const held = support === frame || (this.boxesInFrame && this.boxesInFrame.indexOf(support) >= 0);
+		if (!onPicture && !held) return;
+
+		try { player.y += dy; } catch (error) {}
+	},
+
 	handleFrameFalling(grounds, deltaTime) {
 		if (!this.frameFalling) return;
+		this.clearLines();
 
 		const frame = this.runtime.objects.Frame.getFirstInstance();
 		if (!frame) return;
@@ -270,6 +318,7 @@ globalThis.FrameManager = {
 		this.boxesInFrame.forEach(box => {
 			box.y += actualMoveY;
 		});
+		this.ride(frame, actualMoveY);
 
 		if (hitGround) {
 			this.frameVelocityY = 0;

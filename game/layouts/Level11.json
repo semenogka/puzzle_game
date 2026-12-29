@@ -7,6 +7,40 @@
 			"subLayers": [],
 			"instances": [
 				{
+					"type": "BackGrounds2",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bg1.11",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 557,
+					"sid": 381780211141737,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 934.5,
+						"y": 530.5,
+						"width": 1942,
+						"height": 1076,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
@@ -284,9 +318,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1734,
+						"x": 1720.4553326284802,
 						"y": 635,
-						"width": 372,
+						"width": 379.7450930178104,
 						"height": 70,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -304,7 +338,7 @@
 					"type": "Box",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "SquareBlue",
+						"initial-animation": "Gravity",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -332,8 +366,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 617,
-						"y": 730.5,
+						"x": 952,
+						"y": 593,
 						"width": 72,
 						"height": 523,
 						"originX": 0.5,
@@ -352,7 +386,7 @@
 					"type": "Door",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Анимация 1",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -368,8 +402,8 @@
 					"world": {
 						"x": 1817,
 						"y": 505,
-						"width": 120.00000000000001,
-						"height": 190,
+						"width": 125,
+						"height": 206.99999999999997,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -419,7 +453,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "Яма\nQ переворачивает тягу — и тебя, и ящик.\nЯщик толкается.\nПеренеси его по потолку за балку,\nна правый пол. Дальше две полки.",
+						"text": "",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 24,
@@ -576,17 +610,17 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1555.5,
+						"x": 1581.538103692761,
 						"y": 76.5,
-						"width": 711,
+						"width": 658.9237926144776,
 						"height": 59,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
-							0.86,
-							0.14,
-							0.12,
-							1
+							0.8588235294117647,
+							0.1411764705882353,
+							0.12156862745098039,
+							0
 						],
 						"z": 0,
 						"angle": 0
@@ -618,16 +652,288 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1734,
+						"x": 1722.262312384931,
 						"y": 697,
-						"width": 359,
+						"width": 382.47537523013807,
 						"height": 59,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
-							0.86,
-							0.14,
-							0.12,
+							0.8588235294117647,
+							0.1411764705882353,
+							0.12156862745098039,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 43,
+					"sid": 215351301670454,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1320.043212890625,
+						"y": 74.3617668464204,
+						"width": 148,
+						"height": 95.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 51,
+					"sid": 109141867434611,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1446.776864877076,
+						"y": 74.3617668464204,
+						"width": 155,
+						"height": 95.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 53,
+					"sid": 699057948665227,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1580.3294329585108,
+						"y": 74.3617668464204,
+						"width": 155,
+						"height": 95.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 55,
+					"sid": 438251936338537,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1712.2101274420406,
+						"y": 74.3617668464204,
+						"width": 155,
+						"height": 95.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 57,
+					"sid": 737391177860730,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1844.3555807209175,
+						"y": 74.3617668464204,
+						"width": 155,
+						"height": 95.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 62,
+					"sid": 946449125190055,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1721,
+						"y": 692,
+						"width": 148,
+						"height": 95.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 282,
+					"sid": 388056655098020,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1845.8639587063756,
+						"y": 691.9999389648438,
+						"width": 149.69910881900114,
+						"height": 95.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 287,
+					"sid": 821925243570520,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1595.8644340152052,
+						"y": 692,
+						"width": 148,
+						"height": 95.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
 							1
 						],
 						"z": 0,
@@ -673,7 +979,12 @@
 	"height": 1080,
 	"unboundedScrolling": true,
 	"sampling": "auto",
-	"ambientLight": 0.03,
+	"ambientLight": [
+		0.03,
+		0.03,
+		0.03,
+		0
+	],
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",

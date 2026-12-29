@@ -7,6 +7,40 @@
 			"subLayers": [],
 			"instances": [
 				{
+					"type": "BackGrounds2",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "bg1.15",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 523,
+					"sid": 831252917751652,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 992,
+						"y": 571,
+						"width": 1991,
+						"height": 1109,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
 					"type": "Ground",
 					"properties": {
 						"initially-visible": true,
@@ -33,9 +67,9 @@
 					"locked": false,
 					"world": {
 						"x": -50,
-						"y": 540,
+						"y": 586.5,
 						"width": 120,
-						"height": 1480,
+						"height": 1387,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -75,9 +109,9 @@
 					"locked": false,
 					"world": {
 						"x": 1970,
-						"y": 540,
+						"y": 579.5,
 						"width": 120,
-						"height": 1480,
+						"height": 1401,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -116,9 +150,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 957,
+						"x": 964,
 						"y": -30,
-						"width": 1894,
+						"width": 1908,
 						"height": 160,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -178,7 +212,7 @@
 					"type": "Box",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "SquareBlue",
+						"initial-animation": "Gravity",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -206,8 +240,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 767,
-						"y": 334,
+						"x": 739,
+						"y": 390,
 						"width": 140,
 						"height": 120,
 						"originX": 0.5,
@@ -226,9 +260,9 @@
 					"type": "Door",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Default",
+						"initial-animation": "Анимация 1",
 						"initial-frame": 0,
-						"enable-collisions": true,
+						"enable-collisions": false,
 						"live-preview": false
 					},
 					"uid": 195,
@@ -240,10 +274,10 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1800,
-						"y": 905,
-						"width": 120.00000000000001,
-						"height": 190,
+						"x": 1722,
+						"y": 897,
+						"width": 125,
+						"height": 206.99999999999997,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -274,8 +308,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 260,
-						"y": 474,
+						"x": 350,
+						"y": 308,
 						"width": 63,
 						"height": 73,
 						"originX": 0.5,
@@ -293,7 +327,7 @@
 				{
 					"type": "Текст",
 					"properties": {
-						"text": "финальный уровень",
+						"text": "kill out of the box",
 						"enable-bbcode": false,
 						"font": "Correction Brush",
 						"size": 26,
@@ -301,9 +335,9 @@
 						"bold": false,
 						"italic": false,
 						"color": [
-							0.06,
-							0.06,
-							0.08,
+							1,
+							1,
+							1,
 							1
 						],
 						"horizontal-alignment": "left",
@@ -326,8 +360,8 @@
 					"world": {
 						"x": 39,
 						"y": 74,
-						"width": 640,
-						"height": 250,
+						"width": 295,
+						"height": 101,
 						"originX": 0,
 						"originY": 0,
 						"color": [
@@ -366,9 +400,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 749,
-						"y": 578,
-						"width": 1490,
+						"x": 262,
+						"y": 468,
+						"width": 501,
 						"height": 38,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -408,9 +442,9 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1703,
-						"y": 563,
-						"width": 414,
+						"x": 697,
+						"y": 454,
+						"width": 358,
 						"height": 6,
 						"originX": 0.5,
 						"originY": 0.5,
@@ -422,6 +456,868 @@
 						],
 						"z": 0,
 						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 175,
+					"sid": 704027449542695,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 890,
+						"y": 521.5,
+						"width": 33,
+						"height": 947,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 881515001,
+					"sid": 881516001,
+					"tags": "pipe",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 820,
+						"y": 744,
+						"width": 118,
+						"height": 32,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.22,
+							0.48,
+							0.78,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 881515002,
+					"sid": 881516002,
+					"tags": "tank",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 86,
+						"y": 985,
+						"width": 146,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.22,
+							0.48,
+							0.78,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 881515003,
+					"sid": 881516003,
+					"tags": "tank",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 152,
+						"y": 909,
+						"width": 20,
+						"height": 160,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.22,
+							0.48,
+							0.78,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Текст",
+					"properties": {
+						"text": "0%",
+						"enable-bbcode": false,
+						"font": "Correction Brush",
+						"size": 32,
+						"line-height": 0,
+						"bold": false,
+						"italic": false,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"horizontal-alignment": "left",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"text-direction": "ltr",
+						"icon-set": -1,
+						"initially-visible": true,
+						"origin": "top-left",
+						"read-aloud": false
+					},
+					"uid": 881515004,
+					"sid": 881516004,
+					"tags": "fill",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 230,
+						"y": 620,
+						"width": 220,
+						"height": 80,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 881515005,
+					"sid": 881516005,
+					"tags": "spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1517,
+						"y": 720.5,
+						"width": 40,
+						"height": 511,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.8588235294117647,
+							0.1411764705882353,
+							0.12156862745098039,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 881515006,
+					"sid": 881516006,
+					"tags": "spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1242.7269827492241,
+						"y": 975,
+						"width": 506.54603450155173,
+						"height": 48,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.8588235294117647,
+							0.1411764705882353,
+							0.12156862745098039,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 881515007,
+					"sid": 881516007,
+					"tags": "spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1268.1377027896006,
+						"y": 110,
+						"width": 256.2754055792011,
+						"height": 36,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.8588235294117647,
+							0.1411764705882353,
+							0.12156862745098039,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Ground",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 881515008,
+					"sid": 881516008,
+					"tags": "spike",
+					"instanceVariables": {},
+					"behaviors": {
+						"Твёрдый": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 976.8352198908365,
+						"y": 762.3552034330626,
+						"width": 40.69583351639267,
+						"height": 377.20505783537953,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							0.8588235294117647,
+							0.1411764705882353,
+							0.12156862745098039,
+							0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 315,
+					"sid": 224658656002101,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1518,
+						"y": 530,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 1.5707963267948966
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 316,
+					"sid": 536789161900693,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1518,
+						"y": 655,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 1.5707963267948966
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 317,
+					"sid": 355874022274389,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1518,
+						"y": 782,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 1.5707963267948966
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 318,
+					"sid": 667479404140032,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1518,
+						"y": 908,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 1.5707963267948966
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 319,
+					"sid": 494519711836261,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1195.8753662109375,
+						"y": 69.51588439941406,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 320,
+					"sid": 339197094757131,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1321.8718304129748,
+						"y": 69.51588439941406,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 321,
+					"sid": 967599535084897,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1432.3997802734375,
+						"y": 981.0489501953125,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 3.141592653589793
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 322,
+					"sid": 632542515987816,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1305.5558243339915,
+						"y": 981.0489501953125,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 3.141592653589793
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 323,
+					"sid": 709343353084483,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1181.5001660234016,
+						"y": 981.0489501953125,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 3.141592653589793
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 324,
+					"sid": 336870141814181,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1055.7850781327766,
+						"y": 981.0489501953125,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 3.141592653589793
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 326,
+					"sid": 577249591692451,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 976.8050537109375,
+						"y": 636.3868408203125,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 4.711285826825158
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 327,
+					"sid": 730224900040481,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 976.8050537109375,
+						"y": 763.3868408203125,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 4.711285826825158
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 328,
+					"sid": 440569200443475,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 976.8050537109375,
+						"y": 889.3868408203125,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 4.711285826825158
+					}
+				},
+				{
+					"type": "ШипаНаПотолок",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 491,
+					"sid": 389272324609946,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1518,
+						"y": 405,
+						"width": 148,
+						"height": 69.91920477438376,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 1.5707963267948966
 					}
 				}
 			],
@@ -463,9 +1359,14 @@
 	"height": 1080,
 	"unboundedScrolling": true,
 	"sampling": "auto",
-	"ambientLight": 0.03,
+	"ambientLight": [
+		0.03,
+		0.03,
+		0.03,
+		0
+	],
 	"vpX": 0.5,
 	"vpY": 0.5,
 	"projection": "perspective",
-	"eventSheet": "Список событий 13"
+	"eventSheet": "Список событий 15"
 }

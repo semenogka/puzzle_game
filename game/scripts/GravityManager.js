@@ -6,6 +6,7 @@ globalThis.GravityManager = {
 	objectTag: null,
 	objectGravity: 1400,
 	playerSign: 1,
+	sign: 1,
 	player: null,
 	playerPending: false,
 	playerLeftSurface: false,
@@ -30,6 +31,9 @@ globalThis.GravityManager = {
 	shake: null,
 	tickBound: false,
 	pushBoxes: false,
+	pushedBoxes: new Set(),
+	liftMode: false,
+	lift: null,
 
 	easeIn(t) {
 		const x = Math.min(1, Math.max(0, t));
@@ -53,7 +57,11 @@ globalThis.GravityManager = {
 		this.objectTag = options.objectTag || null;
 		this.objectGravity = options.objectGravity || 1400;
 		this.pushBoxes = !!options.pushBoxes;
+		this.pushedBoxes.clear();
+		this.liftMode = !!options.liftToCenter;
+		this.lift = null;
 		this.playerSign = 1;
+		this.sign = 1;
 		this.playerPending = false;
 		this.playerLeftSurface = false;
 		this.playerAnim = null;
@@ -71,53 +79,114 @@ globalThis.GravityManager = {
 		this.centerView(runtime);
 	},
 
-	rectsHit(a, b) {
-		const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-		const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-		if (ox <= 2 || oy <= 2) return false;
-		if (oy < 10 && oy < ox) return false;
-		return true;
+	// How far a box can travel along X before it touches something. Only
+	// obstacles with a real vertical overlap count: a box resting on the floor
+	// has zero overlap with it and must not be treated as blocked by it.
+	pushLimit(box, dir, obstacles) {
+		const bounds = this.readBounds(box);
+		let limit = Infinity;
+		let blocker = null;
+
+		for (let i = 0; i < obstacles.length; i++) {
+			const obstacle = obstacles[i];
+			if (!obstacle || obstacle === box || obstacle.destroyed) continue;
+
+			const other = this.readBounds(obstacle);
+			const overlapY = Math.min(bounds.bottom, other.bottom) - Math.max(bounds.top, other.top);
+			if (overlapY <= 2) continue;
+
+			// A box resting on a floor can sink a pixel into it between physics
+			// steps. That shallow contact is not a horizontal wall.
+			const overlapX = Math.min(bounds.right, other.right) - Math.max(bounds.left, other.left);
+			if (overlapY < 10 && overlapY < overlapX) continue;
+
+			// Only objects in front of the box can stop it. A wall behind the
+			// box has a negative distance and must not zero out the whole push.
+			const centerBox = (bounds.left + bounds.right) / 2;
+			const centerOther = (other.left + other.right) / 2;
+			if (dir > 0 ? centerOther <= centerBox : centerOther >= centerBox) continue;
+
+			const distance = dir > 0 ? other.left - bounds.right : bounds.left - other.right;
+			if (distance < limit) {
+				limit = distance;
+				blocker = obstacle;
+			}
+		}
+
+		return { limit, blocker };
 	},
 
-	boxBlocked(box) {
-		const bounds = box.getBoundingBox();
-		const grounds = this.grounds || [];
-
-		for (let i = 0; i < grounds.length; i++) {
-			const ground = grounds[i];
-			if (!ground || ground === box) continue;
-			if (this.rectsHit(bounds, ground.getBoundingBox())) return true;
-		}
-
+	pushable(box) {
 		for (let i = 0; i < this.bodies.length; i++) {
-			const other = this.bodies[i].inst;
-			if (!other || other === box) continue;
-			if (this.rectsHit(bounds, other.getBoundingBox())) return true;
+			if (this.bodies[i].inst === box) return true;
 		}
-
 		return false;
 	},
 
+	// Build the row of boxes in front of the player. If the first box rests
+	// against another pushable box, both move together instead of the whole
+	// push being discarded. A static obstacle (wall, gate) still limits the row.
+	pushChain(box, dir, desired) {
+		const chain = [box];
+		const obstacles = [];
+		const grounds = this.grounds || [];
+		let limit = Infinity;
+
+		for (let n = 0; n < 16; n++) {
+			obstacles.length = 0;
+
+			for (let i = 0; i < grounds.length; i++) {
+				if (grounds[i]) obstacles.push(grounds[i]);
+			}
+
+			for (let i = 0; i < this.bodies.length; i++) {
+				const inst = this.bodies[i].inst;
+				if (inst && chain.indexOf(inst) === -1) obstacles.push(inst);
+			}
+
+			let blocker = null;
+			limit = Infinity;
+
+			for (let i = 0; i < chain.length; i++) {
+				const hit = this.pushLimit(chain[i], dir, obstacles);
+				if (hit.limit < limit) {
+					limit = hit.limit;
+					blocker = hit.blocker;
+				}
+			}
+
+			if (limit >= desired) return { boxes: chain, limit: desired };
+			if (!blocker || chain.indexOf(blocker) !== -1 || !this.pushable(blocker)) {
+				return { boxes: chain, limit: Math.max(0, limit) };
+			}
+
+			chain.push(blocker);
+		}
+
+		return { boxes: chain, limit: Math.max(0, limit) };
+	},
+
 	shoveBoxes(player, movementX) {
+		this.pushedBoxes.clear();
 		if (!this.pushBoxes || !this.active || !movementX || !player) return;
 
 		const dir = movementX > 0 ? 1 : -1;
 		const travel = Math.abs(movementX);
-		const playerBox = player.getBoundingBox();
+		// The collision pass uses the very same rectangle, so the gap measured
+		// here and the overlap resolved there cannot disagree frame to frame.
+		const playerBox = globalThis.PlayerManager?.actorBox?.(player) || this.readBounds(player);
 		let closest = null;
 		let closestGap = Infinity;
 
 		for (let i = 0; i < this.bodies.length; i++) {
 			const box = this.bodies[i].inst;
-			if (!box) continue;
+			if (!box || box.destroyed) continue;
 
-			const bounds = box.getBoundingBox();
+			const bounds = this.readBounds(box);
 			const overlapY = Math.min(playerBox.bottom, bounds.bottom) - Math.max(playerBox.top, bounds.top);
-
 			if (overlapY < 28) continue;
 
 			const gap = dir > 0 ? bounds.left - playerBox.right : playerBox.left - bounds.right;
-
 			if (gap > travel + 1 || gap < -36) continue;
 
 			if (gap < closestGap) {
@@ -128,13 +197,20 @@ globalThis.GravityManager = {
 
 		if (!closest) return;
 
-		const push = travel - Math.max(0, closestGap);
-		if (push <= 0) return;
+		// Move the row exactly up to the player: the remaining gap becomes zero
+		// instead of a few pixels of overlap that get resolved by stopping the
+		// player. Negative gap means the player already overlaps the box, so
+		// the extra distance is included as well.
+		const desired = Math.max(0, travel - closestGap);
+		const push = this.pushChain(closest, dir, desired);
+		const shift = Math.min(push.limit, desired);
+		if (shift <= 0) return;
 
-		const old = closest.x;
-		closest.x += dir * push;
-
-		if (this.boxBlocked(closest)) closest.x = old;
+		for (let i = 0; i < push.boxes.length; i++) {
+			const box = push.boxes[i];
+			box.x += dir * shift;
+			this.pushedBoxes.add(box);
+		}
 	},
 
 	bind(player) {
@@ -148,6 +224,11 @@ globalThis.GravityManager = {
 
 	release() {
 		this.active = false;
+		this.flipPlayer = false;
+		this.playerSign = 1;
+		this.sign = 1;
+		this.layoutName = "";
+		this.objectTag = null;
 		this.player = null;
 		this.playerAnim = null;
 		this.bodies.length = 0;
@@ -160,6 +241,9 @@ globalThis.GravityManager = {
 		this.awaitLanding = false;
 		this.leftContact = false;
 		this.pushBoxes = false;
+		this.pushedBoxes.clear();
+		this.liftMode = false;
+		this.lift = null;
 		this.obstacles.length = 0;
 		this.playerSolids.length = 0;
 		this.solidList.length = 0;
@@ -269,6 +353,15 @@ globalThis.GravityManager = {
 		return pressed;
 	},
 
+	snapPlayer(upright) {
+		const player = this.player;
+		if (!player) return;
+
+		try {
+			player.angle = upright || this.playerSign > 0 ? 0 : Math.PI;
+		} catch (error) {}
+	},
+
 	startAngleAnim(inst, slot) {
 		if (!inst) return;
 
@@ -281,13 +374,21 @@ globalThis.GravityManager = {
 			elapsed: 0
 		};
 
-		if (slot === "player") this.playerAnim = anim;
-		else slot.anim = anim;
+		if (slot === "player") {
+			this.playerAnim = anim;
+			this.snapPlayer(false);
+		} else {
+			slot.anim = anim;
+		}
 	},
 
 	holdsDoor(player) {
 		if (!this.active || !this.flipPlayer) return false;
 		if (!this.runtime || this.layoutName !== this.runtime.layout?.name) return false;
+
+		const spinning = this.playerAnim && !this.playerAnim.settleUpright;
+		if (this.awaitLanding || spinning) return false;
+
 		if (this.uprighting) return true;
 
 		if (this.freezePlayer) {
@@ -323,11 +424,12 @@ globalThis.GravityManager = {
 
 		this.playerAnim = {
 			inst,
-			from: inst.angle || 0,
-			to: (inst.angle || 0) + Math.PI,
+			from: 0,
+			to: 0,
 			elapsed: 0,
 			settleUpright: true
 		};
+		this.snapPlayer(true);
 
 		globalThis.EffectManager?.flip(this.runtime, inst);
 	},
@@ -416,7 +518,168 @@ globalThis.GravityManager = {
 		if (!waiting) this.leftContact = false;
 	},
 
+	lifted(inst) {
+		const lift = this.lift;
+		if (!lift || lift.phase === "fall" || !inst) return false;
+		const items = lift.items;
+		for (let i = 0; i < items.length; i++) {
+			if (items[i].inst === inst) return true;
+		}
+		return false;
+	},
+
+	screenMid() {
+		const layer = this.player?.layer || this.runtime?.layout?.getLayer?.(0);
+		if (layer && typeof layer.getViewport === "function") {
+			const view = layer.getViewport();
+			if (view) return (view.top + view.bottom) * 0.5;
+		}
+		return (this.runtime?.layout?.height || 1080) * 0.5;
+	},
+
+		startLift() {
+		if (this.lift) return;
+		if (this.uprighting || this.freezePlayer || globalThis.GameOverManager?.active) return;
+		if (!this.bodies.length) return;
+
+		const mid = this.screenMid();
+		const items = [];
+
+		for (let i = 0; i < this.bodies.length; i++) {
+			const body = this.bodies[i];
+			const inst = body.inst;
+			if (!inst || inst.destroyed) continue;
+			body.vy = 0;
+			body.onGround = false;
+			items.push({
+				inst,
+				body,
+				fromX: inst.x,
+				fromY: inst.y,
+				fromSign: body.sign ?? 1, // Запоминаем исходное направление гравитации (1 или -1)
+				baseX: inst.x,
+				baseY: mid
+			});
+		}
+
+		if (!items.length) return;
+
+		this.lift = {
+			phase: "rise",
+			elapsed: 0,
+			rise: 0.8,
+			shake: 0.42,
+			items
+		};
+
+		const effects = globalThis.EffectManager;
+		if (effects && this.runtime) {
+			for (let i = 0; i < items.length; i++) effects.lift(this.runtime, items[i].inst);
+		}
+	},
+
+	advanceLift(dt) {
+		const lift = this.lift;
+		if (!lift) return;
+
+		lift.elapsed += dt;
+
+		if (lift.phase === "rise") {
+			const t = Math.min(1, lift.elapsed / lift.rise);
+			const ease = t * t * (3 - 2 * t);
+			const items = lift.items;
+			for (let i = 0; i < items.length; i++) {
+				const item = items[i];
+				const inst = item.inst;
+				if (!inst || inst.destroyed) continue;
+				inst.x = item.fromX;
+				inst.y = item.fromY + (item.baseY - item.fromY) * ease;
+			}
+			if (t < 1) return;
+			lift.phase = "shake";
+			lift.elapsed = 0;
+			return;
+		}
+
+		if (lift.phase !== "shake") return;
+
+		const t = Math.min(1, lift.elapsed / lift.shake);
+		const damp = 0.35 + 0.65 * (1 - t);
+		const items = lift.items;
+		for (let i = 0; i < items.length; i++) {
+			const item = items[i];
+			const inst = item.inst;
+			if (!inst || inst.destroyed) continue;
+			const wave = lift.elapsed * 46 + i * 1.4;
+			inst.x = item.baseX + Math.sin(wave) * 8 * damp;
+			inst.y = item.baseY + Math.cos(wave * 0.8) * 5 * damp;
+		}
+
+		if (t < 1) return;
+
+		for (let i = 0; i < items.length; i++) {
+			const item = items[i];
+			if (!item.inst || item.inst.destroyed) continue;
+			item.inst.x = item.baseX;
+			item.inst.y = item.baseY;
+
+			// Возвращаем объекту его родную гравитацию (вниз если 1, вверх если -1)
+			// Если исходно он был выше центра, толкаем вверх (-1), если ниже — вниз (1)
+			const dir = item.fromY < item.baseY ? -1 : 1;
+			item.body.sign = item.fromSign || dir;
+			item.body.vy = 0;
+			item.body.pending = false;
+			item.body.onGround = false;
+			item.body.leftSurface = true;
+		}
+
+		lift.phase = "fall";
+		lift.elapsed = 0;
+	},
+
+	finishLift(dt) {
+		const lift = this.lift;
+		if (!lift || lift.phase !== "fall") return;
+
+		lift.elapsed += dt;
+
+		let allReturned = true;
+		const items = lift.items;
+
+		for (let i = 0; i < items.length; i++) {
+			const item = items[i];
+			const inst = item.inst;
+			if (!inst || inst.destroyed) continue;
+
+			// Проверяем достижение исходной точки с учетом направления (вниз или вверх)
+			const goingUp = item.fromY < item.baseY;
+			const reached = goingUp ? inst.y <= item.fromY : inst.y >= item.fromY;
+
+			if (reached || lift.elapsed > 3.2) {
+				inst.x = item.fromX;
+				inst.y = item.fromY;
+				item.body.sign = item.fromSign;
+				item.body.vy = 0;
+				item.body.onGround = true;
+				item.body.leftSurface = false;
+			} else {
+				allReturned = false;
+			}
+		}
+
+		if (allReturned) {
+			this.lift = null;
+		}
+	},
+
+
+	
+
 	flip() {
+		if (this.liftMode) {
+			this.startLift();
+			return;
+		}
 		if (this.uprighting || this.freezePlayer || globalThis.GameOverManager?.active) return;
 		if (this.flipLock > 0 || this.awaitLanding) return;
 
@@ -427,7 +690,7 @@ globalThis.GravityManager = {
 
 		this.awaitLanding = true;
 		this.leftContact = false;
-
+		this.sign *= -1;
 		if (hasPlayer) {
 			this.playerSign *= -1;
 
@@ -438,7 +701,6 @@ globalThis.GravityManager = {
 
 			this.playerPending = true;
 			this.playerLeftSurface = false;
-			this.player.y += this.playerSign * 4;
 
 			this.startAngleAnim(this.player, "player");
 		}
@@ -466,15 +728,24 @@ globalThis.GravityManager = {
 	preUpdate(deltaTime, grounds) {
 		if (!this.active) return;
 
+		this.pushedBoxes.clear();
 		if (grounds) this.grounds = grounds;
 
 		const dt = Math.min(deltaTime || 0, 0.05);
 
 		this.flipLock = Math.max(0, this.flipLock - dt);
 
-		if (this.flipPressed()) this.flip();
+		const pressed = this.flipPressed();
+		if (pressed && !this.lift) this.flip();
+
+		if (this.lift && this.lift.phase !== "fall") {
+			this.advanceLift(dt);
+			if (!this.lift || this.lift.phase !== "fall") return;
+		}
 
 		this.updateBodies(dt);
+
+		if (this.lift) this.finishLift(dt);
 	},
 
 	postUpdate(player, grounds) {
@@ -683,6 +954,17 @@ globalThis.GravityManager = {
 	advanceAnim(anim, dt) {
 		if (!anim || !anim.inst) return null;
 
+		if (anim.inst === this.player) {
+			anim.elapsed += dt;
+			this.snapPlayer(!!anim.settleUpright);
+
+			if (anim.elapsed < this.animDuration) return anim;
+
+			if (anim.settleUpright) this.uprighting = false;
+
+			return null;
+		}
+
 		anim.elapsed += dt;
 
 		const t = Math.min(1, anim.elapsed / this.animDuration);
@@ -704,6 +986,8 @@ globalThis.GravityManager = {
 		if (globalThis.GameOverManager?.active) return;
 
 		this.playerAnim = this.advanceAnim(this.playerAnim, dt);
+
+		if (this.flipPlayer && this.player && !this.playerAnim) this.snapPlayer(false);
 
 		for (const body of this.bodies) {
 			body.anim = this.advanceAnim(body.anim, dt);

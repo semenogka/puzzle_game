@@ -61,11 +61,11 @@
 							"points": [
 								0.5139775390625001,
 								0,
-								0.550865234375,
+								0.5268650385423097,
 								0,
+								0.9760000727220031,
 								1,
-								1,
-								0,
+								0.04400000095367432,
 								1
 							]
 						},
@@ -96,13 +96,13 @@
 						"imageSpriteId": 7397986,
 						"collisionPoly": {
 							"points": [
-								0,
+								0.044000000953674304,
 								0,
 								0.59270703125,
 								0,
-								0.05087500000000016,
-								0.9817841796875,
-								0,
+								0.1028749767130068,
+								1,
+								0.05199997671300661,
 								1
 							]
 						},
@@ -348,6 +348,173 @@
 				],
 				"sid": 889345814358253,
 				"name": "SquareBlueWithRed",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 9643288,
+						"collisionPoly": {
+							"points": [
+								0.4979775875438355,
+								0.02400006155534356,
+								0.5188653313376708,
+								0.02799991515766305,
+								0.8760002414530035,
+								0.7920000931479733,
+								0.852000276184088,
+								0.9960000121203338,
+								0,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 384658409163518,
+				"name": "Triangle2",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.724,
+						"originY": 0.176,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1940258,
+						"collisionPoly": {
+							"points": [
+								0.712,
+								0,
+								1,
+								0,
+								1,
+								1,
+								0,
+								1,
+								0,
+								0.832
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 777073638351876,
+				"name": "Boot",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.724,
+						"originY": 0.176,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 131763,
+						"collisionPoly": {
+							"points": [
+								0.22799998950958264,
+								0,
+								1,
+								0,
+								1,
+								1,
+								0,
+								1,
+								0,
+								0.832
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 391478365746564,
+				"name": "new",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7565288,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 496015131960741,
+				"name": "Gravity",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5084594,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 813792735152845,
+				"name": "Square2",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,

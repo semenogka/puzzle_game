@@ -49,6 +49,7 @@
 						"MusicManager.start(runtime, \"bgm.webm\");",
 						"SoundManager.initialize(runtime);",
 						"globalThis.TransitionManager.initialize(runtime, realPlayer);",
+						"globalThis.EyeManager?.begin(runtime);",
 						"",
 						"function checkLevelTransition(player) {",
 						"\tif (levelChanging || isDead || !player || !door) return;",
@@ -88,6 +89,7 @@
 						"\t}",
 						"",
 						"\tcheckLevelTransition(realPlayer);",
+						"\tglobalThis.EyeManager?.step(realPlayer, player);",
 						"});",
 						"",
 						""

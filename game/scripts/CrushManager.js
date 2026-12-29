@@ -38,18 +38,66 @@ globalThis.CrushManager = {
 		return height > 500 && spans && solidWidth > playerWidth * 2;
 	},
 
-	draggable(inst) {
-		return !!globalThis.PlayerManager?.canBeDragged(inst);
+	dragging(inst) {
+		const behavior = inst?.behaviors?.["Перетаскивание"] || inst?.behaviors?.["DragDrop"];
+		if (!behavior) return false;
+		try {
+			return !!(behavior.isDragging || behavior.dragging);
+		} catch (error) {
+			return false;
+		}
+	},
+
+	downSign() {
+		const sign = globalThis.PlayerManager?.gravitySign?.();
+		return sign < 0 ? -1 : 1;
+	},
+
+	faceDown(box) {
+		if (this.downSign() > 0) return box;
+		const top = box.top;
+		box.top = -box.bottom;
+		box.bottom = -top;
+		return box;
+	},
+
+	frameOf() {
+		const runtime = globalThis.PlayerManager?.runtime;
+		try {
+			return runtime?.objects?.Frame?.getFirstInstance?.() || null;
+		} catch (error) {
+			return null;
+		}
+	},
+
+	inPicture(inst, frame) {
+		if (!inst || !frame) return false;
+		if (inst === frame) return true;
+
+		let box;
+		let host;
+		try {
+			box = inst.getBoundingBox();
+			host = frame.getBoundingBox();
+		} catch (error) {
+			return false;
+		}
+
+		const cx = (box.left + box.right) * 0.5;
+		const cy = (box.top + box.bottom) * 0.5;
+		return cx > host.left && cx < host.right && cy > host.top && cy < host.bottom;
 	},
 
 	isCrushed(player, grounds, boxes) {
 		if (!this.active) return false;
 		if (!player) return false;
 
+		const frame = this.frameOf();
+
 		const manager = globalThis.PlayerManager;
-		const playerBox = manager?.actorBox
+		const playerBox = this.faceDown(manager?.actorBox
 			? manager.actorBox(player)
-			: this.read(player, this.playerRect || (this.playerRect = {}));
+			: this.read(player, this.playerRect || (this.playerRect = {})));
 
 		const width = playerBox.right - playerBox.left;
 		const height = playerBox.bottom - playerBox.top;
@@ -95,7 +143,7 @@ globalThis.CrushManager = {
 				};
 			}
 
-			this.read(list[i], rect);
+			this.faceDown(this.read(list[i], rect));
 		}
 
 		const minOverlapX = Math.max(16, width * 0.42);
@@ -104,7 +152,7 @@ globalThis.CrushManager = {
 
 		for (let i = 0; i < count; i++) {
 			if (!this.active) return false;
-			if (this.draggable(list[i])) continue;
+			if (this.dragging(list[i])) continue;
 
 			const crusher = rects[i];
 
@@ -140,6 +188,8 @@ globalThis.CrushManager = {
 					support.bottom >= playerBox.top - 10 &&
 					support.bottom <= mid + 4 &&
 					support.top < playerBox.top + 4;
+
+				if (this.inPicture(list[i], frame) && this.inPicture(list[j], frame)) continue;
 
 				if (floorUnderFeet || ceilingOverHead) return true;
 			}

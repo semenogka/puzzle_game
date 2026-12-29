@@ -1,6 +1,6 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 50604,
+	"savedWithRelease": 51502,
 	"name": "norm_game",
 	"runtime": "c3",
 	"useWorker": "auto",
@@ -10,13 +10,6 @@
 			"type": "plugin",
 			"id": "Mouse",
 			"name": "Мышь",
-			"author": "Scirra",
-			"bundled": false
-		},
-		{
-			"type": "plugin",
-			"id": "SVGPicture",
-			"name": "SVG-изображение",
 			"author": "Scirra",
 			"bundled": false
 		},
@@ -72,7 +65,6 @@
 			"Текст3",
 			"Detect",
 			"Текст4",
-			"ы",
 			"groundMove",
 			"ненажатая",
 			"нажатая",
@@ -80,7 +72,32 @@
 			"чутьРазбитое",
 			"сильноРазбитое",
 			"Текст5",
-			"what"
+			"what",
+			"пушка",
+			"замок",
+			"пуля",
+			"Ball",
+			"pulse_idle",
+			"eye_sclera_no_pupil",
+			"eye_pupil",
+			"hands_4_layer",
+			"rorschach_red_flash",
+			"mouth_stage3_wide_100pct",
+			"nerves_seamless_tile",
+			"room1_lie_seamless_tile",
+			"room4_seeking_eyes_anim",
+			"ы",
+			"Pink",
+			"window_opening_strip",
+			"abyss_hands_bottom",
+			"Спрайт2",
+			"fuzzDI",
+			"fuzzDI2",
+			"fuzzDI3",
+			"ШипаНаПотолок",
+			"ШипНаПотолок",
+			"BackGrounds1",
+			"BackGrounds2"
 		],
 		"subfolders": []
 	},
@@ -98,7 +115,7 @@
 			"Level2",
 			"Level3",
 			"Level4",
-			"Level5",
+			"Level5NotAnymore",
 			"Level6",
 			"Level7",
 			"Level8",
@@ -107,9 +124,22 @@
 			"Level11",
 			"Level12",
 			"Level13",
-			"Level16",
 			"Level14",
-			"Level15"
+			"Level15",
+			"Level16",
+			"Level17",
+			"Level20NotAnymore",
+			"Level21",
+			"FinalLevelF1",
+			"FinalLevelF3",
+			"FinalLevelF6",
+			"FinalLevelF8",
+			"FinalLevelF9",
+			"FinalLevelF5",
+			"FinalLevelF7",
+			"FinalLevelF2",
+			"FinalLevelF4",
+			"FinalLevel10"
 		],
 		"subfolders": []
 	},
@@ -129,7 +159,22 @@
 			"Список событий 11",
 			"Список событий 12",
 			"Список событий 13",
-			"Список событий 16"
+			"Список событий 14",
+			"Список событий 16",
+			"Список событий 15",
+			"Список событий 17",
+			"Список событий 20",
+			"Список событий 21",
+			"FinalLevelF1",
+			"FinalLevelF3",
+			"FinalLevelF4",
+			"FinalLevelF2",
+			"FinalLevelF5",
+			"FinalLevelF6",
+			"FinalLevelF7",
+			"FinalLevelF8",
+			"FinalLevelF9",
+			"FinalLevelF10"
 		],
 		"subfolders": []
 	},
@@ -311,6 +356,78 @@
 					"script-info": {
 						"purpose": "none"
 					}
+				},
+				{
+					"name": "BallManager.js",
+					"type": "application/javascript",
+					"sid": 415597676949626,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "EyeManager.js",
+					"type": "application/javascript",
+					"sid": 881521000000200,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "HandsManager.js",
+					"type": "application/javascript",
+					"sid": 881522000000200,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "MouthManager.js",
+					"type": "application/javascript",
+					"sid": 881523000000200,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "RainManager.js",
+					"type": "application/javascript",
+					"sid": 881524000000200,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "VeilManager.js",
+					"type": "application/javascript",
+					"sid": 881525000000200,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "WindowManager.js",
+					"type": "application/javascript",
+					"sid": 881526000000200,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "IntroManager.js",
+					"type": "application/javascript",
+					"sid": 881527000000200,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "FinalDirector.js",
+					"type": "application/javascript",
+					"sid": 881529000000200,
+					"script-info": {
+						"purpose": "none"
+					}
 				}
 			],
 			"subfolders": []
@@ -365,7 +482,47 @@
 				{
 					"name": "bgm.webm",
 					"type": "audio/webm; codecs=opus",
-					"sid": 340580549454484,
+					"sid": 845299641557498,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "title.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 239394139722716,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "peek.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 934351728648901,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "Final.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 287753224324947,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bgm1.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 826050405713766,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bgm2.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 783479237205157,
 					"file-info": {
 						"purpose": "none"
 					}
@@ -493,6 +650,7 @@
 		"authorEmail": "",
 		"authorWebsite": "",
 		"appId": "",
+		"androidAppCategory": "game",
 		"saveLLMContextFile": true,
 		"pixelRounding": false,
 		"fov": 0.7853981633974483,
@@ -535,6 +693,7 @@
 		"loaderStyle": "splash",
 		"preloadSounds": true,
 		"uidAllocationMode": "increment",
+		"collisionsMode": "2d",
 		"zAxisScale": "regular",
 		"cordovaiOSScheme": "app",
 		"cordovaAndroidScheme": "https",

@@ -3,510 +3,823 @@ globalThis.MenuManager = {
 	open: false,
 	screen: "home",
 	items: [],
-	phase: "",
-	from: "",
-	next: "",
-	cutTime: 0,
-	slashInst: null,
-	cursor: 0,
+	drag: "",
 	downId: null,
-	drag: null,
+	cursor: 0,
+	tries: 0,
+	lastAct: 0,
 	bound: false,
 	idle: [0.62, 0.64, 0.66],
 	hot: [0.97, 0.96, 0.93],
 
 	bind(runtime) {
 		if (this.bound) return;
+
 		this.bound = true;
 		this.runtime = runtime;
+
 		runtime.addEventListener("tick", () => this.tick());
-		runtime.addEventListener("pointerdown", () => this.onDown());
-		runtime.addEventListener("pointerup", () => this.onUp());
-		runtime.addEventListener("pointermove", () => this.onMove());
+		runtime.addEventListener("pointerdown", (event) => this.onDown(event));
+		runtime.addEventListener("pointerup", (event) => this.onUp(event));
+		runtime.addEventListener("pointermove", (event) => this.onMove(event));
 		runtime.addEventListener("keydown", (event) => this.onKey(event));
-		globalThis.addEventListener("keydown", (event) => this.onKey(event), true);
+
+		globalThis.addEventListener("pointerdown", (event) => this.onDown(event), true);
+		globalThis.addEventListener("pointerup", (event) => this.onUp(event), true);
+		globalThis.addEventListener("pointermove", (event) => this.onMove(event), true);
+
+		runtime.addEventListener("layoutstart", () => {
+			if (runtime.layout?.name === "Menu") this.start(runtime);
+			else this.dismiss();
+		});
 	},
 
 	loadSettings() {
 		try {
 			const music = localStorage.getItem("norm.music");
 			const sound = localStorage.getItem("norm.sound");
-			if (music != null && music !== "") globalThis.MusicManager?.setVolume(Number(music));
-			if (sound != null && sound !== "") globalThis.SoundManager?.setMasterVolume(Number(sound));
-		} catch (error) {
-			// Storage can be blocked. Sliders still change the live volume.
-		}
+
+			if (music != null && music !== "") {
+				globalThis.MusicManager?.setVolume(Number(music));
+			}
+
+			if (sound != null && sound !== "") {
+				globalThis.SoundManager?.setMasterVolume(Number(sound));
+			}
+		} catch (error) {}
 	},
 
 	saveSettings() {
 		try {
-			localStorage.setItem("norm.music", String(globalThis.MusicManager?.volume ?? 0.35));
-			localStorage.setItem("norm.sound", String(globalThis.SoundManager?.masterVolume ?? 1));
-		} catch (error) {
-			// The volume stays applied until the page is closed.
-		}
+			localStorage.setItem(
+				"norm.music",
+				String(globalThis.MusicManager?.volume ?? 0.35)
+			);
+			localStorage.setItem(
+				"norm.sound",
+				String(globalThis.SoundManager?.masterVolume ?? 1)
+			);
+		} catch (error) {}
 	},
 
 	tags(inst) {
 		const found = [];
-		if (!inst) return found;
-		if (typeof inst.getAllTags === "function") {
-			for (const tag of inst.getAllTags()) found.push(String(tag).toLowerCase());
-		}
-		const raw = inst.tags ?? inst.tag ?? "";
-		if (typeof raw === "string") {
-			for (const tag of raw.split(/\s+/)) if (tag) found.push(tag.toLowerCase());
-		}
-		return found;
-	},
 
-	has(tags, tag) {
-		return tags.includes(tag);
+		const add = (value) => {
+			const text = String(value ?? "").toLowerCase().trim();
+
+			if (!text) return;
+
+			const parts = text.split(/\s+/);
+
+			for (let i = 0; i < parts.length; i++) {
+				if (parts[i] && found.indexOf(parts[i]) < 0) found.push(parts[i]);
+			}
+		};
+
+		if (!inst || inst.destroyed) return found;
+
+		try {
+			if (typeof inst.getAllTags === "function") {
+				for (const tag of inst.getAllTags()) add(tag);
+			}
+		} catch (error) {}
+
+		try {
+			const raw = inst.tags;
+
+			if (typeof raw === "string") add(raw);
+			else if (raw && typeof raw[Symbol.iterator] === "function") {
+				for (const tag of raw) add(tag);
+			}
+		} catch (error) {}
+
+		return found;
 	},
 
 	collect() {
 		this.items = [];
+
 		const types = [
-			this.runtime.objects["Текст"],
-			this.runtime.objects.Box
+			this.runtime?.objects?.["Текст"],
+			this.runtime?.objects?.Box
 		];
+
 		for (let t = 0; t < types.length; t++) {
 			const type = types[t];
+
 			if (!type || typeof type.getAllInstances !== "function") continue;
+
 			const list = type.getAllInstances();
+
 			for (let i = 0; i < list.length; i++) {
 				const inst = list[i];
 				const tags = this.tags(inst);
-				if (!this.has(tags, "menu")) continue;
+
+				if (tags.indexOf("menu") < 0) continue;
+
+				const behavior = inst.behaviors?.["Перетаскивание"];
+
+				if (behavior) {
+					try {
+						if (behavior.isDragging && typeof behavior.drop === "function") {
+							behavior.drop();
+						}
+
+						behavior.isEnabled = false;
+						behavior.enabled = false;
+					} catch (error) {}
+				}
+
 				this.items.push({
 					inst,
-					tags,
-					x: inst.x,
-					y: inst.y,
-					w: inst.width || 0
+					tags
 				});
 			}
 		}
 	},
 
+	bounds(inst) {
+		try {
+			const box = inst.getBoundingBox();
+
+			if (box && box.right - box.left > 2 && box.bottom - box.top > 2) {
+				return box;
+			}
+		} catch (error) {}
+
+		const width = Math.abs(inst.width || 0);
+		const height = Math.abs(inst.height || 0);
+		const originX = typeof inst.originX === "number" ? inst.originX : 0;
+		const originY = typeof inst.originY === "number" ? inst.originY : 0;
+
+		return {
+			left: inst.x - width * originX,
+			right: inst.x + width * (1 - originX),
+			top: inst.y - height * originY,
+			bottom: inst.y + height * (1 - originY)
+		};
+	},
+
 	hits() {
 		const list = [];
+
 		for (let i = 0; i < this.items.length; i++) {
 			const item = this.items[i];
-			if (!this.has(item.tags, this.screen)) continue;
-			if (!this.has(item.tags, "hit") && !this.has(item.tags, "slider-music-track") && !this.has(item.tags, "slider-sound-track")) continue;
+
+			if (item.tags.indexOf(this.screen) < 0) continue;
+			if (item.tags.indexOf("hit") < 0) continue;
+			if (!item.inst || item.inst.destroyed) continue;
+
 			list.push(item);
 		}
+
 		return list;
 	},
 
-	show(inst, on) {
-		if (!inst) return;
-		inst.isVisible = on;
-		if ("visible" in inst) inst.visible = on;
-		if (!on) inst.opacity = 0;
-	},
+	hit(x, y) {
+		const list = this.items;
 
-	easeOutBack(t) {
-		const c1 = 1.2;
-		const c3 = c1 + 1;
-		const p = t - 1;
-		return 1 + c3 * p * p * p + c1 * p * p;
-	},
+		for (let i = list.length - 1; i >= 0; i--) {
+			const item = list[i];
 
-	screenItems(screen) {
-		const list = [];
-		for (let i = 0; i < this.items.length; i++) {
-			if (this.has(this.items[i].tags, screen)) list.push(this.items[i]);
-		}
-		list.sort((a, b) => a.y - b.y || a.x - b.x);
-		return list;
-	},
+			if (item.tags.indexOf(this.screen) < 0) continue;
+			if (!item.inst || item.inst.destroyed) continue;
 
-	baseX(item) {
-		const id = this.sliderId(item.tags);
-		if (!id || !this.has(item.tags, "slider-" + id + "-knob")) return item.x;
-		for (let i = 0; i < this.items.length; i++) {
-			const track = this.items[i];
-			if (!this.has(track.tags, "slider-" + id + "-track")) continue;
-			return track.x + this.volumeOf(id) * (track.w || 340);
-		}
-		return item.x;
-	},
+			const clickable =
+				item.tags.indexOf("hit") >= 0 ||
+				item.tags.indexOf("slider-music-track") >= 0 ||
+				item.tags.indexOf("slider-music-knob") >= 0 ||
+				item.tags.indexOf("slider-sound-track") >= 0 ||
+				item.tags.indexOf("slider-sound-knob") >= 0;
 
-	place(item, shift, opacity) {
-		const inst = item.inst;
-		if (!inst) return;
-		const visible = opacity > 0.03;
-		inst.isVisible = visible;
-		if ("visible" in inst) inst.visible = visible;
-		inst.opacity = Math.min(1, Math.max(0, opacity));
-		inst.x = this.baseX(item) + shift;
-		inst.y = item.y;
-	},
+			if (!clickable) continue;
 
-	hideScreen(screen) {
-		const list = this.screenItems(screen);
-		for (let i = 0; i < list.length; i++) this.place(list[i], 0, 0);
-	},
+			try {
+				if (
+					typeof item.inst.containsPoint === "function" &&
+					item.inst.containsPoint(x, y)
+				) {
+					return item;
+				}
+			} catch (error) {}
 
-	ensureSlash() {
-		if (this.slashInst) return;
-		const type = this.runtime?.objects?.Box;
-		const layer = this.runtime?.layout?.getLayer(0);
-		if (!type || !layer) return;
-		const ref = typeof layer.index === "number" ? layer.index : 0;
-		const inst = type.createInstance(ref, 140, 420);
-		try {
-			if (typeof inst.setAnimation === "function") inst.setAnimation("SquareBlue");
-		} catch (error) {
-			// The cut still reads as a thin bar.
-		}
-		const drag = inst.behaviors?.["Перетаскивание"] || inst.behaviors?.DragDrop;
-		if (drag) {
-			drag.isEnabled = false;
-			drag.enabled = false;
-		}
-		const solid = inst.behaviors?.["Твёрдый"] || inst.behaviors?.Solid;
-		if (solid) {
-			solid.isEnabled = false;
-			solid.enabled = false;
-		}
-		inst.isVisible = false;
-		inst.opacity = 0;
-		inst.width = 5;
-		inst.height = 8;
-		if (typeof inst.moveToTop === "function") inst.moveToTop();
-		this.slashInst = inst;
-	},
+			const box = this.bounds(item.inst);
 
-	moveSlash(mode, t) {
-		const bar = this.slashInst;
-		if (!bar) return;
-		const amount = Math.min(1, Math.max(0, t));
-		bar.isVisible = amount > 0.02;
-		if (typeof bar.moveToTop === "function") bar.moveToTop();
-		if (mode === "out") {
-			const height = 28 + 700 * amount;
-			bar.opacity = 1;
-			bar.width = 7;
-			bar.height = height;
-			bar.x = 138;
-			bar.y = 96 + height / 2;
-			return;
-		}
-		const height = 728 * (1 - amount);
-		bar.opacity = 1 - amount;
-		bar.width = 4;
-		bar.height = Math.max(2, height);
-		bar.x = 138;
-		bar.y = 96 + height / 2;
-		if (amount >= 1) bar.isVisible = false;
-	},
-
-	beginIn(screen) {
-		this.screen = screen;
-		this.phase = "in";
-		this.cutTime = 0;
-		this.cursor = 0;
-		const list = this.screenItems(screen);
-		for (let i = 0; i < list.length; i++) this.place(list[i], 78, 0);
-		this.ensureSlash();
-	},
-
-	showScreen(screen) {
-		if (!screen || screen === this.screen || this.phase) return;
-		this.from = this.screen;
-		this.next = screen;
-		this.phase = "out";
-		this.cutTime = 0;
-		this.cursor = 0;
-		this.drag = null;
-		this.downId = null;
-		this.ensureSlash();
-	},
-
-	stepCut(dt) {
-		this.cutTime += dt;
-		if (this.phase === "out") {
-			const t = Math.min(1, this.cutTime / 0.14);
-			const list = this.screenItems(this.from);
-			for (let i = 0; i < list.length; i++) this.place(list[i], -64 * t * t, 1 - t);
-			this.moveSlash("out", t);
-			if (t < 1) return;
-			this.hideScreen(this.from);
-			this.beginIn(this.next);
-			return;
+			if (
+				x >= box.left - 12 &&
+				x <= box.right + 12 &&
+				y >= box.top - 12 &&
+				y <= box.bottom + 12
+			) {
+				return item;
+			}
 		}
 
-		if (this.phase !== "in") return;
-		const list = this.screenItems(this.screen);
-		let done = list.length === 0;
-		if (list.length) done = true;
+		return null;
+	},
+
+	mousePoint() {
+		const runtime = this.runtime;
+		const mouse = runtime?.mouse || runtime?.objects?.["Мышь"];
+		const layer = runtime?.layout?.getLayer?.(0);
+
+		if (!mouse || typeof mouse.getMouseX !== "function" || !layer) return null;
+
+		const args = [layer, layer.name];
+
+		for (let i = 0; i < args.length; i++) {
+			if (args[i] == null || args[i] === "") continue;
+
+			try {
+				const x = mouse.getMouseX(args[i]);
+				const y = mouse.getMouseY(args[i]);
+
+				if (Number.isFinite(x) && Number.isFinite(y)) return { x, y };
+			} catch (error) {}
+		}
+
+		return null;
+	},
+
+	gameCanvas() {
+		const list = document.querySelectorAll("canvas");
+		let best = null;
+		let area = 0;
+
 		for (let i = 0; i < list.length; i++) {
-			const delay = Math.min(i * 0.02, 0.16);
-			const local = (this.cutTime - delay) / 0.28;
-			if (local <= 0) {
-				done = false;
-				this.place(list[i], 78, 0);
+			const box = list[i].getBoundingClientRect();
+			const size = box.width * box.height;
+
+			if (size > area) {
+				area = size;
+				best = list[i];
+			}
+		}
+
+		return best;
+	},
+
+	layoutPoints(event) {
+		const list = [];
+
+		const push = (x, y) => {
+			if (Number.isFinite(x) && Number.isFinite(y)) list.push({ x, y });
+		};
+
+		const layer = this.runtime?.layout?.getLayer?.(0);
+		const canvas = this.gameCanvas();
+
+		if (
+			event &&
+			canvas &&
+			layer &&
+			typeof layer.getViewport === "function" &&
+			Number.isFinite(event.clientX)
+		) {
+			try {
+				const rect = canvas.getBoundingClientRect();
+				const view = layer.getViewport();
+				const width = (view?.right ?? 0) - (view?.left ?? 0) || view?.width;
+				const height = (view?.bottom ?? 0) - (view?.top ?? 0) || view?.height;
+
+				if (rect.width > 2 && rect.height > 2 && width && height) {
+					push(
+						(view.left ?? 0) +
+							((event.clientX - rect.left) / rect.width) * width,
+						(view.top ?? 0) +
+							((event.clientY - rect.top) / rect.height) * height
+					);
+				}
+			} catch (error) {}
+		}
+
+		if (event && layer && typeof layer.cssPxToLayer === "function") {
+			const rect = canvas?.getBoundingClientRect();
+			const pairs = [
+				[event.clientX, event.clientY],
+				[event.pageX, event.pageY]
+			];
+
+			if (rect && Number.isFinite(event.clientX)) {
+				pairs.push([event.clientX - rect.left, event.clientY - rect.top]);
+			}
+
+			for (let i = 0; i < pairs.length; i++) {
+				if (!Number.isFinite(pairs[i][0]) || !Number.isFinite(pairs[i][1])) {
+					continue;
+				}
+
+				try {
+					const point = layer.cssPxToLayer(pairs[i][0], pairs[i][1]);
+
+					if (Array.isArray(point)) push(point[0], point[1]);
+					else if (point) push(point.x, point.y);
+				} catch (error) {}
+			}
+		}
+
+		const mouse = this.mousePoint();
+
+		if (mouse) push(mouse.x, mouse.y);
+
+		return list;
+	},
+
+	screenHit(event) {
+		if (!event || !Number.isFinite(event.clientX)) return null;
+
+		const layer = this.runtime?.layout?.getLayer?.(0);
+
+		if (!layer || typeof layer.layerToCssPx !== "function") return null;
+
+		const canvas = this.gameCanvas();
+		const rect = canvas ? canvas.getBoundingClientRect() : null;
+		const clicks = [
+			[event.clientX, event.clientY],
+			[event.pageX, event.pageY]
+		];
+
+		if (rect) clicks.push([event.clientX - rect.left, event.clientY - rect.top]);
+
+		for (let i = this.items.length - 1; i >= 0; i--) {
+			const item = this.items[i];
+
+			if (item.tags.indexOf(this.screen) < 0) continue;
+			if (!item.inst || item.inst.destroyed) continue;
+			if (item.tags.indexOf("hit") < 0 && !this.sliderId(item.tags)) continue;
+
+			let first;
+			let second;
+
+			try {
+				const box = this.bounds(item.inst);
+
+				first = layer.layerToCssPx(box.left, box.top);
+				second = layer.layerToCssPx(box.right, box.bottom);
+			} catch (error) {
 				continue;
 			}
-			const t = Math.min(1, local);
-			if (t < 1) done = false;
-			const eased = this.easeOutBack(t);
-			const fade = Math.min(1, t * 2.6);
-			this.place(list[i], (1 - eased) * 78, fade);
-		}
-		this.moveSlash("in", Math.min(1, this.cutTime / 0.42));
-		if (!done) return;
-		this.phase = "";
-		this.from = "";
-		this.next = "";
-		this.moveSlash("in", 1);
-		this.placeSliders();
-		this.paint();
-	},
 
-	start(runtime) {
-		this.runtime = runtime;
-		this.open = true;
-		const layer = runtime.layout.getLayer(0);
-		if (layer && typeof layer.scrollTo === "function") {
-			layer.scrollTo(runtime.layout.width / 2, runtime.layout.height / 2);
-		}
-		this.collect();
-		for (let i = 0; i < this.items.length; i++) this.place(this.items[i], 0, 0);
-		this.beginIn("home");
-		globalThis.MusicManager?.start(runtime, "bgm.webm");
-	},
+			const ax = first?.x ?? first?.[0];
+			const ay = first?.y ?? first?.[1];
+			const bx = second?.x ?? second?.[0];
+			const by = second?.y ?? second?.[1];
 
-	dismiss() {
-		this.open = false;
-		this.phase = "";
-		this.drag = null;
-		this.downId = null;
-		this.items = [];
-		if (this.slashInst) {
-			try {
-				this.slashInst.destroy();
-			} catch (error) {
-				// The layout change already removed the cut.
+			if (![ax, ay, bx, by].every(Number.isFinite)) continue;
+
+			const left = Math.min(ax, bx) - 14;
+			const right = Math.max(ax, bx) + 14;
+			const top = Math.min(ay, by) - 14;
+			const bottom = Math.max(ay, by) + 14;
+
+			for (let c = 0; c < clicks.length; c++) {
+				if (
+					clicks[c][0] >= left &&
+					clicks[c][0] <= right &&
+					clicks[c][1] >= top &&
+					clicks[c][1] <= bottom
+				) {
+					return item;
+				}
 			}
-			this.slashInst = null;
 		}
+
+		return null;
 	},
 
-	volumeOf(id) {
+	pick(event) {
+		const screenItem = this.screenHit(event);
+
+		if (screenItem) {
+			const box = this.bounds(screenItem.inst);
+
+			return { item: screenItem, x: (box.left + box.right) / 2 };
+		}
+
+		const points = this.layoutPoints(event);
+
+		for (let i = 0; i < points.length; i++) {
+			const item = this.hit(points[i].x, points[i].y);
+
+			if (item) return { item, x: points[i].x };
+		}
+
+		return null;
+	},
+
+	find(tag) {
+		for (let i = 0; i < this.items.length; i++) {
+			const item = this.items[i];
+
+			if (item.tags.indexOf(this.screen) < 0) continue;
+			if (item.tags.indexOf(tag) >= 0) return item;
+		}
+
+		return null;
+	},
+
+	volume(id) {
 		if (id === "music") return globalThis.MusicManager?.volume ?? 0.35;
+
 		return globalThis.SoundManager?.masterVolume ?? 1;
 	},
 
 	setVolume(id, value) {
 		const next = Math.min(1, Math.max(0, value));
+
 		if (id === "music") globalThis.MusicManager?.setVolume(next);
 		else globalThis.SoundManager?.setMasterVolume(next);
+
 		this.saveSettings();
 		this.placeSliders();
 	},
 
-	sliderParts(id) {
-		let track = null;
-		let knob = null;
-		let value = null;
-		const trackTag = "slider-" + id + "-track";
-		const knobTag = "slider-" + id + "-knob";
-		const valueTag = "slider-" + id + "-value";
-		for (let i = 0; i < this.items.length; i++) {
-			const item = this.items[i];
-			if (!this.has(item.tags, "settings")) continue;
-			if (this.has(item.tags, trackTag)) track = item.inst;
-			if (this.has(item.tags, knobTag)) knob = item.inst;
-			if (this.has(item.tags, valueTag)) value = item.inst;
+	sliderId(tags) {
+		if (
+			tags.indexOf("slider-music-track") >= 0 ||
+			tags.indexOf("slider-music-knob") >= 0
+		) {
+			return "music";
 		}
-		return { track, knob, value };
+
+		if (
+			tags.indexOf("slider-sound-track") >= 0 ||
+			tags.indexOf("slider-sound-knob") >= 0
+		) {
+			return "sound";
+		}
+
+		return "";
 	},
 
-	placeSliders() {
-		for (const id of ["music", "sound"]) {
-			const parts = this.sliderParts(id);
-			const amount = this.volumeOf(id);
-			if (parts.value) {
-				try {
-					parts.value.text = Math.round(amount * 100) + "%";
-				} catch (error) {
-					// The number is decorative if the text setter is not ready.
-				}
+	trackBand(id) {
+		const layer = this.runtime?.layout?.getLayer?.(0);
+		const track = this.find("slider-" + id + "-track");
+
+		if (!layer || !track || typeof layer.layerToCssPx !== "function") return null;
+
+		let first;
+		let second;
+
+		try {
+			const box = this.bounds(track.inst);
+			const y = (box.top + box.bottom) / 2;
+
+			first = layer.layerToCssPx(box.left, y);
+			second = layer.layerToCssPx(box.right, y);
+		} catch (error) {
+			return null;
+		}
+
+		const ax = first?.x ?? first?.[0];
+		const ay = first?.y ?? first?.[1];
+		const bx = second?.x ?? second?.[0];
+		const by = second?.y ?? second?.[1];
+
+		if (![ax, ay, bx, by].every(Number.isFinite)) return null;
+
+		return {
+			left: Math.min(ax, bx),
+			right: Math.max(ax, bx),
+			top: Math.min(ay, by),
+			bottom: Math.max(ay, by)
+		};
+	},
+
+	sliderAt(event) {
+		if (!event || !Number.isFinite(event.clientX)) return null;
+
+		const ids = ["music", "sound"];
+
+		for (let i = 0; i < ids.length; i++) {
+			const band = this.trackBand(ids[i]);
+
+			if (!band) continue;
+
+			const width = Math.max(1, band.right - band.left);
+			const x = event.clientX;
+			const y = event.clientY;
+
+			if (
+				x >= band.left - 18 &&
+				x <= band.right + 18 &&
+				y >= band.top - 42 &&
+				y <= band.bottom + 42
+			) {
+				return { id: ids[i], amount: (x - band.left) / width };
 			}
-			if (!parts.track || !parts.knob) continue;
-			const box = parts.track.getBoundingBox();
-			const width = Math.max(1, box.right - box.left);
-			parts.knob.x = box.left + amount * width;
-			parts.knob.y = (box.top + box.bottom) / 2;
 		}
-	},
 
-	paint() {
-		const hits = this.hits();
-		if (this.cursor >= hits.length) this.cursor = 0;
-		for (let i = 0; i < hits.length; i++) {
-			const inst = hits[i].inst;
-			if (!inst || !("fontColor" in inst)) continue;
-			const on = i === this.cursor && this.has(hits[i].tags, "hit");
-			inst.fontColor = (on ? this.hot : this.idle).slice();
-		}
-	},
+		const point = this.layoutPoints(event)[0];
 
-	bounds(inst) {
-		const box = inst.getBoundingBox();
-		return { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
-	},
+		if (!point) return null;
 
-	at(x, y) {
-		const hits = this.hits();
-		for (let i = hits.length - 1; i >= 0; i--) {
-			const item = hits[i];
-			const box = this.bounds(item.inst);
-			const pad = this.has(item.tags, "hit") ? 6 : 18;
-			if (x >= box.left - 12 && x <= box.right + 12 && y >= box.top - pad && y <= box.bottom + pad) {
-				return { item, index: i, box };
+		for (let i = 0; i < ids.length; i++) {
+			const track = this.find("slider-" + ids[i] + "-track");
+
+			if (!track) continue;
+
+			const box = this.bounds(track.inst);
+
+			if (
+				point.x >= box.left - 18 &&
+				point.x <= box.right + 18 &&
+				point.y >= box.top - 42 &&
+				point.y <= box.bottom + 42
+			) {
+				const width = Math.max(1, box.right - box.left);
+
+				return { id: ids[i], amount: (point.x - box.left) / width };
 			}
 		}
+
 		return null;
 	},
 
-	pointer() {
-		const mouse = this.runtime?.mouse;
-		if (!mouse || typeof mouse.getMouseX !== "function") return null;
-		return { x: mouse.getMouseX(0), y: mouse.getMouseY(0) };
+	sliderAmount(id, event) {
+		const band = this.trackBand(id);
+
+		if (band && event && Number.isFinite(event.clientX)) {
+			const width = Math.max(1, band.right - band.left);
+
+			return (event.clientX - band.left) / width;
+		}
+
+		const point = this.layoutPoints(event)[0];
+		const track = this.find("slider-" + id + "-track");
+
+		if (!point || !track) return null;
+
+		const box = this.bounds(track.inst);
+		const width = Math.max(1, box.right - box.left);
+
+		return (point.x - box.left) / width;
 	},
 
-	sliderId(tags) {
-		if (this.has(tags, "slider-music-track") || this.has(tags, "slider-music-knob")) return "music";
-		if (this.has(tags, "slider-sound-track") || this.has(tags, "slider-sound-knob")) return "sound";
-		return "";
+	placeSliders() {
+		const ids = ["music", "sound"];
+
+		for (let i = 0; i < ids.length; i++) {
+			const id = ids[i];
+			const track = this.find("slider-" + id + "-track");
+			const knob = this.find("slider-" + id + "-knob");
+			const label = this.find("slider-" + id + "-value");
+
+			if (!track?.inst) continue;
+
+			const box = this.bounds(track.inst);
+			const amount = this.volume(id);
+
+			if (knob?.inst) {
+				knob.inst.x = box.left + (box.right - box.left) * amount;
+				knob.inst.y = (box.top + box.bottom) / 2;
+			}
+
+			if (label?.inst && "text" in label.inst) {
+				label.inst.text = Math.round(amount * 100) + "%";
+			}
+		}
+	},
+
+	show(screen) {
+		this.screen = screen;
+		this.cursor = 0;
+		this.drag = "";
+		this.downId = null;
+
+		for (let i = 0; i < this.items.length; i++) {
+			const item = this.items[i];
+			const inst = item.inst;
+
+			if (!inst || inst.destroyed) continue;
+
+			const on = item.tags.indexOf(screen) >= 0;
+
+			inst.isVisible = on;
+			inst.opacity = on ? 1 : 0;
+		}
+
+		this.placeSliders();
+		this.paint();
+	},
+
+	paint() {
+		const list = this.hits();
+
+		for (let i = 0; i < list.length; i++) {
+			const inst = list[i].inst;
+
+			if (!inst || !("fontColor" in inst)) continue;
+
+			inst.fontColor = (i === this.cursor ? this.hot : this.idle).slice();
+		}
 	},
 
 	activate(item) {
 		const tags = item.tags;
-		if (this.has(tags, "go-play")) this.showScreen("play");
-		else if (this.has(tags, "go-settings")) this.showScreen("settings");
-		else if (this.has(tags, "go-levels")) this.showScreen("levels");
-		else if (this.has(tags, "go-home")) this.showScreen("home");
-		else if (this.has(tags, "go-start")) this.go("Level1");
-		else if (this.has(tags, "go-exit")) this.exit();
-		else {
+
+		if (tags.indexOf("go-play") >= 0) this.show("play");
+		else if (tags.indexOf("go-settings") >= 0) this.show("settings");
+		else if (tags.indexOf("go-levels") >= 0) this.show("levels");
+		else if (tags.indexOf("go-home") >= 0) this.show("home");
+		else if (tags.indexOf("go-start") >= 0) globalThis.IntroManager?.play(this.runtime);
+		else if (tags.indexOf("go-exit") >= 0) {
+			try {
+				globalThis.close();
+			} catch (error) {}
+		} else {
 			for (let i = 0; i < tags.length; i++) {
-				if (tags[i].indexOf("level-") !== 0) continue;
-				this.go("Level" + tags[i].slice(6));
-				return;
+				const tag = tags[i];
+
+				if (tag.indexOf("level-") === 0) {
+					this.go("Level" + tag.slice(6));
+					return;
+				}
+
+				if (tag.indexOf("final-") === 0) {
+					this.go("FinalLevel" + tag.slice(6));
+					return;
+				}
 			}
 		}
 	},
 
 	go(layout) {
 		if (!this.runtime) return;
+		if (globalThis.FinalDirector?.interceptMenu?.(this.runtime, layout)) return;
+
 		this.open = false;
+		this.drag = "";
+		this.downId = null;
+		globalThis.RuntimeLoop?.stop?.();
 		this.runtime.goToLayout(layout);
 	},
 
-	exit() {
-		try {
-			globalThis.close();
-		} catch (error) {
-			// A preview tab is allowed to ignore close.
+	start(runtime) {
+		if (!runtime?.layout || runtime.layout.name !== "Menu") return;
+
+		this.runtime = runtime;
+		this.drag = "";
+		this.downId = null;
+
+		globalThis.PauseManager?.close?.();
+		globalThis.GameOverManager?.dismiss?.();
+		globalThis.TransitionManager?.reset?.();
+
+		if ("timeScale" in runtime) runtime.timeScale = 1;
+
+		const layer = runtime.layout.getLayer?.(0);
+
+		if (layer) {
+			layer.scale = 1;
+
+			if (typeof layer.scrollTo === "function") {
+				layer.scrollTo(runtime.layout.width / 2, runtime.layout.height / 2);
+			}
 		}
+
+		this.collect();
+
+		if (!this.items.length) {
+			this.open = false;
+			return;
+		}
+
+		this.open = true;
+		this.loadSettings();
+		this.show("home");
+		globalThis.MusicManager?.start(runtime, "bgm.webm");
+	},
+
+	dismiss() {
+		this.open = false;
+		this.drag = "";
+		this.downId = null;
+		this.items = [];
+		this.cursor = 0;
+		this.tries = 0;
 	},
 
 	tick() {
-		if (!this.open || this.runtime?.layout?.name !== "Menu") return;
-		if (this.phase) {
-			this.stepCut(Math.min(this.runtime.dt || 0, 0.05));
+		if (globalThis.IntroManager?.playing) return;
+		if (this.runtime?.layout?.name !== "Menu") return;
+		if (this.open && this.items.length) return;
+		if (this.tries > 30) return;
+
+		this.tries += 1;
+		this.start(this.runtime);
+	},
+
+	onDown(event) {
+		if (globalThis.IntroManager?.playing) return;
+		if (this.runtime?.layout?.name !== "Menu") return;
+		if (!this.open || !this.items.length) this.start(this.runtime);
+		if (!this.open) return;
+
+		const slider = this.sliderAt(event);
+
+		if (slider) {
+			this.drag = slider.id;
+			this.setVolume(slider.id, slider.amount);
 			return;
 		}
-		const point = this.pointer();
-		if (!point) return;
+
+		this.drag = "";
+	},
+
+	onMove(event) {
+		if (globalThis.IntroManager?.playing) return;
+		if (this.runtime?.layout?.name !== "Menu" || !this.open) return;
+
 		if (this.drag) {
-			const parts = this.sliderParts(this.drag);
-			if (parts.track) {
-				const box = this.bounds(parts.track);
-				const width = Math.max(1, box.right - box.left);
-				this.setVolume(this.drag, (point.x - box.left) / width);
-			}
+			const amount = this.sliderAmount(this.drag, event);
+
+			if (amount != null) this.setVolume(this.drag, amount);
+
+			return;
 		}
-		const found = this.at(point.x, point.y);
-		if (!found || found.index === this.cursor) return;
-		this.cursor = found.index;
+
+		const picked = this.pick(event);
+
+		if (!picked) return;
+
+		const list = this.hits();
+		const index = list.indexOf(picked.item);
+
+		if (index < 0 || index === this.cursor) return;
+
+		this.cursor = index;
 		this.paint();
 	},
 
-	onDown() {
-		if (!this.open || this.phase || this.runtime?.layout?.name !== "Menu") return;
-		const point = this.pointer();
-		if (!point) return;
-		const found = this.at(point.x, point.y);
-		this.downId = found ? found.item.inst.uid : null;
-		const slider = found ? this.sliderId(found.item.tags) : "";
-		if (!slider || !found) return;
-		this.drag = slider;
-		const width = Math.max(1, found.box.right - found.box.left);
-		this.setVolume(slider, (point.x - found.box.left) / width);
-	},
+	onUp(event) {
+		if (globalThis.IntroManager?.playing) return;
+		if (this.runtime?.layout?.name !== "Menu") return;
+		if (!this.open || !this.items.length) this.start(this.runtime);
+		if (!this.open) return;
 
-	onMove() {
-		if (!this.open || !this.drag) return;
-		this.tick();
-	},
+		if (this.drag) {
+			const amount = this.sliderAmount(this.drag, event);
 
-	onUp() {
-		if (!this.open || this.phase || this.runtime?.layout?.name !== "Menu") return;
-		const point = this.pointer();
-		const found = point ? this.at(point.x, point.y) : null;
-		if (!this.drag && found && this.has(found.item.tags, "hit") && found.item.inst.uid === this.downId) {
-			this.activate(found.item);
+			if (amount != null) this.setVolume(this.drag, amount);
+
+			this.drag = "";
+			this.lastAct = Date.now();
+			return;
 		}
-		this.drag = null;
-		this.downId = null;
+
+		const picked = this.pick(event);
+
+		if (!picked || picked.item.tags.indexOf("hit") < 0) return;
+
+		const now = Date.now();
+
+		if (now - this.lastAct < 120) return;
+
+		this.lastAct = now;
+		this.activate(picked.item);
 	},
 
 	onKey(event) {
-		if (!this.open || this.phase || event.repeat || this.runtime?.layout?.name !== "Menu") return;
+		if (globalThis.IntroManager?.playing) return;
+		if (!this.open || event.repeat || this.runtime?.layout?.name !== "Menu") {
+			return;
+		}
+
 		const code = (event.code || "").toLowerCase();
 		const key = (event.key || "").toLowerCase();
-		const hits = this.hits();
-		const current = hits[this.cursor];
+		const list = this.hits();
 
 		if (code === "escape" || key === "escape" || key === "esc") {
-			const now = Date.now();
-			if (now - (this.lastEsc || 0) < 180) return;
-			this.lastEsc = now;
-			if (this.screen === "levels") this.showScreen("play");
-			else if (this.screen !== "home") this.showScreen("home");
+			if (this.screen === "levels") this.show("play");
+			else if (this.screen !== "home") this.show("home");
+
 			return;
 		}
 
-		const slider = current ? this.sliderId(current.tags) : "";
-		if (slider && (code === "arrowleft" || code === "keya" || code === "arrowright" || code === "keyd")) {
-			const step = code === "arrowright" || code === "keyd" ? 0.05 : -0.05;
-			this.setVolume(slider, this.volumeOf(slider) + step);
-			return;
-		}
-
-		if (!hits.length) return;
+		if (!list.length) return;
 
 		if (code === "arrowup" || code === "keyw") {
-			this.cursor = (this.cursor - 1 + hits.length) % hits.length;
+			this.cursor = (this.cursor - 1 + list.length) % list.length;
 			this.paint();
 			return;
 		}
 
 		if (code === "arrowdown" || code === "keys") {
-			this.cursor = (this.cursor + 1) % hits.length;
+			this.cursor = (this.cursor + 1) % list.length;
 			this.paint();
 			return;
 		}
 
-		if ((code === "enter" || code === "numpadenter" || code === "space") && current && this.has(current.tags, "hit")) {
-			this.activate(current);
+		if (
+			code === "enter" ||
+			code === "numpadenter" ||
+			code === "space"
+		) {
+			const item = list[this.cursor];
+
+			if (item) this.activate(item);
 		}
 	}
 };
