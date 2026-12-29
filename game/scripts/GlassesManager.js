@@ -294,6 +294,9 @@ globalThis.GlassesManager = {
 		collectType(runtime.objects.Box, false);
 		collectType(runtime.objects["ы"], false);
 		collectType(runtime.objects["Текст"], false);
+		collectType(runtime.objects.BackGrounds1, false);
+		collectType(runtime.objects.BackGrounds2, false);
+		collectType(runtime.objects.BackGrounds3, false);
 	},
 
 	preUpdate(deltaTime) {

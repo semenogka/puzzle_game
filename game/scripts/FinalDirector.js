@@ -3,8 +3,8 @@ globalThis.FinalDirector = {
 	blocking: false,
 	live: false,
 	passed: false,
-	remaining: 1200,
-	limit: 1200,
+	remaining: 600,
+	limit: 600,
 	pending: "FinalLevelF1",
 	mode: "",
 	elapsed: 0,
@@ -27,7 +27,7 @@ globalThis.FinalDirector = {
 		"STACK // NULL PLAYER",
 		"SIGNAL LOST",
 		"PROTOCOL FINAL",
-		"20:00"
+		"10:00"
 	],
 	ending: [
 		"TIME OVER",
@@ -394,17 +394,17 @@ globalThis.FinalDirector = {
 				if (!box || box.destroyed) continue;
 				const drag = box.behaviors?.["Перетаскивание"] || box.behaviors?.["DragDrop"];
 				if (drag) {
-					list.push("перетаскивание коробок");
+					//list.push("перетаскивание коробок");
 					break;
 				}
 			}
 		} catch (error) {}
 		const gravity = globalThis.GravityManager;
 		if (gravity?.active && gravity.flipPlayer && gravity.layoutName === name) {
-			list.push("гравитация");
+			//list.push("гравитация");
 		}
 		if (globalThis.GlassesManager?.covers?.(name)) {
-			list.push("розовые очки");
+			//list.push("розовые очки");
 		}
 		return list;
 	},
