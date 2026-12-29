@@ -2131,48 +2131,6 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 1010,
-					"sid": 213266578139420,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Твёрдый": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 869.182076131721,
-						"y": 866.9593843133628,
-						"width": 85.01100767563702,
-						"height": 26.618072154503068,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Ground",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "black",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
 					"uid": 1011,
 					"sid": 417281678914449,
 					"tags": "plain",
